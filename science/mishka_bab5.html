@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bagaimana Kita Hidup dan Bertumbuh: Human Energy &amp; Growth Studio (Mishka - Kelas 5)</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@700;800;900&family=Playfair+Display:ital,wght@1,700;1,900&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <style>
+    :root {
+      --neon-magenta: #FF0099;
+      --neon-lime: #00FF66;
+      --cyber-yellow: #FFE600;
+      --royal-blue: #0011FF;
+      --parchment: #FFFDF5;
+      --parchment-border: #3E2723;
+      --ink: #1E293B;
+      --lamp-gold: #FFD54F;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #FF0099 0%, #FF1493 22%, #D4F972 65%, #00FF66 100%);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 24px 14px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 4px);
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .container { width: 100%; max-width: 860px; position: relative; z-index: 2; }
+
+    header { text-align: center; margin-bottom: 20px; }
+    .pill-tags-cluster {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+    }
+    .canva-blue-badge {
+      background: var(--royal-blue);
+      color: #FFFFFF;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 17, 255, 0.35);
+      text-transform: uppercase;
+    }
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-weight: 900;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      color: var(--cyber-yellow);
+      text-shadow: 3px 3px 0px #FF007F, -2px -2px 0px #FF007F, 0 6px 18px rgba(0,0,0,0.28);
+      line-height: 1.1;
+    }
+    .subtitle {
+      font-size: 0.94rem;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: rgba(0, 17, 255, 0.75);
+      display: inline-block;
+      padding: 4px 16px;
+      border-radius: 999px;
+      margin-top: 8px;
+    }
+
+    /* HUD */
+    .hud-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px;
+    }
+    .hud-box {
+      background: var(--parchment);
+      border: 3px solid var(--parchment-border);
+      border-radius: 16px;
+      padding: 10px;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+    }
+    .hud-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748B; }
+    .hud-val { font-family: 'League Spartan', sans-serif; font-size: 1.55rem; font-weight: 900; color: var(--royal-blue); }
+
+    /* Nav Tabs */
+    .mod-nav {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px;
+    }
+    .mod-tab-btn {
+      background: rgba(255, 253, 245, 0.85);
+      border: 3px solid var(--parchment-border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      cursor: pointer;
+      font-family: 'League Spartan', sans-serif;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--ink);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: all 0.2s;
+    }
+    .mod-tab-btn .subtag { font-family: 'Poppins', sans-serif; font-size: 0.72rem; font-weight: 500; color: #475569; }
+    .mod-tab-btn.active {
+      background: var(--royal-blue);
+      color: #FFFFFF;
+      border-color: var(--cyber-yellow);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 17, 255, 0.35);
+    }
+    .mod-tab-btn.active .subtag { color: #E2E8F0; }
+
+    /* Parchment Card + Lamp */
+    .parchment-card {
+      background: var(--parchment);
+      border: 4px solid var(--parchment-border);
+      border-radius: 24px;
+      padding: 36px 26px 28px;
+      box-shadow: 0 20px 44px rgba(0,0,0,0.24);
+      position: relative;
+      overflow: hidden;
+    }
+    .lamp-cord {
+      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+      width: 4px; height: 14px; background: var(--parchment-border);
+    }
+    .lamp-cone {
+      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+      width: 110px; height: 22px;
+      background: linear-gradient(180deg, #F59E0B 0%, var(--lamp-gold) 100%);
+      border: 3px solid var(--parchment-border);
+      border-radius: 55px 55px 8px 8px;
+      box-shadow: 0 10px 30px rgba(255, 213, 79, 0.6);
+    }
+
+    .card-heading-box { text-align: center; margin-top: 10px; margin-bottom: 18px; }
+    .card-heading-title {
+      font-family: 'League Spartan', sans-serif;
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--royal-blue);
+      letter-spacing: 0.4px;
+    }
+    .card-heading-sub { font-size: 0.9rem; color: #475569; margin-top: 4px; }
+
+    /* Module 1: Airflow Simulator */
+    .airflow-sim-box {
+      background: #FFFFFF;
+      border: 3px solid var(--parchment-border);
+      border-radius: 18px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 660px) { .airflow-sim-box { grid-template-columns: 1fr; text-align: center; } }
+
+    .sim-visual {
+      background: #F0F9FF;
+      border: 2px solid #BAE6FD;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+    }
+    .lung-svg { width: 130px; height: 110px; transition: transform 0.5s ease; }
+    .lung-inhale { transform: scale(1.12); }
+    .lung-exhale { transform: scale(0.9); }
+
+    .sim-controls { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
+    .sim-toggle-btn {
+      padding: 7px 12px; border-radius: 10px; border: 2px solid var(--royal-blue);
+      background: #FFFFFF; color: var(--royal-blue); font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    }
+    .sim-toggle-btn.active { background: var(--royal-blue); color: #FFFFFF; }
+
+    .mcq-options { display: grid; gap: 10px; }
+    .mcq-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2.5px solid #CBD5E1;
+      background: #FFFFFF;
+      font-family: 'Poppins', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .mcq-btn:hover { border-color: var(--royal-blue); background: #EFF6FF; }
+
+    /* Module 2: Typing Observation Log */
+    .case-box {
+      background: #FFFFFF;
+      border: 3px solid var(--parchment-border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+    .case-step-badge {
+      display: inline-block;
+      background: var(--royal-blue);
+      color: #FFFFFF;
+      font-family: 'Courier New', monospace;
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .case-q { font-family: 'League Spartan', sans-serif; font-size: 1.32rem; font-weight: 800; color: var(--ink); margin-bottom: 14px; line-height: 1.3; }
+    .text-input-field {
+      width: 100%;
+      padding: 14px 16px;
+      border: 3px solid var(--parchment-border);
+      border-radius: 14px;
+      font-family: 'Poppins', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      outline: none;
+      margin-bottom: 12px;
+    }
+    .text-input-field:focus { border-color: var(--royal-blue); box-shadow: 0 0 0 4px rgba(0, 17, 255, 0.14); }
+
+    .btn-submit-typing {
+      background: var(--royal-blue);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 12px;
+      padding: 12px 22px;
+      font-family: 'League Spartan', sans-serif;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-submit-typing:hover { background: #000CC8; }
+
+    /* Module 3: Timeline Sorter */
+    .timeline-slots {
+      display: flex; flex-wrap: wrap; gap: 8px;
+      min-height: 54px; padding: 12px;
+      background: #F8FAFC; border: 2px dashed #94A3B8; border-radius: 14px;
+      margin-bottom: 14px; align-items: center;
+    }
+    .chip-pool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 14px; }
+    .stage-chip {
+      padding: 10px 14px; border-radius: 12px; border: 2px solid var(--parchment-border);
+      background: #FFFFFF; font-weight: 700; font-size: 0.88rem; cursor: pointer;
+    }
+    .stage-chip:disabled { opacity: 0.4; cursor: default; }
+    .placed-pill {
+      background: var(--royal-blue); color: #FFFFFF; padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+    }
+
+    /* Feedback */
+    .feedback-banner {
+      display: none; margin-top: 14px; padding: 14px 16px; border-radius: 14px; font-weight: 600; font-size: 0.92rem; text-align: center;
+    }
+    .feedback-banner.success { display: block; background: #DCFCE7; color: #166534; border: 2px solid #4ADE80; }
+    .feedback-banner.error { display: block; background: #FEE2E2; color: #991B1B; border: 2px solid #F87171; }
+
+    .trophy-pane { display: none; text-align: center; padding: 20px 10px; }
+    .trophy-pane h2 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 2.1rem; color: var(--royal-blue); margin: 10px 0; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="pill-tags-cluster">
+        <span class="canva-blue-badge">[ipas kelas 5 • bab 5]</span>
+        <span class="canva-blue-badge">[human energy &amp; growth]</span>
+        <span class="canva-blue-badge">[my healthy next era]</span>
+      </div>
+      <h1>Bagaimana Kita Hidup &amp; Bertumbuh</h1>
+      <span class="subtitle">Studio Analisis Mishka: Aliran Udara, Nutrisi Harian &amp; Timeline Pertumbuhan</span>
+    </header>
+
+    <div class="hud-grid">
+      <div class="hud-box">
+        <div class="hud-lbl">Skor Analisis</div>
+        <div class="hud-val" id="val-score">0</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-lbl">Akurasi</div>
+        <div class="hud-val" id="val-acc">100%</div>
+      </div>
+      <div class="hud-box">
+        <div class="hud-lbl">Modul Aktif</div>
+        <div class="hud-val" id="val-mod">1 / 3</div>
+      </div>
+    </div>
+
+    <nav class="mod-nav">
+      <button class="mod-tab-btn active" id="tab-1" onclick="switchMod(1)">
+        <span>1. Airflow Mechanics</span>
+        <span class="subtag">Mekanika Napas &amp; Udara</span>
+      </button>
+      <button class="mod-tab-btn" id="tab-2" onclick="switchMod(2)">
+        <span>2. Fuel &amp; Nutrition Log</span>
+        <span class="subtag">Typing Case Study</span>
+      </button>
+      <button class="mod-tab-btn" id="tab-3" onclick="switchMod(3)">
+        <span>3. Growth Timeline</span>
+        <span class="subtag">Fase Hidup &amp; Pubertas</span>
+      </button>
+    </nav>
+
+    <main class="parchment-card">
+      <div class="lamp-cord"></div>
+      <div class="lamp-cone"></div>
+
+      <!-- MODULE 1: AIRFLOW MECHANICS -->
+      <section id="pane-1">
+        <div class="card-heading-box">
+          <div class="card-heading-title">SIMULATOR &amp; ANALISIS ALIRAN UDARA</div>
+          <div class="card-heading-sub">Uji mekanisme tarik &amp; buang napas di simulator, lalu jawab pertanyaan analitis (BSE Hal. 136–140):</div>
+        </div>
+
+        <div class="airflow-sim-box">
+          <div class="sim-visual">
+            <svg id="lung-svg" class="lung-svg lung-inhale" viewBox="0 0 160 130">
+              <rect x="74" y="6" width="12" height="32" rx="4" fill="#64748B"/>
+              <path d="M74 36 Q48 36 42 52 C22 60 18 96 42 104 C62 108 72 90 74 70 Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="3"/>
+              <path d="M86 36 Q112 36 118 52 C138 60 142 96 118 104 C98 108 88 90 86 70 Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="3"/>
+              <path id="diaphragm-path" d="M24 114 Q80 122 136 114" fill="none" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/>
+            </svg>
+            <div style="font-size:0.78rem; font-weight:700; color:#0369A1;" id="sim-status-text">Menarik Napas: Paru-paru Mengembang</div>
+            <div class="sim-controls">
+              <button class="sim-toggle-btn active" id="btn-inhale" onclick="setBreath('inhale')">Tarik Napas</button>
+              <button class="sim-toggle-btn" id="btn-exhale" onclick="setBreath('exhale')">Buang Napas</button>
+            </div>
+          </div>
+
+          <div>
+            <span class="case-step-badge" id="m1-step">Airflow Question 1 of 4</span>
+            <div class="case-q" id="m1-q">Pertanyaan...</div>
+            <div class="mcq-options" id="m1-opts"></div>
+          </div>
+        </div>
+        <div id="m1-feedback" class="feedback-banner"></div>
+      </section>
+
+      <!-- MODULE 2: TYPING OBSERVATION LOG -->
+      <section id="pane-2" style="display:none;">
+        <div class="card-heading-box">
+          <div class="card-heading-title">FUEL &amp; NUTRITION CASE STUDY (TYPING LOG)</div>
+          <div class="card-heading-sub">Analisis sistem pengolahan makanan &amp; nutrisi (BSE Hal. 143–160), lalu ketik jawabanmu:</div>
+        </div>
+
+        <div class="case-box">
+          <span class="case-step-badge" id="m2-step">Case 1 of 4</span>
+          <div class="case-q" id="m2-q">Pertanyaan kasus...</div>
+          <input type="text" id="m2-input" class="text-input-field" placeholder="Ketik jawaban analisismu di sini..." autocomplete="off" onkeydown="if(event.key==='Enter') checkTypingCase()">
+          <button class="btn-submit-typing" onclick="checkTypingCase()">Periksa Analisis ➔</button>
+        </div>
+
+        <div id="m2-feedback" class="feedback-banner"></div>
+      </section>
+
+      <!-- MODULE 3: GROWTH TIMELINE & PUBERTY -->
+      <section id="pane-3" style="display:none;">
+        <div class="card-heading-box">
+          <div class="card-heading-title">HUMAN GROWTH TIMELINE &amp; NEXT ERA</div>
+          <div class="card-heading-sub">Bagian A: Klik urutan fase hidup manusia secara kronologis, lalu selesaikan studi kasus pubertas (BSE Hal. 152–156):</div>
+        </div>
+
+        <div id="timeline-part">
+          <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">Urutan Timeline yang Kamu Susun:</div>
+          <div class="timeline-slots" id="timeline-slots">
+            <span style="color:#94A3B8; font-style:italic;">Klik kartu fase hidup di bawah sesuai urutan dari paling awal...</span>
+          </div>
+          <div class="chip-pool" id="timeline-pool"></div>
+          <div style="display:flex; gap:10px; justify-content:center;">
+            <button class="sim-toggle-btn" onclick="resetTimeline()">🔄 Ulang Urutan</button>
+            <button class="btn-submit-typing" onclick="checkTimeline()">Verifikasi Urutan ➔</button>
+          </div>
+        </div>
+
+        <div id="puberty-part" style="display:none;">
+          <div class="case-box">
+            <span class="case-step-badge" id="m3-step">Growth Case 1 of 3</span>
+            <div class="case-q" id="m3-q">Pertanyaan...</div>
+            <div class="mcq-options" id="m3-opts"></div>
+          </div>
+        </div>
+
+        <div id="m3-feedback" class="feedback-banner"></div>
+      </section>
+
+      <!-- TROPHY -->
+      <section id="pane-trophy" class="trophy-pane">
+        <div style="font-size:4.5rem;">🌟</div>
+        <h2>Brilliant System Architect!</h2>
+        <p style="color:#475569; max-width:540px; margin:0 auto 18px;">
+          Selamat, Mishka! Kamu telah menuntaskan seluruh analisis mekanika udara, sistem pengolahan nutrisi harian, dan timeline pertumbuhan manusia di IPAS Bab 5.
+        </p>
+        <p style="font-weight:800; font-size:1.25rem; color:var(--royal-blue); margin-bottom:18px;">
+          Skor Akhir: <span id="final-score">0</span> Poin
+        </p>
+        <button class="btn-submit-typing" onclick="restartStudio()">🔄 Ulangi Studio</button>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    function playTone(freq, type, dur, delay = 0) {
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay / 1000);
+        gain.gain.setValueAtTime(0.11, audioCtx.currentTime + delay / 1000);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay / 1000 + dur);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay / 1000);
+        osc.stop(audioCtx.currentTime + delay / 1000 + dur);
+      } catch (e) {}
+    }
+    function sndSuccess() { playTone(523.25, 'sine', 0.14, 0); playTone(659.25, 'sine', 0.2, 100); }
+    function sndError() { playTone(210, 'sawtooth', 0.24, 0); }
+    function sndTrophy() { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.22, i * 100)); }
+
+    let score = 0, totalAtt = 0, correctAtt = 0;
+    let m1Idx = 0, m2Idx = 0, m3Idx = 0;
+    let timelineChosen = [];
+
+    // MODULE 1: AIRFLOW QUESTIONS (Hal. 136-140, 160)
+    const m1Data = [
+      {
+        q: 'Saat kita MENARIK NAPAS, bagaimana kondisi otot diafragma dan paru-paru kita?',
+        opts: [
+          { t: 'Otot diafragma kontraksi (mendatar) dan paru-paru mengembang.', ok: true },
+          { t: 'Otot diafragma relaksasi (melengkung ke atas) dan paru-paru mengempis.', ok: false },
+          { t: 'Paru-paru mengempis untuk mendorong oksigen keluar.', ok: false }
+        ],
+        info: 'Saat menarik napas, diafragma berkontraksi sehingga rongga dada membesar dan paru-paru mengembang.'
+      },
+      {
+        q: 'Urutan jalur masuknya udara dari luar tubuh hingga ke tempat pertukaran gas adalah...',
+        opts: [
+          { t: 'Hidung ➔ Trakea ➔ Bronkus ➔ Alveoli di Paru-paru', ok: true },
+          { t: 'Hidung ➔ Kerongkongan ➔ Lambung ➔ Paru-paru', ok: false },
+          { t: 'Mulut ➔ Usus Halus ➔ Bronkus ➔ Trakea', ok: false }
+        ],
+        info: 'Udara disaring di hidung, masuk ke trakea, bronkus, dan bertukar gas di alveoli.'
+      },
+      {
+        q: 'Di dalam alveoli paru-paru, terjadi pertukaran gas yaitu...',
+        opts: [
+          { t: 'Oksigen (O₂) masuk ke darah dan Karbon Dioksida (CO₂) dikeluarkan.', ok: true },
+          { t: 'Karbon Dioksida (CO₂) masuk ke darah dan Oksigen dibuang.', ok: false },
+          { t: 'Udara diubah menjadi sari makanan.', ok: false }
+        ],
+        info: 'Alveoli menyerap Oksigen untuk energi sel dan membuang sisa Karbon Dioksida.'
+      },
+      {
+        q: 'Mengapa menghirup asap kebakaran hutan (seperti kasus Hal. 160) sangat berbahaya bagi sistem pernapasan?',
+        opts: [
+          { t: 'Partikel beracun asap mengiritasi saluran napas dan memicu gangguan seperti asma atau infeksi paru.', ok: true },
+          { t: 'Asap kebakaran membuat kapasitas paru-paru bertambah kuat.', ok: false },
+          { t: 'Asap membantu kerja rambut hidung menyaring debu.', ok: false }
+        ],
+        info: 'Udara kotor/asap merusak saluran napas dan mengganggu pertukaran oksigen.'
+      }
+    ];
+
+    // MODULE 2: TYPING CASES (Hal. 143-160)
+    const m2Cases = [
+      {
+        q: 'Kasus 1 (Kerongkongan): Saat makanan ditelan, otot kerongkongan melakukan gerakan meremas dan mendorong makanan masuk ke lambung. Apa nama gerakan tersebut?',
+        explain: 'Gerak Peristaltik mendorong makanan secara teratur dari kerongkongan menuju lambung.',
+        validate: (v) => v.includes('peristaltik')
+      },
+      {
+        q: 'Kasus 2 (Lambung): Selain memiliki enzim pengolah nutrisi, lambung juga menghasilkan Asam Lambung. Apa fungsi Asam Lambung tersebut?',
+        explain: 'Asam lambung berfungsi membunuh kuman dan bakteri yang ikut terbawa bersama makanan.',
+        validate: (v) => v.includes('kuman') || v.includes('bakteri') || v.includes('membunuh')
+      },
+      {
+        q: 'Kasus 3 (Uji Pemahaman Hal. 160): Apa dampaknya bagi energi dan kondisi tubuh jika Usus Halus mengalami gangguan sehingga tidak bisa menyerap sari makanan?',
+        explain: 'Tubuh kekurangan nutrisi dan energi sehingga terasa lemas atau berat badan menurun.',
+        validate: (v) => v.includes('lemas') || v.includes('energi') || v.includes('nutrisi') || v.includes('kurang') || v.includes('gizi') || v.includes('berat')
+      },
+      {
+        q: 'Kasus 4 (Audit Menu Hal. 143): Bandingkan Menu A (nasi, ikan, sayur bayam, buah) vs Menu B (burger, sosis, keripik, es krim). Menu mana yang memberi energi stabil dan memenuhi 5 nutrisi seimbang?',
+        explain: 'Menu A memenuhi karbohidrat, protein, lemak sehat, vitamin, dan mineral secara seimbang.',
+        validate: (v) => v === 'a' || v.includes('menu a') || v.includes('nasi')
+      }
+    ];
+
+    // MODULE 3: TIMELINE & PUBERTY
+    const correctStages = [
+      '1. Embrio & Janin',
+      '2. Bayi',
+      '3. Balita (0–5 Tahun)',
+      '4. Anak-anak (6–10 Tahun)',
+      '5. Remaja / Pubertas'
+    ];
+
+    const m3Data = [
+      {
+        q: 'Mengapa tangisan bayi yang baru dilahirkan dianggap sangat penting sebagai tanda awal kehidupan di luar rahim (Hal. 152)?',
+        opts: [
+          { t: 'Sebagai tanda bahwa paru-paru bayi sudah mulai mengembang dan bernapas sendiri.', ok: true },
+          { t: 'Karena bayi langsung bisa makan makanan padat.', ok: false },
+          { t: 'Karena bayi sudah memasuki masa anak-anak.', ok: false }
+        ],
+        info: 'Tangisan pertama menandakan paru-paru bayi mulai aktif menghirup udara secara mandiri.'
+      },
+      {
+        q: 'Pada masa peralihan anak-anak menuju remaja (pubertas), perubahan apa yang terjadi secara alami?',
+        opts: [
+          { t: 'Perubahan fisik yang cepat, kematangan hormon, serta perkembangan kemandirian & emosi.', ok: true },
+          { t: 'Tinggi badan berhenti total selamanya.', ok: false },
+          { t: 'Manusia kembali ke fase balita.', ok: false }
+        ],
+        info: 'Pubertas adalah fase alami menuju kedewasaan fisik dan emosional.'
+      },
+      {
+        q: 'Manakah sikap paling bijak dalam menjaga diri selama masa pubertas (Hal. 155)?',
+        opts: [
+          { t: 'Menjaga kebersihan diri secara rutin, makan bergizi seimbang, dan terbuka berdiskusi dengan orang tua/guru.', ok: true },
+          { t: 'Menghindari semua makanan berprotein dan tidak pernah minum air putih.', ok: false },
+          { t: 'Memendam kebingungan sendirian tanpa mau bertanya kepada orang tua.', ok: false }
+        ],
+        info: 'Kebersihan diri, nutrisi seimbang, dan komunikasi terbuka membantu kita melewati pubertas dengan percaya diri.'
+      }
+    ];
+
+    function updateHUD(modNum) {
+      document.getElementById('val-score').innerText = score;
+      const acc = totalAtt === 0 ? 100 : Math.round((correctAtt / totalAtt) * 100);
+      document.getElementById('val-acc').innerText = `${acc}%`;
+      if (modNum) document.getElementById('val-mod').innerText = `${modNum} / 3`;
+    }
+
+    function switchMod(num) {
+      [1, 2, 3].forEach(i => {
+        document.getElementById(`tab-${i}`).classList.toggle('active', i === num);
+        document.getElementById(`pane-${i}`).style.display = i === num ? 'block' : 'none';
+      });
+      document.getElementById('pane-trophy').style.display = 'none';
+      updateHUD(num);
+      if (num === 1) renderM1();
+      if (num === 2) renderM2();
+      if (num === 3) renderTimeline();
+    }
+
+    function setBreath(mode) {
+      const svg = document.getElementById('lung-svg');
+      const dia = document.getElementById('diaphragm-path');
+      const txt = document.getElementById('sim-status-text');
+      document.getElementById('btn-inhale').classList.toggle('active', mode === 'inhale');
+      document.getElementById('btn-exhale').classList.toggle('active', mode === 'exhale');
+
+      if (mode === 'inhale') {
+        svg.classList.add('lung-inhale'); svg.classList.remove('lung-exhale');
+        dia.setAttribute('d', 'M24 114 Q80 122 136 114');
+        txt.innerText = 'Menarik Napas: Diafragma Kontraksi (Mendatar) & Paru-paru Mengembang';
+      } else {
+        svg.classList.add('lung-exhale'); svg.classList.remove('lung-inhale');
+        dia.setAttribute('d', 'M24 114 Q80 96 136 114');
+        txt.innerText = 'Buang Napas: Diafragma Relaksasi (Melengkung) & Paru-paru Mengempis';
+      }
+    }
+
+    function renderM1() {
+      if (m1Idx >= m1Data.length) { switchMod(2); return; }
+      const item = m1Data[m1Idx];
+      document.getElementById('m1-step').innerText = `Airflow Question ${m1Idx + 1} of ${m1Data.length}`;
+      document.getElementById('m1-q').innerText = item.q;
+      document.getElementById('m1-feedback').className = 'feedback-banner';
+
+      const wrap = document.getElementById('m1-opts');
+      wrap.innerHTML = '';
+      [...item.opts].sort(() => Math.random() - 0.5).forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'mcq-btn';
+        b.innerText = o.t;
+        b.onclick = () => {
+          totalAtt++;
+          const fb = document.getElementById('m1-feedback');
+          if (o.ok) {
+            correctAtt++; sndSuccess(); score += 20; updateHUD();
+            fb.className = 'feedback-banner success';
+            fb.innerHTML = `✨ Tepat! ${item.info} (+20 pts)`;
+            setTimeout(() => { m1Idx++; renderM1(); }, 1300);
+          } else {
+            sndError(); updateHUD();
+            fb.className = 'feedback-banner error';
+            fb.innerHTML = `🔍 Coba amati kembali simulator paru-paru dan diafragma di samping ya!`;
+          }
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function renderM2() {
+      if (m2Idx >= m2Cases.length) { switchMod(3); return; }
+      const c = m2Cases[m2Idx];
+      document.getElementById('m2-step').innerText = `Case ${m2Idx + 1} of ${m2Cases.length}`;
+      document.getElementById('m2-q').innerText = c.q;
+      const inp = document.getElementById('m2-input');
+      inp.value = '';
+      inp.focus();
+      document.getElementById('m2-feedback').className = 'feedback-banner';
+    }
+
+    function checkTypingCase() {
+      const inp = document.getElementById('m2-input');
+      const raw = inp.value.trim().toLowerCase().replace(/[.,!?'"]/g, '');
+      if (!raw) { inp.focus(); return; }
+
+      totalAtt++;
+      const c = m2Cases[m2Idx];
+      const fb = document.getElementById('m2-feedback');
+      if (c.validate(raw)) {
+        correctAtt++; sndSuccess(); score += 25; updateHUD();
+        fb.className = 'feedback-banner success';
+        fb.innerHTML = `✨ Analisis Cerdas! ${c.explain} (+25 pts)`;
+        setTimeout(() => { m2Idx++; renderM2(); }, 1500);
+      } else {
+        sndError(); updateHUD();
+        fb.className = 'feedback-banner error';
+        fb.innerHTML = `🔍 Jawaban masih kurang tepat. Periksa kata kunci fungsi organ / perbandingan menunya ya!`;
+      }
+    }
+
+    function renderTimeline() {
+      document.getElementById('timeline-part').style.display = 'block';
+      document.getElementById('puberty-part').style.display = 'none';
+      document.getElementById('m3-feedback').className = 'feedback-banner';
+      timelineChosen = [];
+      updateTimelineView();
+
+      const pool = document.getElementById('timeline-pool');
+      pool.innerHTML = '';
+      const shuffled = [...correctStages].sort(() => Math.random() - 0.5);
+      shuffled.forEach(st => {
+        const b = document.createElement('button');
+        b.className = 'stage-chip';
+        b.innerText = st.replace(/^\d+\.\s*/, '');
+        b.onclick = () => {
+          timelineChosen.push(st);
+          b.disabled = true;
+          updateTimelineView();
+        };
+        pool.appendChild(b);
+      });
+    }
+
+    function updateTimelineView() {
+      const box = document.getElementById('timeline-slots');
+      if (timelineChosen.length === 0) {
+        box.innerHTML = '<span style="color:#94A3B8; font-style:italic;">Klik kartu fase hidup di bawah sesuai urutan dari paling awal...</span>';
+      } else {
+        box.innerHTML = timelineChosen.map((s, idx) => `<span class="placed-pill">${idx + 1}. ${s.replace(/^\d+\.\s*/, '')}</span>`).join(' ➔ ');
+      }
+    }
+
+    function resetTimeline() { renderTimeline(); }
+
+    function checkTimeline() {
+      const fb = document.getElementById('m3-feedback');
+      totalAtt++;
+      const ok = timelineChosen.length === correctStages.length && timelineChosen.every((v, i) => v === correctStages[i]);
+      if (ok) {
+        correctAtt++; sndSuccess(); score += 30; updateHUD();
+        fb.className = 'feedback-banner success';
+        fb.innerHTML = '✨ Urutan Timeline Sempurna! Sekarang lanjut ke 3 analisis kasus pertumbuhan (+30 pts).';
+        setTimeout(() => {
+          document.getElementById('timeline-part').style.display = 'none';
+          document.getElementById('puberty-part').style.display = 'block';
+          fb.className = 'feedback-banner';
+          renderM3Puberty();
+        }, 1400);
+      } else {
+        sndError(); updateHUD();
+        fb.className = 'feedback-banner error';
+        fb.innerHTML = '❌ Urutan timeline belum tepat! Pastikan dimulai dari fase paling awal sebelum lahir hingga remaja.';
+      }
+    }
+
+    function renderM3Puberty() {
+      if (m3Idx >= m3Data.length) { showTrophy(); return; }
+      const item = m3Data[m3Idx];
+      document.getElementById('m3-step').innerText = `Growth Case ${m3Idx + 1} of ${m3Data.length}`;
+      document.getElementById('m3-q').innerText = item.q;
+      document.getElementById('m3-feedback').className = 'feedback-banner';
+
+      const wrap = document.getElementById('m3-opts');
+      wrap.innerHTML = '';
+      [...item.opts].sort(() => Math.random() - 0.5).forEach(o => {
+        const b = document.createElement('button');
+        b.className = 'mcq-btn';
+        b.innerText = o.t;
+        b.onclick = () => {
+          totalAtt++;
+          const fb = document.getElementById('m3-feedback');
+          if (o.ok) {
+            correctAtt++; sndSuccess(); score += 20; updateHUD();
+            fb.className = 'feedback-banner success';
+            fb.innerHTML = `✨ Tepat! ${item.info} (+20 pts)`;
+            setTimeout(() => { m3Idx++; renderM3Puberty(); }, 1300);
+          } else {
+            sndError(); updateHUD();
+            fb.className = 'feedback-banner error';
+            fb.innerHTML = '🔍 Pikirkan kembali dari sisi pertumbuhan alami dan perawatan diri yang bijak.';
+          }
+        };
+        wrap.appendChild(b);
+      });
+    }
+
+    function showTrophy() {
+      sndTrophy();
+      confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
+      [1, 2, 3].forEach(i => document.getElementById(`pane-${i}`).style.display = 'none');
+      document.getElementById('final-score').innerText = score;
+      document.getElementById('pane-trophy').style.display = 'block';
+    }
+
+    function restartStudio() {
+      score = 0; totalAtt = 0; correctAtt = 0;
+      m1Idx = 0; m2Idx = 0; m3Idx = 0;
+      switchMod(1);
+    }
+
+    updateHUD(1);
+    renderM1();
+  </script>
+</body>
+</html>
