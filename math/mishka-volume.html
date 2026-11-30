@@ -433,7 +433,7 @@
     <div id="tab-quest" class="hidden">
       <div class="score-banner">
         <span>✏️ Papan Sketsa Langsung & Misi Soal Cerita Ujian</span>
-        <span>Skor Mishka: <span id="quest-score">0</span> / 400</span>
+        <span>Skor Mishka: <span id="quest-score">0</span> / 200</span>
       </div>
 
       <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:16px; font-weight:600;">
@@ -475,80 +475,10 @@
         <div id="fb-1" class="feedback-box"></div>
       </div>
 
-      <!-- KASUS 2 -->
+      <!-- KASUS 2 (Sebelumnya Kasus 4) -->
       <div class="quest-card">
         <div class="quest-header">
-          <span class="quest-tag">KASUS 2 • AKUARIUM & LITER (URAIAN SAS)</span>
-          <span style="font-size:0.85rem; color:var(--lavender); font-weight:700;">100 Poin</span>
-        </div>
-        <div class="quest-story">
-          💧 <strong>Akuarium Kaca Estetik:</strong> Sebuah akuarium balok memiliki panjang <strong>60 cm</strong>, lebar <strong>40 cm</strong>, dan tinggi <strong>50 cm</strong>. Saat ini akuarium baru terisi <strong>3/4 bagian</strong>. Berapa <strong>Liter</strong> air yang ada di dalamnya sekarang?
-        </div>
-        <button class="doodle-btn" onclick="toggleDoodle(2)">✏️ Buka / Tutup Papan Sketsa Gambar Langsung</button>
-        <div id="doodle-2" class="doodle-box">
-          <div class="whiteboard-box">
-            <div class="wb-toolbar">
-              <span style="font-size:0.83rem; font-weight:800; color:#475569;">🎨 Gambar Sketsa Akuarium 3/4 Bagian</span>
-              <div class="wb-tools">
-                <button class="wb-color-btn active" style="background:#BE185D;" onclick="setWbColor(2, '#BE185D', this)"></button>
-                <button class="wb-color-btn" style="background:#7C3AED;" onclick="setWbColor(2, '#7C3AED', this)"></button>
-                <button class="wb-color-btn" style="background:#0D9488;" onclick="setWbColor(2, '#0D9488', this)"></button>
-                <button class="wb-color-btn" style="background:#1E293B;" onclick="setWbColor(2, '#1E293B', this)"></button>
-                <button class="wb-action-btn" onclick="setWbEraser(2, this)">🧹 Hapus</button>
-                <button class="wb-action-btn" onclick="clearWb(2)">Reset</button>
-              </div>
-            </div>
-            <canvas id="wb-canvas-2" class="wb-canvas" width="800" height="230"></canvas>
-          </div>
-        </div>
-        <div class="opt-grid">
-          <button class="opt-btn" onclick="checkQuest(this, 2, false, '120 Liter itu volume kalau terisi PENUH! Jangan lupa baru terisi 3/4 bagian.')">A. 120 Liter</button>
-          <button class="opt-btn" onclick="checkQuest(this, 2, true, 'BRILIAN! Volume penuh = 120.000 cm³ = 120 Liter. Lalu 3/4 × 120 = 90 Liter!')">B. 90 Liter</button>
-          <button class="opt-btn" onclick="checkQuest(this, 2, false, '30 Liter itu bagian yang masih kosong (1/4 bagian), bukan yang terisi.')">C. 30 Liter</button>
-          <button class="opt-btn" onclick="checkQuest(this, 2, false, 'Cek pembagian 1.000-nya saat mengubah cm³ ke Liter!')">D. 900 Liter</button>
-        </div>
-        <div id="fb-2" class="feedback-box"></div>
-      </div>
-
-      <!-- KASUS 3 -->
-      <div class="quest-card">
-        <div class="quest-header">
-          <span class="quest-tag">KASUS 3 • BANGUN GABUNGAN BENTUK L</span>
-          <span style="font-size:0.85rem; color:var(--lavender); font-weight:700;">100 Poin</span>
-        </div>
-        <div class="quest-story">
-          🏗️ <strong>Modul Rak Bertingkat:</strong> Sebuah rak kayu berbentuk huruf L terdiri dari dua balok: Bagian Menara Kiri berukuran <strong>4 cm × 3 cm × 10 cm</strong>, dan Bagian Sayap Kanan berukuran <strong>6 cm × 3 cm × 5 cm</strong>. Berapa total volume rak kayu tersebut?
-        </div>
-        <button class="doodle-btn" onclick="toggleDoodle(3)">✏️ Buka / Tutup Papan Sketsa Gambar Langsung</button>
-        <div id="doodle-3" class="doodle-box">
-          <div class="whiteboard-box">
-            <div class="wb-toolbar">
-              <span style="font-size:0.83rem; font-weight:800; color:#475569;">🎨 Gambar & Belah Bangun L di Sini</span>
-              <div class="wb-tools">
-                <button class="wb-color-btn active" style="background:#BE185D;" onclick="setWbColor(3, '#BE185D', this)"></button>
-                <button class="wb-color-btn" style="background:#7C3AED;" onclick="setWbColor(3, '#7C3AED', this)"></button>
-                <button class="wb-color-btn" style="background:#0D9488;" onclick="setWbColor(3, '#0D9488', this)"></button>
-                <button class="wb-color-btn" style="background:#1E293B;" onclick="setWbColor(3, '#1E293B', this)"></button>
-                <button class="wb-action-btn" onclick="setWbEraser(3, this)">🧹 Hapus</button>
-                <button class="wb-action-btn" onclick="clearWb(3)">Reset</button>
-              </div>
-            </div>
-            <canvas id="wb-canvas-3" class="wb-canvas" width="800" height="230"></canvas>
-          </div>
-        </div>
-        <div class="opt-grid">
-          <button class="opt-btn" onclick="checkQuest(this, 3, false, '120 cm³ baru volume Menara Kiri saja! Sayap Kanannya belum dijumlahkan.')">A. 120 cm³</button>
-          <button class="opt-btn" onclick="checkQuest(this, 3, false, 'Coba cek lagi: 4×3×10 = 120, dan 6×3×5 = 90. Jumlahkan keduanya!')">B. 180 cm³</button>
-          <button class="opt-btn" onclick="checkQuest(this, 3, true, 'SEMPURNA! V1 (120) + V2 (90) = 210 cm³!')">C. 210 cm³</button>
-          <button class="opt-btn" onclick="checkQuest(this, 3, false, 'Terlalu besar! Pastikan sisi kanan tidak terhitung dua kali.')">D. 300 cm³</button>
-        </div>
-        <div id="fb-3" class="feedback-box"></div>
-      </div>
-
-      <!-- KASUS 4 -->
-      <div class="quest-card">
-        <div class="quest-header">
-          <span class="quest-tag">KASUS 4 • MENCARI TINGGI YANG HILANG</span>
+          <span class="quest-tag">KASUS 2 • MENCARI TINGGI YANG HILANG</span>
           <span style="font-size:0.85rem; color:var(--lavender); font-weight:700;">100 Poin</span>
         </div>
         <div class="quest-story">
