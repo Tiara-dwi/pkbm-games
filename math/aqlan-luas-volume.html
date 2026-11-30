@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skatepark Explorer: Luas & Volume — Aqlan (Kelas 4)</title>
+  <style>
+    :root {
+      --bg: #F0F9FF;
+      --card: #FFFFFF;
+      --cobalt: #2563EB;
+      --emerald: #059669;
+      --emerald-light: #D1FAE5;
+      --orange: #EA580C;
+      --orange-light: #FFEDD5;
+      --text: #0F172A;
+      --muted: #64748B;
+      --radius: 20px;
+      --shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.12);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #2563EB 0%, #059669 100%);
+      color: white;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(37, 99, 235, 0.25);
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    .header h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 6px; }
+    .header p { font-size: 0.95rem; opacity: 0.95; max-width: 620px; margin: 0 auto; }
+    .nav-btn {
+      position: absolute;
+      left: 16px;
+      top: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .container { max-width: 960px; margin: 24px auto; padding: 0 16px; }
+
+    .tab-bar {
+      display: flex;
+      gap: 10px;
+      background: #DBEAFE;
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 170px;
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #1D4ED8;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn.active {
+      background: white;
+      color: var(--orange);
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid #DBEAFE;
+      margin-bottom: 24px;
+    }
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--cobalt);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* GRID PAINTER */
+    .tool-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .tool-btn {
+      border: 2px solid #CBD5E1;
+      background: white;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .tool-btn.active {
+      border-color: var(--cobalt);
+      background: #EFF6FF;
+      color: var(--cobalt);
+    }
+
+    .grid-board {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 4px;
+      max-width: 480px;
+      margin: 0 auto 16px;
+      background: #CBD5E1;
+      padding: 6px;
+      border-radius: 12px;
+      user-select: none;
+    }
+    .grid-cell {
+      aspect-ratio: 1 / 1;
+      background: white;
+      border-radius: 4px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.1s;
+    }
+    .grid-cell:hover { transform: scale(0.95); }
+    .grid-cell.full { background: #10B981; }
+    .grid-cell.half {
+      background: linear-gradient(to bottom right, #F97316 50%, white 50%);
+    }
+
+    .mission-bar {
+      background: #EFF6FF;
+      border: 2px solid #BFDBFE;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB 0%, #1D4ED8 100%);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .btn-orange {
+      background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    /* VOLUME LAB */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    @media (max-width: 768px) {
+      .sim-grid { grid-template-columns: 1fr; }
+      .nav-btn { position: static; display: inline-block; margin-bottom: 12px; }
+    }
+    .canvas-box {
+      background: #F8FAFC;
+      border: 2px dashed #93C5FD;
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 270px;
+    }
+    .slider-group { margin-bottom: 14px; }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 4px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--cobalt); }
+
+    /* QUIZ */
+    .quiz-card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      border: 2px solid #DBEAFE;
+      margin-bottom: 18px;
+    }
+    .quiz-q {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      background: #F0F9FF;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border-left: 4px solid var(--cobalt);
+    }
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 560px) { .opt-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.94rem;
+    }
+    .opt-btn:hover { border-color: var(--cobalt); background: #EFF6FF; }
+    .opt-btn.correct { background: #D1FAE5; border-color: #059669; color: #065F46; }
+    .opt-btn.wrong { background: #FEE2E2; border-color: #DC2626; color: #991B1B; }
+    .fb-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: none;
+    }
+    .fb-box.show { display: block; }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <a href="index.html" class="nav-btn">← Portal Math</a>
+    <div class="header-badge">KINETIC EXPLORER • KELAS 4 BAB 4</div>
+    <h1>🛹 Skatepark Explorer: Luas & Volume</h1>
+    <p>Gambar area langsung di Papan Grid cm², susun kubus satuan 3D, dan taklukkan konversi Liter!</p>
+  </div>
+
+  <div class="container">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('grid', this)">🟦 1. Papan Gambar Luas (cm²)</button>
+      <button class="tab-btn" onclick="switchTab('vol', this)">🧊 2. Kubus Satuan & Liter</button>
+      <button class="tab-btn" onclick="switchTab('quiz', this)">🔥 3. Tantangan Cepat Aqlan</button>
+    </div>
+
+    <!-- TAB 1: GRID PAINTER -->
+    <div id="tab-grid">
+      <div class="card">
+        <div class="card-title">🎨 Gambar Bangun Datar di Papan Petak (1 Kotak = 1 cm²)</div>
+        <div class="tool-row">
+          <button class="tool-btn active" id="tool-full" onclick="setGridTool('full', this)">🟩 Kotak Penuh (1 cm²)</button>
+          <button class="tool-btn" id="tool-half" onclick="setGridTool('half', this)">🟧 Setengah Kotak (0,5 cm²)</button>
+          <button class="tool-btn" id="tool-erase" onclick="setGridTool('empty', this)">⬜ Hapus Kotak</button>
+          <button class="tool-btn" onclick="clearGrid()" style="margin-left:auto; color:#DC2626;">Reset Papan</button>
+        </div>
+
+        <div id="grid-board" class="grid-board"></div>
+
+        <div class="mission-bar">
+          <div>
+            <div style="font-size:0.85rem; color:var(--muted); font-weight:700;">TARGET MISI GAMBAR <span id="mission-idx">1</span>/3:</div>
+            <div id="mission-text" style="font-size:1.1rem; font-weight:800; color:var(--cobalt);">
+              Warnai bangun dengan total luas tepat 8 cm²!
+            </div>
+            <div style="font-size:0.95rem; font-weight:800; color:var(--emerald); margin-top:4px;">
+              Luas Gambarmu Sekarang: <span id="live-area">0</span> cm²
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-primary" onclick="checkGridMission()">Cek Gambarku!</button>
+            <button class="btn-orange" onclick="nextGridMission()">Misi Berikutnya →</button>
+          </div>
+        </div>
+        <div id="grid-fb" class="fb-box"></div>
+      </div>
+    </div>
+
+    <!-- TAB 2: VOLUME & LITER -->
+    <div id="tab-vol" class="hidden">
+      <div class="card">
+        <div class="card-title">🧊 Susun Tumpukan Kubus Satuan (1 cm³)</div>
+        <div class="sim-grid">
+          <div class="canvas-box">
+            <canvas id="cube-canvas" width="380" height="260" style="max-width:100%; height:auto;"></canvas>
+          </div>
+          <div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Baris Samping</span><span id="v-p" style="color:var(--cobalt);">3 kubus</span></div>
+              <input type="range" id="r-p" min="1" max="5" value="3" oninput="updateCubes()">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Baris Belakang</span><span id="v-l" style="color:var(--cobalt);">2 kubus</span></div>
+              <input type="range" id="r-l" min="1" max="4" value="2" oninput="updateCubes()">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Tingkat Ke Atas</span><span id="v-t" style="color:var(--cobalt);">2 tingkat</span></div>
+              <input type="range" id="r-t" min="1" max="4" value="2" oninput="updateCubes()">
+            </div>
+            <div style="background:#EFF6FF; border:2px solid #BFDBFE; border-radius:14px; padding:14px;">
+              <div id="cube-explain" style="font-weight:700; font-size:0.92rem; color:#334155;">
+                1 lapisan bawah = 3 × 2 = 6 kubus<br>Ditumpuk 2 tingkat = 6 × 2
+              </div>
+              <div id="cube-total" style="font-size:1.4rem; font-weight:900; color:var(--orange); margin-top:4px;">
+                Total = 12 kubus satuan (12 cm³)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">🥤 Jembatan Botol Minum: Liter ↔ Mililiter (ml)</div>
+        <div class="slider-group">
+          <div class="slider-label">
+            <span>Geser Volume Air:</span>
+            <span id="liter-label" style="color:var(--emerald); font-size:1.1rem;">1,5 Liter = 1.500 ml</span>
+          </div>
+          <input type="range" id="r-liter" min="250" max="5000" step="250" value="1500" oninput="updateLiter()">
+        </div>
+        <div style="font-size:0.9rem; color:var(--muted); font-weight:600;">
+          💡 Ingat aturan Aqlan: <strong>1 Liter = 1.000 ml</strong>. Setara dengan <strong><span id="juice-count">6</span> kotak jus</strong> ukuran 250 ml!
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: QUIZ -->
+    <div id="tab-quiz" class="hidden">
+      <div style="background:linear-gradient(135deg,#EA580C,#F97316); color:white; padding:12px 18px; border-radius:14px; display:flex; justify-content:space-between; font-weight:800; margin-bottom:18px;">
+        <span>🔥 Arena Tantangan Cepat Aqlan</span>
+        <span>Skor: <span id="q-score">0</span> / 500</span>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-q">1. Aqlan ingin mengukur luas lapangan basket di sekolah. Satuan baku mana yang paling tepat dipakai?</div>
+        <div class="opt-grid">
+          <button class="opt-btn" onclick="checkQuiz(this, 1, false, 'cm² terlalu kecil untuk lapangan basket yang luas!')">A. Sentimeter persegi (cm²)</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 1, true, 'TEPAT! Lapangan basket luasnya besar, jadi pakai meter persegi (m²)!')">B. Meter persegi (m²)</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 1, false, 'Liter adalah satuan untuk volume cairan, bukan luas lapangan.')">C. Liter (l)</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 1, false, 'Mililiter untuk isi cairan yang sedikit.')">D. Mililiter (ml)</button>
+        </div>
+        <div id="qfb-1" class="fb-box"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-q">2. Sebuah gambar di buku berpetak (1 kotak = 1 cm²) memiliki 9 kotak penuh dan 4 buah setengah kotak (segitiga). Berapa luas seluruhnya?</div>
+        <div class="opt-grid">
+          <button class="opt-btn" onclick="checkQuiz(this, 2, false, 'Ingat: 2 buah setengah kotak = 1 kotak penuh! Jadi 4 setengah kotak = 2 kotak penuh.')">A. 13 cm²</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 2, true, 'KEREN! 4 setengah kotak = 2 kotak penuh. Jadi 9 + 2 = 11 cm²!')">B. 11 cm²</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 2, false, 'Jangan lupa menambahkan 4 setengah kotak-nya ya!')">C. 9 cm²</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 2, false, 'Coba pasangkan 2 segitiga menjadi 1 kotak penuh!')">D. 10 cm²</button>
+        </div>
+        <div id="qfb-2" class="fb-box"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-q">3. Aqlan membawa 2 botol air berukuran 1 Liter dan 1 kotak susu 250 ml. Berapa total mililiter (ml) minuman Aqlan?</div>
+        <div class="opt-grid">
+          <button class="opt-btn" onclick="checkQuiz(this, 3, false, '1 Liter = 1.000 ml. Kalau 2 botol 1 Liter berarti 2.000 ml, lalu tambah 250 ml!')">A. 1.250 ml</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 3, true, 'BULLS-EYE! 2.000 ml + 250 ml = 2.250 ml!')">B. 2.250 ml</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 3, false, '252 ml terlalu sedikit, ingat 1 Liter = 1.000 ml!')">C. 252 ml</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 3, false, 'Cek penjumlahannya: 2.000 + 250 = 2.250 ml.')">D. 2.500 ml</button>
+        </div>
+        <div id="qfb-3" class="fb-box"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-q">4. Sebuah kotak diisi kubus satuan 1 cm³. Lapisan bawahnya ada 4 kubus ke samping dan 3 kubus ke belakang. Jika ditumpuk 2 tingkat, berapa volumenya?</div>
+        <div class="opt-grid">
+          <button class="opt-btn" onclick="checkQuiz(this, 4, false, '12 cm³ baru 1 lapisan bawah saja! Belum dikali 2 tingkat.')">A. 12 cm³</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 4, false, '9 cm³ salah hitung, coba cek: 4 × 3 = 12, lalu 12 × 2 = ...')">B. 9 cm³</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 4, true, 'MANTAP! (4 × 3) × 2 = 12 × 2 = 24 cm³!')">C. 24 cm³</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 4, false, 'Coba hitung perlahan: 4 × 3 = 12. Lalu 12 × 2 = 24.')">D. 18 cm³</button>
+        </div>
+        <div id="qfb-4" class="fb-box"></div>
+      </div>
+
+      <div class="quiz-card">
+        <div class="quiz-q">5. Urutkan minuman berikut dari yang isinya PALING SEDIKIT: Botol A (1 Liter 200 ml), Botol B (950 ml), Botol C (2 Liter).</div>
+        <div class="opt-grid">
+          <button class="opt-btn" onclick="checkQuiz(this, 5, true, 'AKURAT! B = 950 ml, A = 1.200 ml, C = 2.000 ml!')">A. Botol B → Botol A → Botol C</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 5, false, 'Botol A itu 1.200 ml, lebih banyak dari Botol B (950 ml).')">B. Botol A → Botol B → Botol C</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 5, false, 'Botol C itu 2.000 ml, paling banyak!')">C. Botol C → Botol A → Botol B</button>
+          <button class="opt-btn" onclick="checkQuiz(this, 5, false, 'Ubah semua ke ml dulu sebelum mengurutkan!')">D. Botol B → Botol C → Botol A</button>
+        </div>
+        <div id="qfb-5" class="fb-box"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let currentTool = 'full';
+    const cells = Array(40).fill('empty');
+    const missions = [
+      { target: 8, text: 'Warnai bangun dengan total luas tepat 8 cm²!' },
+      { target: 6.5, text: 'Warnai bangun dengan total luas tepat 6,5 cm² (pakai setengah kotak)!' },
+      { target: 12, text: 'Warnai bangun dengan total luas tepat 12 cm²!' }
+    ];
+    let missionIdx = 0;
+    let qScore = 0;
+    const solvedQ = new Set();
+
+    function playBeep(freq, dur) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-bar .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-grid').classList.add('hidden');
+      document.getElementById('tab-vol').classList.add('hidden');
+      document.getElementById('tab-quiz').classList.add('hidden');
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      if (tab === 'vol') updateCubes();
+      playBeep(520, 0.05);
+    }
+
+    function buildGrid() {
+      const board = document.getElementById('grid-board');
+      board.innerHTML = '';
+      for (let i = 0; i < 40; i++) {
+        const div = document.createElement('div');
+        div.className = 'grid-cell';
+        div.onclick = () => paintCell(i, div);
+        board.appendChild(div);
+      }
+    }
+
+    function setGridTool(tool, btn) {
+      currentTool = tool;
+      document.querySelectorAll('.tool-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function paintCell(idx, el) {
+      cells[idx] = currentTool;
+      el.className = 'grid-cell' + (currentTool !== 'empty' ? ' ' + currentTool : '');
+      updateArea();
+      playBeep(480, 0.03);
+    }
+
+    function clearGrid() {
+      cells.fill('empty');
+      document.querySelectorAll('.grid-cell').forEach(el => el.className = 'grid-cell');
+      updateArea();
+      document.getElementById('grid-fb').classList.remove('show');
+    }
+
+    function updateArea() {
+      let total = 0;
+      cells.forEach(c => {
+        if (c === 'full') total += 1;
+        else if (c === 'half') total += 0.5;
+      });
+      document.getElementById('live-area').textContent = String(total).replace('.', ',');
+      return total;
+    }
+
+    function checkGridMission() {
+      const total = updateArea();
+      const target = missions[missionIdx].target;
+      const fb = document.getElementById('grid-fb');
+      fb.classList.add('show');
+      if (total === target) {
+        fb.style.background = '#D1FAE5';
+        fb.style.color = '#065F46';
+        fb.textContent = '✅ KEREN AQLAN! Luas gambarmu tepat ' + String(target).replace('.', ',') + ' cm²!';
+        playBeep(700, 0.12);
+      } else {
+        fb.style.background = '#FEE2E2';
+        fb.style.color = '#991B1B';
+        fb.textContent = '❌ Sekarang luasnya masih ' + String(total).replace('.', ',') + ' cm². Target kita ' + String(target).replace('.', ',') + ' cm²!';
+        playBeep(260, 0.12);
+      }
+    }
+
+    function nextGridMission() {
+      missionIdx = (missionIdx + 1) % missions.length;
+      document.getElementById('mission-idx').textContent = missionIdx + 1;
+      document.getElementById('mission-text').textContent = missions[missionIdx].text;
+      clearGrid();
+    }
+
+    function updateCubes() {
+      const p = parseInt(document.getElementById('r-p').value);
+      const l = parseInt(document.getElementById('r-l').value);
+      const t = parseInt(document.getElementById('r-t').value);
+      document.getElementById('v-p').textContent = p + ' kubus';
+      document.getElementById('v-l').textContent = l + ' kubus';
+      document.getElementById('v-t').textContent = t + ' tingkat';
+      const base = p * l;
+      const tot = base * t;
+      document.getElementById('cube-explain').innerHTML =
+        `1 lapisan bawah = ${p} × ${l} = ${base} kubus<br>Ditumpuk ${t} tingkat = ${base} × ${t}`;
+      document.getElementById('cube-total').textContent = `Total = ${tot} kubus satuan (${tot} cm³)`;
+
+      const canvas = document.getElementById('cube-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const unit = 24;
+      const dx = unit * 0.866;
+      const dy = unit * 0.5;
+      const ox = canvas.width / 2 - (p - l) * dx * 0.5;
+      const oy = canvas.height - 35;
+
+      function iso(x, y, z) {
+        return { x: ox + (x - y) * dx, y: oy - z * unit - (x + y) * dy };
+      }
+
+      for (let z = 0; z < t; z++) {
+        for (let y = l - 1; y >= 0; y--) {
+          for (let x = p - 1; x >= 0; x--) {
+            const p0 = iso(x, y, z), px = iso(x + 1, y, z), py = iso(x, y + 1, z);
+            const pz = iso(x, y, z + 1), pxz = iso(x + 1, y, z + 1), pyz = iso(x, y + 1, z + 1), pxyz = iso(x + 1, y + 1, z + 1);
+            ctx.strokeStyle = '#1E3A8A';
+            ctx.lineWidth = 1.2;
+            ctx.fillStyle = '#93C5FD';
+            ctx.beginPath(); ctx.moveTo(pz.x, pz.y); ctx.lineTo(pxz.x, pxz.y); ctx.lineTo(pxyz.x, pxyz.y); ctx.lineTo(pyz.x, pyz.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#60A5FA';
+            ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(py.x, py.y); ctx.lineTo(pyz.x, pyz.y); ctx.lineTo(pz.x, pz.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+            ctx.fillStyle = '#3B82F6';
+            ctx.beginPath(); ctx.moveTo(p0.x, p0.y); ctx.lineTo(px.x, px.y); ctx.lineTo(pxz.x, pxz.y); ctx.lineTo(pz.x, pz.y); ctx.closePath(); ctx.fill(); ctx.stroke();
+          }
+        }
+      }
+    }
+
+    function updateLiter() {
+      const ml = parseInt(document.getElementById('r-liter').value);
+      const literStr = String(ml / 1000).replace('.', ',');
+      document.getElementById('liter-label').textContent = `${literStr} Liter = ${ml.toLocaleString('id-ID')} ml`;
+      document.getElementById('juice-count').textContent = ml / 250;
+    }
+
+    function checkQuiz(btn, qId, isCorrect, msg) {
+      const card = btn.closest('.quiz-card');
+      card.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      const fb = document.getElementById('qfb-' + qId);
+      fb.classList.add('show');
+      if (isCorrect) {
+        btn.classList.add('correct');
+        fb.style.background = '#D1FAE5';
+        fb.style.color = '#065F46';
+        fb.textContent = '✅ ' + msg;
+        if (!solvedQ.has(qId)) {
+          solvedQ.add(qId);
+          qScore += 100;
+          document.getElementById('q-score').textContent = qScore;
+        }
+        playBeep(700, 0.12);
+      } else {
+        btn.classList.add('wrong');
+        fb.style.background = '#FEE2E2';
+        fb.style.color = '#991B1B';
+        fb.textContent = '❌ ' + msg;
+        playBeep(250, 0.12);
+      }
+    }
+
+    buildGrid();
+  </script>
+</body>
+</html>

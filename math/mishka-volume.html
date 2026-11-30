@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Studio Arsitek 3D: Volume Kubus & Balok — Mishka (Kelas 5)</title>
+  <style>
+    :root {
+      --bg: #FAF5FF;
+      --card-bg: #FFFFFF;
+      --lavender: #7C3AED;
+      --lavender-light: #EDE9FE;
+      --rose: #BE185D;
+      --rose-light: #FFE4E6;
+      --teal: #0D9488;
+      --teal-light: #CCFBF1;
+      --gold: #D97706;
+      --text: #1E1B4B;
+      --text-muted: #64748B;
+      --shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.1), 0 8px 10px -6px rgba(124, 58, 237, 0.05);
+      --radius: 20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #4F46E5 0%, #7C3AED 50%, #BE185D 100%);
+      color: white;
+      padding: 24px 20px;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 4px 20px rgba(124, 58, 237, 0.25);
+    }
+    .header-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(6px);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 8px;
+    }
+    .header h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 6px; }
+    .header p { font-size: 0.95rem; opacity: 0.95; max-width: 640px; margin: 0 auto; }
+    .nav-btn {
+      position: absolute;
+      left: 16px;
+      top: 20px;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      transition: all 0.2s;
+    }
+    .nav-btn:hover { background: rgba(255, 255, 255, 0.35); }
+
+    .container { max-width: 980px; margin: 24px auto; padding: 0 16px; }
+
+    .tab-bar {
+      display: flex;
+      gap: 10px;
+      background: #EDE9FE;
+      padding: 6px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      flex: 1;
+      min-width: 170px;
+      border: none;
+      background: transparent;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--lavender);
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .tab-btn.active {
+      background: white;
+      color: var(--rose);
+      box-shadow: 0 4px 12px rgba(124, 58, 237, 0.15);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(124, 58, 237, 0.1);
+      margin-bottom: 24px;
+    }
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--lavender);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 768px) {
+      .sim-grid { grid-template-columns: 1fr; }
+      .nav-btn { position: static; display: inline-block; margin-bottom: 12px; }
+    }
+
+    .canvas-box {
+      background: #F8FAFC;
+      border: 2px dashed #C4B5FD;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 320px;
+    }
+
+    .slider-group { margin-bottom: 16px; }
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .slider-val {
+      background: var(--lavender-light);
+      color: var(--lavender);
+      padding: 2px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+    }
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--lavender);
+      cursor: pointer;
+    }
+
+    .formula-box {
+      background: linear-gradient(135deg, #EEF2FF 0%, #FDF2F8 100%);
+      border: 2px solid #DDD6FE;
+      border-radius: 16px;
+      padding: 16px;
+      margin-top: 12px;
+    }
+    .formula-big {
+      font-size: 1.45rem;
+      font-weight: 900;
+      color: var(--rose);
+      margin: 6px 0;
+    }
+    .liter-pill {
+      display: inline-block;
+      background: var(--teal-light);
+      color: #0F766E;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+
+    /* QUEST & WHITEBOARD */
+    .quest-card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      border: 2px solid #E9D5FF;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.06);
+    }
+    .quest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .quest-tag {
+      background: var(--lavender-light);
+      color: var(--lavender);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .quest-story {
+      font-size: 1.02rem;
+      color: var(--text);
+      background: #FAF5FF;
+      padding: 14px 16px;
+      border-radius: 12px;
+      border-left: 4px solid var(--rose);
+      margin-bottom: 14px;
+    }
+
+    .doodle-btn {
+      background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 100%);
+      color: white;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .doodle-box { display: block; margin-bottom: 14px; }
+    .doodle-box.collapsed { display: none; }
+
+    .whiteboard-box {
+      border: 2px solid #C4B5FD;
+      border-radius: 14px;
+      overflow: hidden;
+      background: white;
+    }
+    .wb-toolbar {
+      background: #F5F3FF;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 1px solid #DDD6FE;
+    }
+    .wb-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .wb-color-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid white;
+      box-shadow: 0 0 0 1px #CBD5E1;
+      cursor: pointer;
+    }
+    .wb-color-btn.active { box-shadow: 0 0 0 2px #1E1B4B; transform: scale(1.12); }
+    .wb-action-btn {
+      background: white;
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #334155;
+    }
+    .wb-action-btn.active { background: #1E1B4B; color: white; }
+    .wb-canvas {
+      display: block;
+      width: 100%;
+      height: 230px;
+      cursor: crosshair;
+      touch-action: none;
+      background-image:
+        linear-gradient(to right, rgba(124, 58, 237, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(124, 58, 237, 0.07) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 560px) { .opt-grid { grid-template-columns: 1fr; } }
+    .opt-btn {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s;
+    }
+    .opt-btn:hover { border-color: var(--lavender); background: #FAF5FF; }
+    .opt-btn.correct { background: #D1FAE5; border-color: #059669; color: #065F46; }
+    .opt-btn.wrong { background: #FFE4E6; border-color: #E11D48; color: #9F1239; }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+
+    .score-banner {
+      background: linear-gradient(135deg, #0D9488 0%, #059669 100%);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .conv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-top: 12px;
+    }
+    .conv-card {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 14px;
+      padding: 16px;
+    }
+    .conv-input {
+      width: 100%;
+      padding: 10px 12px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      border: 2px solid #C4B5FD;
+      border-radius: 10px;
+      margin-top: 8px;
+      color: var(--lavender);
+    }
+
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <a href="index.html" class="nav-btn">← Portal Math</a>
+    <div class="header-badge">ARCHITECTURAL STUDIO • KELAS 5 BAB 6</div>
+    <h1>🧊 Studio Arsitek 3D: Volume Kubus & Balok</h1>
+    <p>Rancang bangun ruang 3D secara langsung, sketsa soal cerita di papan gambar, dan taklukkan konversi Liter!</p>
+  </div>
+
+  <div class="container">
+    <div class="tab-bar">
+      <button class="tab-btn active" onclick="switchTab('sim', this)">🧊 1. Lab Simulator 3D</button>
+      <button class="tab-btn" onclick="switchTab('quest', this)">✏️ 2. Sketsa & Misi Ujian</button>
+      <button class="tab-btn" onclick="switchTab('conv', this)">💧 3. Konverter & Rumus</button>
+    </div>
+
+    <!-- TAB 1: 3D SIMULATOR -->
+    <div id="tab-sim">
+      <div class="card">
+        <div class="card-title">🏗️ Rancang Bangun Ruang 3D (Kubus Satuan 1 cm³)</div>
+        <div style="display:flex; gap:10px; margin-bottom:16px; flex-wrap:wrap;">
+          <button id="mode-balok" class="tab-btn active" style="flex:none; padding:8px 18px; border:2px solid #DDD6FE;" onclick="setShapeMode('balok')">📦 Mode Balok (p × l × t)</button>
+          <button id="mode-kubus" class="tab-btn" style="flex:none; padding:8px 18px; border:2px solid #DDD6FE;" onclick="setShapeMode('kubus')">🧊 Mode Kubus (s × s × s)</button>
+        </div>
+
+        <div class="sim-grid">
+          <div class="canvas-box">
+            <canvas id="iso-canvas" width="440" height="300" style="max-width:100%; height:auto;"></canvas>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-top:6px; font-weight:600;">
+              Setiap 1 kotak kecil = 1 kubus satuan (1 cm³)
+            </div>
+          </div>
+
+          <div>
+            <div id="balok-controls">
+              <div class="slider-group">
+                <div class="slider-label"><span>Panjang (p)</span><span class="slider-val" id="val-p">4 cm</span></div>
+                <input type="range" id="rng-p" min="1" max="8" value="4" oninput="updateSim()">
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><span>Lebar (l)</span><span class="slider-val" id="val-l">3 cm</span></div>
+                <input type="range" id="rng-l" min="1" max="6" value="3" oninput="updateSim()">
+              </div>
+              <div class="slider-group">
+                <div class="slider-label"><span>Tinggi (t)</span><span class="slider-val" id="val-t">2 cm</span></div>
+                <input type="range" id="rng-t" min="1" max="6" value="2" oninput="updateSim()">
+              </div>
+            </div>
+
+            <div id="kubus-controls" class="hidden">
+              <div class="slider-group">
+                <div class="slider-label"><span>Panjang Sisi (s)</span><span class="slider-val" id="val-s">3 cm</span></div>
+                <input type="range" id="rng-s" min="1" max="6" value="3" oninput="updateSim()">
+              </div>
+              <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:12px;">
+                Pada kubus, panjang, lebar, dan tinggi selalu sama!
+              </p>
+            </div>
+
+            <div class="formula-box">
+              <div style="font-size:0.85rem; font-weight:800; color:var(--lavender);">HASIL PERHITUNGAN LIVE:</div>
+              <div id="sim-steps" style="font-size:0.95rem; font-weight:700; margin-top:4px; color:#334155;">
+                1 lapisan dasar = 4 × 3 = 12 kubus<br>
+                Ditumpuk 2 lapisan = 12 × 2
+              </div>
+              <div class="formula-big" id="sim-result">V = 24 cm³</div>
+              <div class="liter-pill" id="sim-liter">Kapasitas = 0.024 Liter (24 ml)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: QUEST + WHITEBOARD SKETSA LANGSUNG -->
+    <div id="tab-quest" class="hidden">
+      <div class="score-banner">
+        <span>✏️ Papan Sketsa Langsung & Misi Soal Cerita Ujian</span>
+        <span>Skor Mishka: <span id="quest-score">0</span> / 400</span>
+      </div>
+
+      <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:16px; font-weight:600;">
+        💡 <strong>Alur Arsitek Mishka:</strong> Baca Cerita ➔ <strong>Gambar bangunnya langsung di Papan Sketsa</strong> ➔ Tulis angka p, l, t ➔ Hitung & Pilih Jawaban!
+      </p>
+
+      <!-- KASUS 1 -->
+      <div class="quest-card">
+        <div class="quest-header">
+          <span class="quest-tag">KASUS 1 • KUBUS ORGANIZER</span>
+          <span style="font-size:0.85rem; color:var(--lavender); font-weight:700;">100 Poin</span>
+        </div>
+        <div class="quest-story">
+          🧊 <strong>Kotak Penyimpanan Meja:</strong> Mishka merancang kotak organizer berbentuk <strong>kubus</strong> dengan panjang sisi <strong>5 cm</strong>. Berapa cm³ volume kotak tersebut?
+        </div>
+        <button class="doodle-btn" onclick="toggleDoodle(1)">✏️ Buka / Tutup Papan Sketsa Gambar Langsung</button>
+        <div id="doodle-1" class="doodle-box">
+          <div class="whiteboard-box">
+            <div class="wb-toolbar">
+              <span style="font-size:0.83rem; font-weight:800; color:#475569;">🎨 Gambar Sketsa Kubus di Sini</span>
+              <div class="wb-tools">
+                <button class="wb-color-btn active" style="background:#BE185D;" onclick="setWbColor(1, '#BE185D', this)"></button>
+                <button class="wb-color-btn" style="background:#7C3AED;" onclick="setWbColor(1, '#7C3AED', this)"></button>
+                <button class="wb-color-btn" style="background:#0D9488;" onclick="setWbColor(1, '#0D9488', this)"></button>
+                <button class="wb-color-btn" style="background:#1E293B;" onclick="setWbColor(1, '#1E293B', this)"></button>
+                <button class="wb-action-btn" onclick="setWbEraser(1, this)">🧹 Hapus</button>
+                <button class="wb-action-btn" onclick="clearWb(1)">Reset</button>
+              </div>
+            </div>
+            <canvas id="wb-canvas-1" class="wb-canvas" width="800" height="230"></canvas>
+          </div>
+        </div>
+        <div class="opt-grid">
+          <button class="opt-btn" onclick="checkQuest(this, 1, false, 'Hati-hati! 5 + 5 + 5 itu penjumlahan, untuk volume harus dikali (5 × 5 × 5).')">A. 15 cm³</button>
+          <button class="opt-btn" onclick="checkQuest(this, 1, false, '25 cm² adalah luas satu sisinya (5 × 5), belum dikalikan tingginya!')">B. 25 cm³</button>
+          <button class="opt-btn" onclick="checkQuest(this, 1, true, 'TEPAT SEKALI! V = 5 × 5 × 5 = 125 cm³!')">C. 125 cm³</button>
+          <button class="opt-btn" onclick="checkQuest(this, 1, false, 'Coba hitung ulang: 5 × 5 = 25, lalu 25 × 5 = ...')">D. 150 cm³</button>
+        </div>
+        <div id="fb-1" class="feedback-box"></div>
+      </div>
+
+      <!-- KASUS 2 -->
+      <div class="quest-card">
+        <div class="quest-header">
+          <span class="quest-tag">KASUS 2 • AKUARIUM & LITER (URAIAN SAS)</span>
+          <span style="font-size:0.85rem; color:var(--lavender); font-weight:700;">100 Poin</span>
+        </div>
+        <div class="quest-story">
+          💧 <strong>Akuarium Kaca Estetik:</strong> Sebuah akuarium balok memiliki panjang <strong>60 cm</strong>, lebar <strong>40 cm</strong>, dan tinggi <strong>50 cm</strong>. Saat ini akuarium baru terisi <strong>3/4 bagian</strong>. Berapa <strong>Liter</strong> air yang ada di dalamnya sekarang?
+        </div>
+        <button class="doodle-btn" onclick="toggleDoodle(2)">✏️ Buka / Tutup Papan Sketsa Gambar Langsung</button>
+        <div id="doodle-2" class="doodle-box">
+          <div class="whiteboard-box">
+            <div class="wb-toolbar">
+              <span style="font-size:0.83rem; font-weight:800; color:#475569;">🎨 Gambar Sketsa Akuarium 3/4 Bagian</span>
+              <div class="wb-tools">
+                <button class="wb-color-btn active" style="background:#BE185D;" onclick="setWbColor(2, '#BE185D', this)"></button>
+                <button class="wb-color-btn" style="background:#7C3AED;" onclick="setWbColor(2, '#7C3AED', this)"></button>
+                <button class="wb-color-btn" style="background:#0D9488;" onclick="setWbColor(2, '#0D9488', this)"></button>
+                <button class="wb-color-btn" style="background:#1E293B;" onclick="setWbColor(2, '#1E293B', this)"></button>
+                <button class="wb-action-btn" onclick="setWbEraser(2, this)">🧹 Hapus</button>
+                <button class="wb-action-btn" onclick="clearWb(2)">Reset</button>
+              </div>
+            </div>
+            <canvas id="wb-canvas-2" class="wb-canvas" width="800" height="230"></canvas>
+          </div>
+        </div>
+        <div class="opt-grid">
+          <button class="opt-btn" onclick="checkQuest(this, 2, false, '120 Liter itu volume kalau terisi PENUH! Jangan lupa baru terisi 3/4 bagian.')">A. 120 Liter</button>
+          <button class="opt-btn" onclick="checkQuest(this, 2, true, 'BRILIAN! Volume penuh = 120.000 cm³ = 120 Liter. Lalu 3/4 × 120 = 90 Liter!')">B. 90 Liter</button>
+          <button class="opt-btn" onclick="checkQuest(this, 2, false, '30 Liter itu bagian yang masih kosong (1/4 bagian), bukan yang terisi.')">C. 30 Liter</button>
+          <button class="opt-btn" onclick="checkQuest(this, 2, false, 'Cek pembagian 1.000-nya saat mengubah cm³ ke Liter!')">D. 900 Liter</button>
+        </div>
+        <div id="fb-2" class="feedback-box"></div>
+      </div>
+
+      <!-- KASUS 3 -->
+      <div class="quest-card">
+        <div class="quest-header">
+          <span class="quest-tag">KASUS 3 • BANGUN GABUNGAN BENTUK L</span>
+          <span style="font-size:0.85rem; color:var(--lavender); font-weight:700;">100 Poin</span>
+        </div>
+        <div class="quest-story">
+          🏗️ <strong>Modul Rak Bertingkat:</strong> Sebuah rak kayu berbentuk huruf L terdiri dari dua balok: Bagian Menara Kiri berukuran <strong>4 cm × 3 cm × 10 cm</strong>, dan Bagian Sayap Kanan berukuran <strong>6 cm × 3 cm × 5 cm</strong>. Berapa total volume rak kayu tersebut?
+        </div>
+        <button class="doodle-btn" onclick="toggleDoodle(3)">✏️ Buka / Tutup Papan Sketsa Gambar Langsung</button>
+        <div id="doodle-3" class="doodle-box">
+          <div class="whiteboard-box">
+            <div class="wb-toolbar">
+              <span style="font-size:0.83rem; font-weight:800; color:#475569;">🎨 Gambar & Belah Bangun L di Sini</span>
+              <div class="wb-tools">
+                <button class="wb-color-btn active" style="background:#BE185D;" onclick="setWbColor(3, '#BE185D', this)"></button>
+                <button class="wb-color-btn" style="background:#7C3AED;" onclick="setWbColor(3, '#7C3AED', this)"></button>
+                <button class="wb-color-btn" style="background:#0D9488;" onclick="setWbColor(3, '#0D9488', this)"></button>
+                <button class="wb-color-btn" style="background:#1E293B;" onclick="setWbColor(3, '#1E293B', this)"></button>
+                <button class="wb-action-btn" onclick="setWbEraser(3, this)">🧹 Hapus</button>
+                <button class="wb-action-btn" onclick="clearWb(3)">Reset</button>
+              </div>
+            </div>
+            <canvas id="wb-canvas-3" class="wb-canvas" width="800" height="230"></canvas>
+          </div>
+        </div>
+        <div class="opt-grid">
+          <button class="opt-btn" onclick="checkQuest(this, 3, false, '120 cm³ baru volume Menara Kiri saja! Sayap Kanannya belum dijumlahkan.')">A. 120 cm³</button>
+          <button class="opt-btn" onclick="checkQuest(this, 3, false, 'Coba cek lagi: 4×3×10 = 120, dan 6×3×5 = 90. Jumlahkan keduanya!')">B. 180 cm³</button>
+          <button class="opt-btn" onclick="checkQuest(this, 3, true, 'SEMPURNA! V1 (120) + V2 (90) = 210 cm³!')">C. 210 cm³</button>
+          <button class="opt-btn" onclick="checkQuest(this, 3, false, 'Terlalu besar! Pastikan sisi kanan tidak terhitung dua kali.')">D. 300 cm³</button>
+        </div>
+        <div id="fb-3" class="feedback-box"></div>
+      </div>
+
+      <!-- KASUS 4 -->
+      <div class="quest-card">
+        <div class="quest-header">
+          <span class="quest-tag">KASUS 4 • MENCARI TINGGI YANG HILANG</span>
+          <span style="font-size:0.85rem; color:var(--lavender); font-weight:700;">100 Poin</span>
+        </div>
+        <div class="quest-story">
+          🔍 <strong>Kotak Arsip Misteri:</strong> Sebuah kotak arsip berbentuk balok memiliki volume <strong>1.200 cm³</strong>. Jika panjangnya <strong>15 cm</strong> dan lebarnya <strong>10 cm</strong>, berapakah <strong>tinggi</strong> kotak tersebut?
+        </div>
+        <button class="doodle-btn" onclick="toggleDoodle(4)">✏️ Buka / Tutup Papan Sketsa Gambar Langsung</button>
+        <div id="doodle-4" class="doodle-box">
+          <div class="whiteboard-box">
+            <div class="wb-toolbar">
+              <span style="font-size:0.83rem; font-weight:800; color:#475569;">🎨 Sketsa Balok & Tulis Rumus t = V ÷ (p × l)</span>
+              <div class="wb-tools">
+                <button class="wb-color-btn active" style="background:#BE185D;" onclick="setWbColor(4, '#BE185D', this)"></button>
+                <button class="wb-color-btn" style="background:#7C3AED;" onclick="setWbColor(4, '#7C3AED', this)"></button>
+                <button class="wb-color-btn" style="background:#0D9488;" onclick="setWbColor(4, '#0D9488', this)"></button>
+                <button class="wb-color-btn" style="background:#1E293B;" onclick="setWbColor(4, '#1E293B', this)"></button>
+                <button class="wb-action-btn" onclick="setWbEraser(4, this)">🧹 Hapus</button>
+                <button class="wb-action-btn" onclick="clearWb(4)">Reset</button>
+              </div>
+            </div>
+            <canvas id="wb-canvas-4" class="wb-canvas" width="800" height="230"></canvas>
+          </div>
+        </div>
+        <div class="opt-grid">
+          <button class="opt-btn" onclick="checkQuest(this, 4, false, 'Cek pembagiannya: 15 × 10 = 150. Lalu 1.200 ÷ 150 = ...')">A. 6 cm</button>
+          <button class="opt-btn" onclick="checkQuest(this, 4, true, 'TEPAT! 1.200 ÷ (15 × 10) = 1.200 ÷ 150 = 8 cm!')">B. 8 cm</button>
+          <button class="opt-btn" onclick="checkQuest(this, 4, false, 'Kalau t = 10 cm, volumenya jadi 15 × 10 × 10 = 1.500 cm³.')">C. 10 cm</button>
+          <button class="opt-btn" onclick="checkQuest(this, 4, false, 'Kalau t = 12 cm, volumenya jadi 1.800 cm³.')">D. 12 cm</button>
+        </div>
+        <div id="fb-4" class="feedback-box"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: KONVERTER & RUMUS -->
+    <div id="tab-conv" class="hidden">
+      <div class="card">
+        <div class="card-title">💧 Kalkulator Jembatan Satuan Volume</div>
+        <p style="font-size:0.92rem; color:var(--text-muted); margin-bottom:12px;">
+          Ketik angka di salah satu kotak untuk melihat konversi otomatis antara <strong>m³</strong>, <strong>Liter (dm³)</strong>, dan <strong>cm³ (ml)</strong>!
+        </p>
+        <div class="conv-grid">
+          <div class="conv-card">
+            <label style="font-weight:800; color:var(--lavender);">Meter Kubik (m³)</label>
+            <input type="number" step="any" id="inp-m3" class="conv-input" value="1" oninput="convertFrom('m3')">
+          </div>
+          <div class="conv-card">
+            <label style="font-weight:800; color:var(--teal);">Liter / dm³</label>
+            <input type="number" step="any" id="inp-l" class="conv-input" value="1000" oninput="convertFrom('l')">
+          </div>
+          <div class="conv-card">
+            <label style="font-weight:800; color:var(--rose);">cm³ / mililiter (ml)</label>
+            <input type="number" step="any" id="inp-cm3" class="conv-input" value="1000000" oninput="convertFrom('cm3')">
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">✨ Cheat Sheet Arsitek Mishka (Bab 6)</div>
+        <ul style="padding-left:20px; line-height:1.9; font-weight:600; color:#334155;">
+          <li><strong>Volume Balok:</strong> p × l × t &nbsp;|&nbsp; <strong>Volume Kubus:</strong> s × s × s</li>
+          <li><strong>Cari Tinggi Balok:</strong> t = Volume ÷ (p × l)</li>
+          <li><strong>Jebakan Satuan:</strong> Selalu samakan satuan panjang, lebar, tinggi sebelum dikali!</li>
+          <li><strong>Jembatan Air:</strong> 1 Liter = 1 dm³ = 1.000 cm³ (dari cm³ ke Liter cukup bagi 1.000!).</li>
+          <li><strong>Bangun Gabungan (L):</strong> Belah menjadi 2 balok utuh, hitung masing-masing, lalu jumlahkan!</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let shapeMode = 'balok';
+    let questScore = 0;
+    const solvedQuests = new Set();
+
+    const wbState = {
+      1: { color: '#BE185D', width: 3, isDrawing: false, lastX: 0, lastY: 0, initialized: false },
+      2: { color: '#BE185D', width: 3, isDrawing: false, lastX: 0, lastY: 0, initialized: false },
+      3: { color: '#BE185D', width: 3, isDrawing: false, lastX: 0, lastY: 0, initialized: false },
+      4: { color: '#BE185D', width: 3, isDrawing: false, lastX: 0, lastY: 0, initialized: false }
+    };
+
+    function playBeep(freq, dur) {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.frequency.value = freq;
+        osc.type = 'sine';
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + dur);
+      } catch (e) {}
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab-bar .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('tab-sim').classList.add('hidden');
+      document.getElementById('tab-quest').classList.add('hidden');
+      document.getElementById('tab-conv').classList.add('hidden');
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      if (tab === 'quest') {
+        [1, 2, 3, 4].forEach(id => { if (!wbState[id].initialized) initWhiteboard(id); });
+      }
+      playBeep(520, 0.05);
+    }
+
+    function setShapeMode(mode) {
+      shapeMode = mode;
+      document.getElementById('mode-balok').classList.toggle('active', mode === 'balok');
+      document.getElementById('mode-kubus').classList.toggle('active', mode === 'kubus');
+      document.getElementById('balok-controls').classList.toggle('hidden', mode !== 'balok');
+      document.getElementById('kubus-controls').classList.toggle('hidden', mode !== 'kubus');
+      updateSim();
+    }
+
+    function drawIsometricBox(p, l, t) {
+      const canvas = document.getElementById('iso-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      const unit = 22;
+      const dx = unit * 0.866;
+      const dy = unit * 0.5;
+      const ox = canvas.width / 2 - (p - l) * dx * 0.5;
+      const oy = canvas.height - 45;
+
+      function iso(x, y, z) {
+        return {
+          x: ox + (x - y) * dx,
+          y: oy - z * unit - (x + y) * dy
+        };
+      }
+
+      function drawCube(cx, cy, cz) {
+        const p0 = iso(cx, cy, cz);
+        const px = iso(cx + 1, cy, cz);
+        const py = iso(cx, cy + 1, cz);
+        const pxy = iso(cx + 1, cy + 1, cz);
+        const pz = iso(cx, cy, cz + 1);
+        const pxz = iso(cx + 1, cy, cz + 1);
+        const pyz = iso(cx, cy + 1, cz + 1);
+        const pxyz = iso(cx + 1, cy + 1, cz + 1);
+
+        // Top face
+        ctx.fillStyle = '#DDD6FE';
+        ctx.strokeStyle = '#5B21B6';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.moveTo(pz.x, pz.y); ctx.lineTo(pxz.x, pxz.y); ctx.lineTo(pxyz.x, pxyz.y); ctx.lineTo(pyz.x, pyz.y);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // Left-front face (along x=0 -> actually y face)
+        ctx.fillStyle = '#C4B5FD';
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y); ctx.lineTo(py.x, py.y); ctx.lineTo(pyz.x, pyz.y); ctx.lineTo(pz.x, pz.y);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+
+        // Right-front face
+        ctx.fillStyle = '#A78BFA';
+        ctx.beginPath();
+        ctx.moveTo(p0.x, p0.y); ctx.lineTo(px.x, px.y); ctx.lineTo(pxz.x, pxz.y); ctx.lineTo(pz.x, pz.y);
+        ctx.closePath(); ctx.fill(); ctx.stroke();
+      }
+
+      // Draw back-to-front so occlusion is exact
+      for (let z = 0; z < t; z++) {
+        for (let y = l - 1; y >= 0; y--) {
+          for (let x = p - 1; x >= 0; x--) {
+            drawCube(x, y, z);
+          }
+        }
+      }
+
+      // Labels
+      ctx.fillStyle = '#BE185D';
+      ctx.font = 'bold 14px Segoe UI';
+      const lp = iso(p / 2, 0, 0);
+      ctx.fillText('p = ' + p + ' cm', lp.x + 8, lp.y + 20);
+      const ll = iso(0, l / 2, 0);
+      ctx.fillText('l = ' + l + ' cm', ll.x - 58, ll.y + 20);
+      const lt = iso(p, 0, t / 2);
+      ctx.fillText('t = ' + t + ' cm', lt.x + 10, lt.y);
+    }
+
+    function updateSim() {
+      let p, l, t;
+      if (shapeMode === 'balok') {
+        p = parseInt(document.getElementById('rng-p').value);
+        l = parseInt(document.getElementById('rng-l').value);
+        t = parseInt(document.getElementById('rng-t').value);
+        document.getElementById('val-p').textContent = p + ' cm';
+        document.getElementById('val-l').textContent = l + ' cm';
+        document.getElementById('val-t').textContent = t + ' cm';
+      } else {
+        const s = parseInt(document.getElementById('rng-s').value);
+        p = l = t = s;
+        document.getElementById('val-s').textContent = s + ' cm';
+      }
+
+      const base = p * l;
+      const vol = base * t;
+      const liter = (vol / 1000).toFixed(3).replace(/\.?0+$/, '');
+      document.getElementById('sim-steps').innerHTML =
+        `1 lapisan dasar = ${p} × ${l} = ${base} kubus<br>Ditumpuk ${t} lapisan = ${base} × ${t}`;
+      document.getElementById('sim-result').textContent = `V = ${vol} cm³`;
+      document.getElementById('sim-liter').textContent = `Kapasitas = ${liter} Liter (${vol} ml)`;
+
+      drawIsometricBox(p, l, t);
+    }
+
+    function toggleDoodle(id) {
+      const box = document.getElementById('doodle-' + id);
+      box.classList.toggle('collapsed');
+      if (!wbState[id].initialized) initWhiteboard(id);
+    }
+
+    function initWhiteboard(id) {
+      const canvas = document.getElementById('wb-canvas-' + id);
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        let cx = e.clientX, cy = e.clientY;
+        if (e.touches && e.touches.length > 0) {
+          cx = e.touches[0].clientX; cy = e.touches[0].clientY;
+        }
+        return {
+          x: (cx - rect.left) * (canvas.width / rect.width),
+          y: (cy - rect.top) * (canvas.height / rect.height)
+        };
+      }
+
+      function start(e) {
+        wbState[id].isDrawing = true;
+        const pos = getPos(e);
+        wbState[id].lastX = pos.x;
+        wbState[id].lastY = pos.y;
+        if (e.type === 'touchstart') e.preventDefault();
+      }
+      function move(e) {
+        if (!wbState[id].isDrawing) return;
+        const pos = getPos(e);
+        ctx.globalCompositeOperation = wbState[id].color === 'ERASER' ? 'destination-out' : 'source-over';
+        ctx.strokeStyle = wbState[id].color === 'ERASER' ? 'rgba(0,0,0,1)' : wbState[id].color;
+        ctx.lineWidth = wbState[id].width;
+        ctx.beginPath();
+        ctx.moveTo(wbState[id].lastX, wbState[id].lastY);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+        wbState[id].lastX = pos.x;
+        wbState[id].lastY = pos.y;
+        if (e.type === 'touchmove') e.preventDefault();
+      }
+      function stop() { wbState[id].isDrawing = false; }
+
+      canvas.addEventListener('mousedown', start);
+      canvas.addEventListener('mousemove', move);
+      canvas.addEventListener('mouseup', stop);
+      canvas.addEventListener('mouseleave', stop);
+      canvas.addEventListener('touchstart', start, { passive: false });
+      canvas.addEventListener('touchmove', move, { passive: false });
+      canvas.addEventListener('touchend', stop);
+      wbState[id].initialized = true;
+    }
+
+    function setWbColor(id, color, btn) {
+      wbState[id].color = color;
+      wbState[id].width = 3;
+      const parent = btn.closest('.wb-tools');
+      parent.querySelectorAll('.wb-color-btn, .wb-action-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function setWbEraser(id, btn) {
+      wbState[id].color = 'ERASER';
+      wbState[id].width = 16;
+      const parent = btn.closest('.wb-tools');
+      parent.querySelectorAll('.wb-color-btn, .wb-action-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function clearWb(id) {
+      const canvas = document.getElementById('wb-canvas-' + id);
+      canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    function checkQuest(btn, qId, isCorrect, msg) {
+      const card = btn.closest('.quest-card');
+      card.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('correct', 'wrong'));
+      const fb = document.getElementById('fb-' + qId);
+      fb.classList.add('show');
+
+      if (isCorrect) {
+        btn.classList.add('correct');
+        fb.style.background = '#D1FAE5';
+        fb.style.color = '#065F46';
+        fb.textContent = '✅ ' + msg;
+        if (!solvedQuests.has(qId)) {
+          solvedQuests.add(qId);
+          questScore += 100;
+          document.getElementById('quest-score').textContent = questScore;
+        }
+        playBeep(680, 0.12);
+      } else {
+        btn.classList.add('wrong');
+        fb.style.background = '#FFE4E6';
+        fb.style.color = '#9F1239';
+        fb.textContent = '❌ ' + msg;
+        playBeep(240, 0.14);
+      }
+    }
+
+    function convertFrom(src) {
+      const m3El = document.getElementById('inp-m3');
+      const lEl = document.getElementById('inp-l');
+      const cm3El = document.getElementById('inp-cm3');
+      const val = parseFloat(document.getElementById('inp-' + src).value);
+      if (isNaN(val)) return;
+      if (src === 'm3') {
+        lEl.value = +(val * 1000).toFixed(6);
+        cm3El.value = +(val * 1000000).toFixed(6);
+      } else if (src === 'l') {
+        m3El.value = +(val / 1000).toFixed(6);
+        cm3El.value = +(val * 1000).toFixed(6);
+      } else {
+        lEl.value = +(val / 1000).toFixed(6);
+        m3El.value = +(val / 1000000).toFixed(6);
+      }
+    }
+
+    updateSim();
+  </script>
+</body>
+</html>
