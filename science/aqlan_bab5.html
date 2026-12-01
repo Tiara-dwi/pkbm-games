@@ -152,11 +152,6 @@
     .feedback-box.correct { background: #DCFCE7; border: 2px solid #16A34A; color: #14532D; }
     .feedback-box.wrong { background: #FEE2E2; border: 2px solid #EF4444; color: #7F1D1D; }
 
-    .teacher-cue {
-      background: #FFFBEB; border-left: 4px solid #F59E0B; padding: 10px 14px;
-      font-size: 0.84rem; color: #92400E; margin-top: 10px; border-radius: 0 8px 8px 0;
-    }
-
     /* Question Pills */
     .q-pills { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .q-pill {
@@ -333,7 +328,6 @@
           { t: 'D. Energi potensial ➔ energi cahaya ➔ energi gerak', ok: false }
         ],
         trap: '⚠️ JEBAKAN KATA KUNCI: Jangan terbalik antara energi awal dan energi akhir! Roti lapis = BATERAI kimia tubuh. Meluncur = Gerak. Keringat = Panas.',
-        teacher: '💬 Naskah Bu Tiara: "Aqlan, cari kata pertama: Roti lapis itu baterai kimia kita. Saat meluncur = Gerak. Keringat dan badan gerah = Panas. Jadi urutannya: Kimia ➔ Gerak ➔ Panas!"',
         renderSvg: () => `
           <svg width="100%" height="130" viewBox="0 0 540 130" style="max-width:500px;">
             <rect x="20" y="25" width="140" height="75" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
@@ -370,7 +364,6 @@
           { t: 'D. Gas karbon monoksida (CO)', ok: false }
         ],
         trap: '⚠️ JEBAKAN KATA KUNCI: Siswa sering buru-buru memilih CO₂ karena ingat tumbuhan butuh CO₂. Kata kuncinya: DIHASILKAN!',
-        teacher: '💬 Naskah Bu Tiara: "Aqlan, lihat kata kuncinya: DIHASILKAN! Pohon itu baik banget: dia bersihkan CO₂, lalu kasih hadiah OKSIGEN segar buat kita bernapas!"',
         renderSvg: () => `
           <svg width="100%" height="150" viewBox="0 0 520 150" style="max-width:480px;">
             <path d="M 260,25 C 340,25 380,75 340,125 C 300,135 220,135 180,125 C 140,75 180,25 260,25 Z" fill="#4ADE80" stroke="#15803D" stroke-width="3"/>
@@ -398,7 +391,6 @@
           { t: 'D. Mesin motor yang cepat panas karena gesekan antar komponen', ok: false }
         ],
         trap: '⚠️ JEBAKAN KATA KUNCI: Siswa membaca cepat hanya melihat "gaya gesek" lalu memilih ban aus atau rantai berkarat. Padahal keduanya MERUGIKAN!',
-        teacher: '💬 Naskah Bu Tiara: "Aqlan, kalau sol sepatu skater kamu licin tanpa gerigi, apa yang terjadi saat ngerem? Pasti jatuh! Jadi sol bergerigi itu MENGUNTUNGKAN!"',
         renderSvg: () => `
           <svg width="100%" height="140" viewBox="0 0 500 140" style="max-width:460px;">
             <rect x="150" y="15" width="200" height="110" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="3"/>
@@ -421,7 +413,6 @@
           { t: 'D. Barat Daya', ok: false }
         ],
         trap: '⚠️ JEBAKAN KATA KUNCI: Siswa sering asal menjawab Utara karena Utara ada di bagian atas peta. Ingat: Lawan arah BARAT selalu TIMUR!',
-        teacher: '💬 Naskah Bu Tiara: "Aqlan, berdiri di depan kamera! Depanmu Barat. Punggungmu di belakang pasti menghadap ke lawannya, yaitu TIMUR!"',
         renderSvg: () => `
           <svg width="100%" height="150" viewBox="0 0 500 150" style="max-width:460px;">
             <line x1="250" y1="15" x2="250" y2="135" stroke="#CBD5E1" stroke-width="3"/>
@@ -448,7 +439,6 @@
           { t: 'D. Bearing logam baja di dalam roda', ok: false }
         ],
         trap: '⚠️ JEBAKAN KATA KUNCI: Siswa membaca cepat dan mengira bearing roda tidak bisa ditarik. Bearing terbuat dari BAJA (bisa ditarik). Yang TIDAK BISA ditarik adalah RODA KARET!',
-        teacher: '💬 Naskah Bu Tiara: "Aqlan, coba tempelkan magnet kulkas ke karet penghapusmu, nempel tidak? Tidak! Karet bukan logam besi!"',
         renderSvg: () => `
           <svg width="100%" height="140" viewBox="0 0 500 140" style="max-width:460px;">
             <rect x="80" y="40" width="80" height="40" rx="4" fill="#EF4444"/>
@@ -474,7 +464,6 @@
           { t: 'D. Gaya magnet bumi yang menarik logam di skateboard', ok: false }
         ],
         trap: '⚠️ JEBAKAN KATA KUNCI: Mengira dorongan kaki menghasilkan gaya pegas. Yang menarik kembali ke bawah adalah GRAVITASI!',
-        teacher: '💬 Naskah Bu Tiara: "Aqlan, setinggi apa pun kamu melompat, bumi selalu setia memelukmu kembali berkat gaya GRAVITASI!"',
         renderSvg: () => `
           <svg width="100%" height="150" viewBox="0 0 500 150" style="max-width:460px;">
             <line x1="50" y1="130" x2="450" y2="130" stroke="#334155" stroke-width="4"/>
@@ -498,7 +487,6 @@
           { t: 'D. Peternak sapi perah di daerah dingin', ok: false }
         ],
         trap: '⚠️ JEBAKAN KATA KUNCI: Perhatikan bentang alamnya: PESISIR PANTAI. Kubis dan sapi perah ada di dataran tinggi pegunungan!',
-        teacher: '💬 Naskah Bu Tiara: "Aqlan, di pantai ada apa? Air laut dan panas terik matahari! Air laut dijemur jadi kristal garam, dan ikannya ditangkap nelayan!"',
         renderSvg: () => `
           <svg width="100%" height="130" viewBox="0 0 500 130" style="max-width:460px;">
             <rect x="150" y="15" width="200" height="100" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
@@ -521,7 +509,6 @@
           { t: 'D. Samudra Atlantik di sebelah barat', ok: false }
         ],
         trap: '⚠️ JEBAKAN KATA KUNCI: Tertukar antara angin dari Asia (Hujan) dengan angin dari Australia (Kemarau/Kering)!',
-        teacher: '💬 Naskah Bu Tiara: "Trik Ingat Aqlan: ASIA = Air melimpah (Hujan). AUSTRALIA = Gersang panas (Kemarau)!"',
         renderSvg: () => `
           <svg width="100%" height="130" viewBox="0 0 500 130" style="max-width:460px;">
             <rect x="50" y="30" width="100" height="70" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
@@ -550,7 +537,6 @@
           { t: 'D. Gas Nitrogen alami', ok: false }
         ],
         trap: '⚠️ JEBAKAN KATA KUNCI: Mengira Oksigen berbahaya. Oksigen itu teman kita! Yang menahan panas berlebih adalah GAS KARBON DIOKSIDA (CO₂)!',
-        teacher: '💬 Naskah Bu Tiara: "Aqlan, bayangkan tidur pakai 5 lapis selimut tebal, gerah tidak? Nah, gas CO₂ itu seperti selimut yang bikin bumi makin gerah!"',
         renderSvg: () => `
           <svg width="100%" height="140" viewBox="0 0 500 140" style="max-width:460px;">
             <circle cx="250" cy="70" r="40" fill="#38BDF8"/>
@@ -574,7 +560,6 @@
           { t: 'D. Garis Bujur 0 Derajat', ok: false }
         ],
         trap: '⚠️ JEBAKAN KATA KUNCI: Tertukar antara Wallace (Barat-Tengah) dan Weber (Tengah-Timur)!',
-        teacher: '💬 Naskah Bu Tiara: "Trik Ingat Aqlan: W = Wallace paling barat, Weber paling timur. Komodo dijaga di tengah-tengah oleh keduanya!"',
         renderSvg: () => `
           <svg width="100%" height="130" viewBox="0 0 500 130" style="max-width:460px;">
             <rect x="40" y="30" width="110" height="70" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
@@ -632,7 +617,6 @@
 
         <div id="jebakan-feedback-aqlan" class="feedback-box">
           <div id="jebakan-fb-text-aqlan"></div>
-          <div class="teacher-cue">${d.teacher}</div>
           <div style="background:#FFF1F2; border-left:4px solid #F43F5E; padding:8px 12px; margin-top:8px; border-radius:0 8px 8px 0; font-size:0.84rem; color:#881337;">
             ${d.trap}
           </div>
