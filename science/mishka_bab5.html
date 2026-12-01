@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Bagaimana Kita Hidup dan Bertumbuh: Human Energy &amp; Growth Studio (Mishka - Kelas 5)</title>
+  <title>Mishka Studio: Lab IPAS & Bedah Soal SAS (Kelas 5)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,406 +20,326 @@
       --parchment-border: #3E2723;
       --ink: #1E293B;
       --lamp-gold: #FFD54F;
+      --card-bg: #FFFFFF;
+      --border-color: #E2E8F0;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(180deg, #FF0099 0%, #FF1493 22%, #D4F972 65%, #00FF66 100%);
+      background: linear-gradient(180deg, #1E1B4B 0%, #312E81 25%, #4F46E5 60%, #4338CA 100%);
       color: var(--ink);
       min-height: 100vh;
-      padding: 24px 14px 60px;
+      padding: 20px 14px 60px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      position: relative;
     }
 
-    body::before {
-      content: "";
-      position: fixed;
-      top: 0; left: 0; width: 100%; height: 100%;
-      background: repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0px, rgba(0,0,0,0.02) 2px, transparent 2px, transparent 4px);
-      pointer-events: none;
-      z-index: 99;
-    }
+    .container { width: 100%; max-width: 960px; }
 
-    .container { width: 100%; max-width: 860px; position: relative; z-index: 2; }
-
-    header { text-align: center; margin-bottom: 20px; }
-    .pill-tags-cluster {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;
+    /* Top Navigation */
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
     }
-    .canva-blue-badge {
-      background: var(--royal-blue);
-      color: #FFFFFF;
-      font-family: 'Courier New', monospace;
-      font-weight: 700;
-      font-size: 0.78rem;
-      letter-spacing: 0.5px;
-      padding: 4px 14px;
-      border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0, 17, 255, 0.35);
-      text-transform: uppercase;
-    }
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-weight: 900;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      color: var(--cyber-yellow);
-      text-shadow: 3px 3px 0px #FF007F, -2px -2px 0px #FF007F, 0 6px 18px rgba(0,0,0,0.28);
-      line-height: 1.1;
-    }
-    .subtitle {
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: #FFFFFF;
-      background: rgba(0, 17, 255, 0.75);
-      display: inline-block;
-      padding: 4px 16px;
-      border-radius: 999px;
-      margin-top: 8px;
-    }
-
-    /* HUD */
-    .hud-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 18px;
-    }
-    .hud-box {
-      background: var(--parchment);
-      border: 3px solid var(--parchment-border);
-      border-radius: 16px;
-      padding: 10px;
-      text-align: center;
-      box-shadow: 0 6px 16px rgba(0,0,0,0.16);
-    }
-    .hud-lbl { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748B; }
-    .hud-val { font-family: 'League Spartan', sans-serif; font-size: 1.55rem; font-weight: 900; color: var(--royal-blue); }
-
-    /* Nav Tabs */
-    .mod-nav {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px;
-    }
-    .mod-tab-btn {
-      background: rgba(255, 253, 245, 0.85);
-      border: 3px solid var(--parchment-border);
-      border-radius: 14px;
-      padding: 10px 8px;
-      cursor: pointer;
-      font-family: 'League Spartan', sans-serif;
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--ink);
-      display: flex; flex-direction: column; align-items: center; gap: 2px;
+    .back-btn {
+      background: rgba(255,255,255,0.9); border: 2px solid var(--parchment-border);
+      color: var(--ink); font-weight: 700; font-size: 0.85rem; padding: 8px 16px;
+      border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
       transition: all 0.2s;
     }
-    .mod-tab-btn .subtag { font-family: 'Poppins', sans-serif; font-size: 0.72rem; font-weight: 500; color: #475569; }
-    .mod-tab-btn.active {
-      background: var(--royal-blue);
-      color: #FFFFFF;
-      border-color: var(--cyber-yellow);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(0, 17, 255, 0.35);
-    }
-    .mod-tab-btn.active .subtag { color: #E2E8F0; }
+    .back-btn:hover { transform: translateY(-2px); background: #FFF; }
 
-    /* Parchment Card + Lamp */
+    .header-badge {
+      background: var(--cyber-yellow); color: #000; font-weight: 900;
+      padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; border: 2px solid #000;
+      text-transform: uppercase; letter-spacing: 0.5px;
+    }
+
+    /* Main Title Card */
+    .hero-card {
+      background: var(--parchment); border: 4px solid var(--parchment-border);
+      border-radius: 20px; padding: 20px 24px; margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25); text-align: center; position: relative;
+    }
+    .hero-title {
+      font-family: 'League Spartan', sans-serif; font-size: 1.85rem; font-weight: 900;
+      color: #312E81; letter-spacing: -0.5px;
+    }
+    .hero-subtitle { font-size: 0.95rem; color: #475569; margin-top: 4px; font-weight: 600; }
+
+    /* Tab Switcher */
+    .tab-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: rgba(255, 253, 245, 0.9); border: 3px solid var(--parchment-border);
+      border-radius: 14px; padding: 12px 8px; cursor: pointer;
+      font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 0.95rem;
+      color: var(--ink); display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: all 0.2s; text-align: center;
+    }
+    .tab-btn .subtag { font-family: 'Poppins', sans-serif; font-size: 0.72rem; font-weight: 500; color: #64748B; }
+    .tab-btn.active {
+      background: #4F46E5; color: #FFF; border-color: var(--cyber-yellow);
+      transform: translateY(-2px); box-shadow: 0 6px 16px rgba(79, 70, 229, 0.4);
+    }
+    .tab-btn.active .subtag { color: #E0E7FF; }
+
+    /* Main Parchment Content Box */
     .parchment-card {
-      background: var(--parchment);
-      border: 4px solid var(--parchment-border);
-      border-radius: 24px;
-      padding: 36px 26px 28px;
-      box-shadow: 0 20px 44px rgba(0,0,0,0.24);
-      position: relative;
-      overflow: hidden;
-    }
-    .lamp-cord {
-      position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-      width: 4px; height: 14px; background: var(--parchment-border);
-    }
-    .lamp-cone {
-      position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
-      width: 110px; height: 22px;
-      background: linear-gradient(180deg, #F59E0B 0%, var(--lamp-gold) 100%);
-      border: 3px solid var(--parchment-border);
-      border-radius: 55px 55px 8px 8px;
-      box-shadow: 0 10px 30px rgba(255, 213, 79, 0.6);
+      background: var(--parchment); border: 4px solid var(--parchment-border);
+      border-radius: 24px; padding: 28px 24px; box-shadow: 0 16px 36px rgba(0,0,0,0.3);
+      position: relative; margin-bottom: 24px;
     }
 
-    .card-heading-box { text-align: center; margin-top: 10px; margin-bottom: 18px; }
-    .card-heading-title {
-      font-family: 'League Spartan', sans-serif;
-      font-size: 1.45rem;
-      font-weight: 900;
-      color: var(--royal-blue);
-      letter-spacing: 0.4px;
+    .section-header {
+      border-bottom: 2px dashed #CBD5E1; padding-bottom: 12px; margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
     }
-    .card-heading-sub { font-size: 0.9rem; color: #475569; margin-top: 4px; }
+    .section-title {
+      font-family: 'League Spartan', sans-serif; font-size: 1.45rem; font-weight: 900;
+      color: #312E81;
+    }
+    .section-desc { font-size: 0.88rem; color: #475569; margin-top: 2px; }
 
-    /* Module 1: Airflow Simulator */
-    .airflow-sim-box {
-      background: #FFFFFF;
-      border: 3px solid var(--parchment-border);
-      border-radius: 18px;
-      padding: 18px;
-      display: grid;
-      grid-template-columns: 220px 1fr;
-      gap: 18px;
-      align-items: center;
-      margin-bottom: 18px;
+    /* Interactive Visual Box */
+    .visual-stage {
+      background: #FFFFFF; border: 2.5px solid #CBD5E1; border-radius: 18px;
+      padding: 18px; margin-bottom: 20px; box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+      display: flex; flex-direction: column; align-items: center; position: relative;
     }
-    @media (max-width: 660px) { .airflow-sim-box { grid-template-columns: 1fr; text-align: center; } }
 
-    .sim-visual {
-      background: #F0F9FF;
-      border: 2px solid #BAE6FD;
-      border-radius: 14px;
-      padding: 14px;
-      text-align: center;
+    /* Options / Buttons */
+    .opt-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+    .opt-btn {
+      background: #FFFFFF; border: 2px solid #CBD5E1; border-radius: 12px;
+      padding: 12px 16px; text-align: left; font-size: 0.92rem; font-family: 'Poppins', sans-serif;
+      cursor: pointer; transition: all 0.2s; font-weight: 500; color: #1E293B;
+      display: flex; align-items: flex-start; gap: 10px;
     }
-    .lung-svg { width: 130px; height: 110px; transition: transform 0.5s ease; }
-    .lung-inhale { transform: scale(1.12); }
-    .lung-exhale { transform: scale(0.9); }
+    .opt-btn:hover { background: #EEF2FF; border-color: #6366F1; transform: translateX(3px); }
+    .opt-btn.correct { background: #ECFDF5 !important; border-color: #10B981 !important; color: #065F46 !important; font-weight: 700; }
+    .opt-btn.wrong { background: #FEF2F2 !important; border-color: #EF4444 !important; color: #991B1B !important; }
 
-    .sim-controls { display: flex; gap: 8px; justify-content: center; margin-top: 10px; }
-    .sim-toggle-btn {
-      padding: 7px 12px; border-radius: 10px; border: 2px solid var(--royal-blue);
-      background: #FFFFFF; color: var(--royal-blue); font-weight: 700; font-size: 0.8rem; cursor: pointer;
+    .btn-act {
+      background: #4F46E5; color: white; border: 2px solid #312E81; border-radius: 12px;
+      padding: 10px 20px; font-weight: 800; font-family: 'League Spartan', sans-serif;
+      font-size: 1rem; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
     }
-    .sim-toggle-btn.active { background: var(--royal-blue); color: #FFFFFF; }
+    .btn-act:hover { background: #4338CA; transform: translateY(-2px); }
 
-    .mcq-options { display: grid; gap: 10px; }
-    .mcq-btn {
-      text-align: left;
-      padding: 13px 16px;
-      border-radius: 14px;
-      border: 2.5px solid #CBD5E1;
-      background: #FFFFFF;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--ink);
-      cursor: pointer;
-      transition: all 0.15s;
+    .feedback-box {
+      border-radius: 12px; padding: 14px 18px; margin-top: 14px; display: none;
+      font-size: 0.88rem; line-height: 1.6;
     }
-    .mcq-btn:hover { border-color: var(--royal-blue); background: #EFF6FF; }
+    .feedback-box.show { display: block; }
+    .feedback-box.correct { background: #ECFDF5; border: 2px solid #10B981; color: #065F46; }
+    .feedback-box.wrong { background: #FEF2F2; border: 2px solid #EF4444; color: #991B1B; }
 
-    /* Module 2: Typing Observation Log */
-    .case-box {
-      background: #FFFFFF;
-      border: 3px solid var(--parchment-border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 16px;
+    .teacher-cue {
+      background: #FFFBEB; border-left: 4px solid #F59E0B; padding: 10px 14px;
+      font-size: 0.84rem; color: #92400E; margin-top: 10px; border-radius: 0 8px 8px 0;
     }
-    .case-step-badge {
-      display: inline-block;
-      background: var(--royal-blue);
-      color: #FFFFFF;
-      font-family: 'Courier New', monospace;
-      font-weight: 700;
-      font-size: 0.78rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 10px;
+
+    /* Whiteboard Canvas for Tab 3 */
+    .wb-container {
+      width: 100%; display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
-    .case-q { font-family: 'League Spartan', sans-serif; font-size: 1.32rem; font-weight: 800; color: var(--ink); margin-bottom: 14px; line-height: 1.3; }
-    .text-input-field {
+    .wb-toolbar {
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center;
+      background: #F1F5F9; padding: 8px 12px; border-radius: 12px; border: 1.5px solid #CBD5E1;
       width: 100%;
-      padding: 14px 16px;
-      border: 3px solid var(--parchment-border);
-      border-radius: 14px;
-      font-family: 'Poppins', sans-serif;
-      font-size: 1rem;
-      font-weight: 600;
-      outline: none;
-      margin-bottom: 12px;
     }
-    .text-input-field:focus { border-color: var(--royal-blue); box-shadow: 0 0 0 4px rgba(0, 17, 255, 0.14); }
-
-    .btn-submit-typing {
-      background: var(--royal-blue);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 12px;
-      padding: 12px 22px;
-      font-family: 'League Spartan', sans-serif;
-      font-size: 1.08rem;
-      font-weight: 800;
-      cursor: pointer;
+    .wb-color-btn {
+      width: 26px; height: 26px; border-radius: 50%; border: 2px solid #FFF;
+      cursor: pointer; transition: transform 0.15s; outline: 1px solid #CBD5E1;
     }
-    .btn-submit-typing:hover { background: #000CC8; }
-
-    /* Module 3: Timeline Sorter */
-    .timeline-slots {
-      display: flex; flex-wrap: wrap; gap: 8px;
-      min-height: 54px; padding: 12px;
-      background: #F8FAFC; border: 2px dashed #94A3B8; border-radius: 14px;
-      margin-bottom: 14px; align-items: center;
+    .wb-color-btn.active { transform: scale(1.25); outline: 2px solid #000; }
+    .wb-btn {
+      padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
+      border: 1px solid #CBD5E1; background: #FFF; cursor: pointer; transition: all 0.15s;
     }
-    .chip-pool { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 14px; }
-    .stage-chip {
-      padding: 10px 14px; border-radius: 12px; border: 2px solid var(--parchment-border);
-      background: #FFFFFF; font-weight: 700; font-size: 0.88rem; cursor: pointer;
-    }
-    .stage-chip:disabled { opacity: 0.4; cursor: default; }
-    .placed-pill {
-      background: var(--royal-blue); color: #FFFFFF; padding: 6px 12px; border-radius: 999px; font-size: 0.84rem; font-weight: 700;
+    .wb-btn:hover { background: #E2E8F0; }
+    canvas.wb-board {
+      background: #FFFFFF; border: 2px solid #94A3B8; border-radius: 12px;
+      cursor: crosshair; touch-action: none; box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      width: 100%; max-width: 820px; height: 260px;
     }
 
-    /* Feedback */
-    .feedback-banner {
-      display: none; margin-top: 14px; padding: 14px 16px; border-radius: 14px; font-weight: 600; font-size: 0.92rem; text-align: center;
+    /* Question Navigation Pills */
+    .q-pills { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .q-pill {
+      background: #E2E8F0; border: 1.5px solid #CBD5E1; border-radius: 20px;
+      padding: 6px 14px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      color: #475569; transition: all 0.2s;
     }
-    .feedback-banner.success { display: block; background: #DCFCE7; color: #166534; border: 2px solid #4ADE80; }
-    .feedback-banner.error { display: block; background: #FEE2E2; color: #991B1B; border: 2px solid #F87171; }
-
-    .trophy-pane { display: none; text-align: center; padding: 20px 10px; }
-    .trophy-pane h2 { font-family: 'Playfair Display', serif; font-style: italic; font-size: 2.1rem; color: var(--royal-blue); margin: 10px 0; }
+    .q-pill.active { background: #4F46E5; color: #FFF; border-color: #312E81; }
+    .q-pill.done { border-color: #10B981; color: #047857; }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="pill-tags-cluster">
-        <span class="canva-blue-badge">[ipas kelas 5 • bab 5]</span>
-        <span class="canva-blue-badge">[human energy &amp; growth]</span>
-        <span class="canva-blue-badge">[my healthy next era]</span>
-      </div>
-      <h1>Bagaimana Kita Hidup &amp; Bertumbuh</h1>
-      <span class="subtitle">Studio Analisis Mishka: Aliran Udara, Nutrisi Harian &amp; Timeline Pertumbuhan</span>
-    </header>
 
-    <div class="hud-grid">
-      <div class="hud-box">
-        <div class="hud-lbl">Skor Analisis</div>
-        <div class="hud-val" id="val-score">0</div>
+  <div class="container">
+    <!-- Top Navigation -->
+    <div class="top-nav">
+      <a href="index.html" class="back-btn">← Kembali ke Portal Sains</a>
+      <span class="header-badge">⭐ Sesi Terakhir Pra-SAS • Kelas 5 SD</span>
+    </div>
+
+    <!-- Hero Card -->
+    <div class="hero-card">
+      <div class="hero-title">🏛️ STUDIO ARSITEK SISTEM IPAS — MISHKA</div>
+      <div class="hero-subtitle">Review Menyeluruh Pra-SAS: Bab 5 Tubuh Manusia + Bedah Soal Jebakan Bab 1–4</div>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tab-btn-1" onclick="switchTab(1)">
+        <span>1. Lab Mesin Tubuh</span>
+        <span class="subtag">Bab 5: Napas, Cerna, Pubertas</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">
+        <span>2. Bedah 4 Soal Jebakan</span>
+        <span class="subtag">Bab 1–4: Visual Simulasi SAS</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">
+        <span>3. Papan Sketsa Cepat</span>
+        <span class="subtag">Gambar Langsung 3 Hipotesis</span>
+      </button>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 1: BAB 5 MESIN TUBUH -->
+    <!-- ======================================================== -->
+    <div class="parchment-card" id="pane-1">
+      <div class="section-header">
+        <div>
+          <div class="section-title">🌬️ Pos 1: Mekanika Paru-Paru & Diafragma (Bab 5)</div>
+          <div class="section-desc">Uji cara kerja otot diafragma dan pertukaran gas O₂ ↔ CO₂ di alveolus.</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-act" onclick="setBreath('inhale')" id="btn-inhale">⬇️ Tarik Napas</button>
+          <button class="btn-act" style="background:#0D9488;" onclick="setBreath('exhale')" id="btn-exhale">⬆️ Buang Napas</button>
+        </div>
       </div>
-      <div class="hud-box">
-        <div class="hud-lbl">Akurasi</div>
-        <div class="hud-val" id="val-acc">100%</div>
+
+      <!-- Breath Simulator SVG -->
+      <div class="visual-stage">
+        <svg id="breath-svg" width="100%" height="240" viewBox="0 0 600 240" style="max-width:540px;">
+          <!-- Body Outline -->
+          <path d="M 200,30 Q 300,10 400,30 L 410,210 Q 300,230 190,210 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6,4"/>
+          <!-- Trachea -->
+          <rect x="288" y="20" width="24" height="60" rx="6" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
+          <line x1="288" y1="35" x2="312" y2="35" stroke="#B45309" stroke-width="2"/>
+          <line x1="288" y1="50" x2="312" y2="50" stroke="#B45309" stroke-width="2"/>
+          <line x1="288" y1="65" x2="312" y2="65" stroke="#B45309" stroke-width="2"/>
+          <!-- Bronchi branches -->
+          <path d="M 292,80 Q 260,95 240,110" fill="none" stroke="#B45309" stroke-width="4"/>
+          <path d="M 308,80 Q 340,95 360,110" fill="none" stroke="#B45309" stroke-width="4"/>
+          <!-- Left Lung -->
+          <path id="left-lung" d="M 230,100 C 190,110 180,165 210,185 C 235,195 260,180 260,140 Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="3" style="transition: all 0.4s ease;"/>
+          <!-- Right Lung -->
+          <path id="right-lung" d="M 370,100 C 410,110 420,165 390,185 C 365,195 340,180 340,140 Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="3" style="transition: all 0.4s ease;"/>
+          <!-- Diaphragm Muscle -->
+          <path id="diaphragm-curve" d="M 180,195 Q 300,160 420,195" fill="none" stroke="#4F46E5" stroke-width="7" stroke-linecap="round" style="transition: all 0.4s ease;"/>
+          <!-- Text labels -->
+          <text id="txt-action" x="300" y="230" text-anchor="middle" font-family="'League Spartan', sans-serif" font-weight="800" font-size="16" fill="#1E1B4B">Kondisi Normal: Silakan klik Tarik Napas atau Buang Napas</text>
+        </svg>
+
+        <div id="breath-status-card" style="background:#EEF2FF; border:1.5px solid #C7D2FE; border-radius:12px; padding:10px 16px; margin-top:10px; width:100%; text-align:center; font-size:0.88rem; color:#312E81;">
+          <strong>Status Mekanika:</strong> <span id="breath-desc">Otot diafragma rileks melengkung ke atas.</span>
+        </div>
       </div>
-      <div class="hud-box">
-        <div class="hud-lbl">Modul Aktif</div>
-        <div class="hud-val" id="val-mod">1 / 3</div>
+
+      <!-- Quick Summary Cards Bab 5 -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-top:16px;">
+        <div style="background:#FFF; border:2px solid #E2E8F0; border-radius:14px; padding:14px;">
+          <div style="font-weight:900; color:#4F46E5; font-size:0.95rem; margin-bottom:6px;">🥗 2. Jalur Pencernaan</div>
+          <p style="font-size:0.83rem; color:#475569; line-height:1.5;">Mulut ➔ Kerongkongan ➔ Lambung ➔ <strong>Usus Halus (serap sari makanan)</strong> ➔ Usus Besar (serap air) ➔ Anus.</p>
+        </div>
+        <div style="background:#FFF; border:2px solid #E2E8F0; border-radius:14px; padding:14px;">
+          <div style="font-weight:900; color:#BE185D; font-size:0.95rem; margin-bottom:6px;">⏳ 3. Ciri Masa Pubertas</div>
+          <p style="font-size:0.83rem; color:#475569; line-height:1.5;"><strong>Perempuan:</strong> Menstruasi (primer), pinggul membesar & suara melengking (sekunder).<br><strong>Laki-laki:</strong> Mimpi basah (primer), jakun & suara berat (sekunder).</p>
+        </div>
       </div>
     </div>
 
-    <nav class="mod-nav">
-      <button class="mod-tab-btn active" id="tab-1" onclick="switchMod(1)">
-        <span>1. Airflow Mechanics</span>
-        <span class="subtag">Mekanika Napas &amp; Udara</span>
-      </button>
-      <button class="mod-tab-btn" id="tab-2" onclick="switchMod(2)">
-        <span>2. Fuel &amp; Nutrition Log</span>
-        <span class="subtag">Typing Case Study</span>
-      </button>
-      <button class="mod-tab-btn" id="tab-3" onclick="switchMod(3)">
-        <span>3. Growth Timeline</span>
-        <span class="subtag">Fase Hidup &amp; Pubertas</span>
-      </button>
-    </nav>
+    <!-- ======================================================== -->
+    <!-- TAB 2: BEDAH 4 SOAL JEBAKAN SAS -->
+    <!-- ======================================================== -->
+    <div class="parchment-card" id="pane-2" style="display:none;">
+      <div class="section-header">
+        <div>
+          <div class="section-title">🔍 Bedah 4 Tipe Soal "Jebakan Klasik" SAS (Bab 1–4)</div>
+          <div class="section-desc">Pilih nomor soal untuk menguji simulasi visual dan menemukan jebakannya!</div>
+        </div>
+      </div>
 
-    <main class="parchment-card">
-      <div class="lamp-cord"></div>
-      <div class="lamp-cone"></div>
+      <!-- Question Selector Pills -->
+      <div class="q-pills">
+        <button class="q-pill active" id="qp-1" onclick="loadJebakan(1)">Soal 1: Pensil Patah (Cahaya)</button>
+        <button class="q-pill" id="qp-2" onclick="loadJebakan(2)">Soal 2: Rantai Sawah (Ekosistem)</button>
+        <button class="q-pill" id="qp-3" onclick="loadJebakan(3)">Soal 3: Sirkuit 3 Lampu (Listrik)</button>
+        <button class="q-pill" id="qp-4" onclick="loadJebakan(4)">Soal 4: Awan Hujan (Siklus Air)</button>
+      </div>
 
-      <!-- MODULE 1: AIRFLOW MECHANICS -->
-      <section id="pane-1">
-        <div class="card-heading-box">
-          <div class="card-heading-title">SIMULATOR &amp; ANALISIS ALIRAN UDARA</div>
-          <div class="card-heading-sub">Uji mekanisme tarik &amp; buang napas di simulator, lalu jawab pertanyaan analitis (BSE Hal. 136–140):</div>
+      <!-- Question Dynamic Container -->
+      <div id="jebakan-content"></div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 3: PAPAN SKETSA CEPAT -->
+    <!-- ======================================================== -->
+    <div class="parchment-card" id="pane-3" style="display:none;">
+      <div class="section-header">
+        <div>
+          <div class="section-title">✏️ Rapid-Fire: Papan Sketsa Gambar & Uji Hipotesis</div>
+          <div class="section-desc">Mishka gambar diagramnya langsung di kanvas ini sebelum memeriksa kunci jawaban!</div>
+        </div>
+      </div>
+
+      <!-- Case Selector Pills -->
+      <div class="q-pills">
+        <button class="q-pill active" id="cp-1" onclick="loadCase(1)">Kasus A: Alur Telinga</button>
+        <button class="q-pill" id="cp-2" onclick="loadCase(2)">Kasus B: Kutub Magnet Tolak-Menolak</button>
+        <button class="q-pill" id="cp-3" onclick="loadCase(3)">Kasus C: 3 Lapisan Bumi</button>
+      </div>
+
+      <!-- Case Instruction Box -->
+      <div id="case-instruction" style="background:#EEF2FF; border-left:4px solid #4F46E5; padding:12px 16px; border-radius:0 10px 10px 0; margin-bottom:14px; font-size:0.92rem; color:#1E1B4B;">
+        <!-- Dynamic instruction -->
+      </div>
+
+      <!-- Interactive Whiteboard Canvas -->
+      <div class="wb-container">
+        <div class="wb-toolbar">
+          <span style="font-size:0.8rem; font-weight:800; color:#475569;">PENA:</span>
+          <div class="wb-color-btn active" style="background:#7C3AED;" onclick="setWbColor('#7C3AED', this)"></div>
+          <div class="wb-color-btn" style="background:#2563EB;" onclick="setWbColor('#2563EB', this)"></div>
+          <div class="wb-color-btn" style="background:#059669;" onclick="setWbColor('#059669', this)"></div>
+          <div class="wb-color-btn" style="background:#DC2626;" onclick="setWbColor('#DC2626', this)"></div>
+          <div class="wb-color-btn" style="background:#1E293B;" onclick="setWbColor('#1E293B', this)"></div>
+          <button class="wb-btn" onclick="setWbEraser(this)">🧹 Penghapus</button>
+          <button class="wb-btn" onclick="clearWb()">🗑️ Bersihkan Papan</button>
+          <button class="btn-act" style="font-size:0.85rem; padding:6px 14px; margin-left:auto;" onclick="toggleAnswerDiagram()">👁️ Buka Kunci Diagram Referensi</button>
         </div>
 
-        <div class="airflow-sim-box">
-          <div class="sim-visual">
-            <svg id="lung-svg" class="lung-svg lung-inhale" viewBox="0 0 160 130">
-              <rect x="74" y="6" width="12" height="32" rx="4" fill="#64748B"/>
-              <path d="M74 36 Q48 36 42 52 C22 60 18 96 42 104 C62 108 72 90 74 70 Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="3"/>
-              <path d="M86 36 Q112 36 118 52 C138 60 142 96 118 104 C98 108 88 90 86 70 Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="3"/>
-              <path id="diaphragm-path" d="M24 114 Q80 122 136 114" fill="none" stroke="#0284C7" stroke-width="6" stroke-linecap="round"/>
-            </svg>
-            <div style="font-size:0.78rem; font-weight:700; color:#0369A1;" id="sim-status-text">Menarik Napas: Paru-paru Mengembang</div>
-            <div class="sim-controls">
-              <button class="sim-toggle-btn active" id="btn-inhale" onclick="setBreath('inhale')">Tarik Napas</button>
-              <button class="sim-toggle-btn" id="btn-exhale" onclick="setBreath('exhale')">Buang Napas</button>
-            </div>
-          </div>
+        <canvas id="mishka-canvas" class="wb-board" width="800" height="260"></canvas>
+      </div>
 
-          <div>
-            <span class="case-step-badge" id="m1-step">Airflow Question 1 of 4</span>
-            <div class="case-q" id="m1-q">Pertanyaan...</div>
-            <div class="mcq-options" id="m1-opts"></div>
-          </div>
-        </div>
-        <div id="m1-feedback" class="feedback-banner"></div>
-      </section>
+      <!-- Revealed Answer Diagram Box -->
+      <div id="case-answer-diagram" style="display:none; background:#FFFFFF; border:2px solid #10B981; border-radius:16px; padding:16px; margin-top:16px;">
+        <!-- Dynamic SVG Diagram -->
+      </div>
+    </div>
 
-      <!-- MODULE 2: TYPING OBSERVATION LOG -->
-      <section id="pane-2" style="display:none;">
-        <div class="card-heading-box">
-          <div class="card-heading-title">FUEL &amp; NUTRITION CASE STUDY (TYPING LOG)</div>
-          <div class="card-heading-sub">Analisis sistem pengolahan makanan &amp; nutrisi (BSE Hal. 143–160), lalu ketik jawabanmu:</div>
-        </div>
-
-        <div class="case-box">
-          <span class="case-step-badge" id="m2-step">Case 1 of 4</span>
-          <div class="case-q" id="m2-q">Pertanyaan kasus...</div>
-          <input type="text" id="m2-input" class="text-input-field" placeholder="Ketik jawaban analisismu di sini..." autocomplete="off" onkeydown="if(event.key==='Enter') checkTypingCase()">
-          <button class="btn-submit-typing" onclick="checkTypingCase()">Periksa Analisis ➔</button>
-        </div>
-
-        <div id="m2-feedback" class="feedback-banner"></div>
-      </section>
-
-      <!-- MODULE 3: GROWTH TIMELINE & PUBERTY -->
-      <section id="pane-3" style="display:none;">
-        <div class="card-heading-box">
-          <div class="card-heading-title">HUMAN GROWTH TIMELINE &amp; NEXT ERA</div>
-          <div class="card-heading-sub">Bagian A: Klik urutan fase hidup manusia secara kronologis, lalu selesaikan studi kasus pubertas (BSE Hal. 152–156):</div>
-        </div>
-
-        <div id="timeline-part">
-          <div style="font-weight:700; font-size:0.88rem; margin-bottom:6px;">Urutan Timeline yang Kamu Susun:</div>
-          <div class="timeline-slots" id="timeline-slots">
-            <span style="color:#94A3B8; font-style:italic;">Klik kartu fase hidup di bawah sesuai urutan dari paling awal...</span>
-          </div>
-          <div class="chip-pool" id="timeline-pool"></div>
-          <div style="display:flex; gap:10px; justify-content:center;">
-            <button class="sim-toggle-btn" onclick="resetTimeline()">🔄 Ulang Urutan</button>
-            <button class="btn-submit-typing" onclick="checkTimeline()">Verifikasi Urutan ➔</button>
-          </div>
-        </div>
-
-        <div id="puberty-part" style="display:none;">
-          <div class="case-box">
-            <span class="case-step-badge" id="m3-step">Growth Case 1 of 3</span>
-            <div class="case-q" id="m3-q">Pertanyaan...</div>
-            <div class="mcq-options" id="m3-opts"></div>
-          </div>
-        </div>
-
-        <div id="m3-feedback" class="feedback-banner"></div>
-      </section>
-
-      <!-- TROPHY -->
-      <section id="pane-trophy" class="trophy-pane">
-        <div style="font-size:4.5rem;">🌟</div>
-        <h2>Brilliant System Architect!</h2>
-        <p style="color:#475569; max-width:540px; margin:0 auto 18px;">
-          Selamat, Mishka! Kamu telah menuntaskan seluruh analisis mekanika udara, sistem pengolahan nutrisi harian, dan timeline pertumbuhan manusia di IPAS Bab 5.
-        </p>
-        <p style="font-weight:800; font-size:1.25rem; color:var(--royal-blue); margin-bottom:18px;">
-          Skor Akhir: <span id="final-score">0</span> Poin
-        </p>
-        <button class="btn-submit-typing" onclick="restartStudio()">🔄 Ulangi Studio</button>
-      </section>
-    </main>
   </div>
 
   <script>
+    // Audio synthesizer
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playTone(freq, type, dur, delay = 0) {
       try {
@@ -427,325 +347,503 @@
         const gain = audioCtx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay / 1000);
-        gain.gain.setValueAtTime(0.11, audioCtx.currentTime + delay / 1000);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime + delay / 1000);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay / 1000 + dur);
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.start(audioCtx.currentTime + delay / 1000);
         osc.stop(audioCtx.currentTime + delay / 1000 + dur);
       } catch (e) {}
     }
-    function sndSuccess() { playTone(523.25, 'sine', 0.14, 0); playTone(659.25, 'sine', 0.2, 100); }
-    function sndError() { playTone(210, 'sawtooth', 0.24, 0); }
-    function sndTrophy() { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.22, i * 100)); }
+    function sndOk() { playTone(523.25, 'sine', 0.12, 0); playTone(659.25, 'sine', 0.18, 90); }
+    function sndErr() { playTone(220, 'sawtooth', 0.22, 0); }
 
-    let score = 0, totalAtt = 0, correctAtt = 0;
-    let m1Idx = 0, m2Idx = 0, m3Idx = 0;
-    let timelineChosen = [];
-
-    // MODULE 1: AIRFLOW QUESTIONS (Hal. 136-140, 160)
-    const m1Data = [
-      {
-        q: 'Saat kita MENARIK NAPAS, bagaimana kondisi otot diafragma dan paru-paru kita?',
-        opts: [
-          { t: 'Otot diafragma kontraksi (mendatar) dan paru-paru mengembang.', ok: true },
-          { t: 'Otot diafragma relaksasi (melengkung ke atas) dan paru-paru mengempis.', ok: false },
-          { t: 'Paru-paru mengempis untuk mendorong oksigen keluar.', ok: false }
-        ],
-        info: 'Saat menarik napas, diafragma berkontraksi sehingga rongga dada membesar dan paru-paru mengembang.'
-      },
-      {
-        q: 'Urutan jalur masuknya udara dari luar tubuh hingga ke tempat pertukaran gas adalah...',
-        opts: [
-          { t: 'Hidung ➔ Trakea ➔ Bronkus ➔ Alveoli di Paru-paru', ok: true },
-          { t: 'Hidung ➔ Kerongkongan ➔ Lambung ➔ Paru-paru', ok: false },
-          { t: 'Mulut ➔ Usus Halus ➔ Bronkus ➔ Trakea', ok: false }
-        ],
-        info: 'Udara disaring di hidung, masuk ke trakea, bronkus, dan bertukar gas di alveoli.'
-      },
-      {
-        q: 'Di dalam alveoli paru-paru, terjadi pertukaran gas yaitu...',
-        opts: [
-          { t: 'Oksigen (O₂) masuk ke darah dan Karbon Dioksida (CO₂) dikeluarkan.', ok: true },
-          { t: 'Karbon Dioksida (CO₂) masuk ke darah dan Oksigen dibuang.', ok: false },
-          { t: 'Udara diubah menjadi sari makanan.', ok: false }
-        ],
-        info: 'Alveoli menyerap Oksigen untuk energi sel dan membuang sisa Karbon Dioksida.'
-      },
-      {
-        q: 'Mengapa menghirup asap kebakaran hutan (seperti kasus Hal. 160) sangat berbahaya bagi sistem pernapasan?',
-        opts: [
-          { t: 'Partikel beracun asap mengiritasi saluran napas dan memicu gangguan seperti asma atau infeksi paru.', ok: true },
-          { t: 'Asap kebakaran membuat kapasitas paru-paru bertambah kuat.', ok: false },
-          { t: 'Asap membantu kerja rambut hidung menyaring debu.', ok: false }
-        ],
-        info: 'Udara kotor/asap merusak saluran napas dan mengganggu pertukaran oksigen.'
-      }
-    ];
-
-    // MODULE 2: TYPING CASES (Hal. 143-160)
-    const m2Cases = [
-      {
-        q: 'Kasus 1 (Kerongkongan): Saat makanan ditelan, otot kerongkongan melakukan gerakan meremas dan mendorong makanan masuk ke lambung. Apa nama gerakan tersebut?',
-        explain: 'Gerak Peristaltik mendorong makanan secara teratur dari kerongkongan menuju lambung.',
-        validate: (v) => v.includes('peristaltik')
-      },
-      {
-        q: 'Kasus 2 (Lambung): Selain memiliki enzim pengolah nutrisi, lambung juga menghasilkan Asam Lambung. Apa fungsi Asam Lambung tersebut?',
-        explain: 'Asam lambung berfungsi membunuh kuman dan bakteri yang ikut terbawa bersama makanan.',
-        validate: (v) => v.includes('kuman') || v.includes('bakteri') || v.includes('membunuh')
-      },
-      {
-        q: 'Kasus 3 (Uji Pemahaman Hal. 160): Apa dampaknya bagi energi dan kondisi tubuh jika Usus Halus mengalami gangguan sehingga tidak bisa menyerap sari makanan?',
-        explain: 'Tubuh kekurangan nutrisi dan energi sehingga terasa lemas atau berat badan menurun.',
-        validate: (v) => v.includes('lemas') || v.includes('energi') || v.includes('nutrisi') || v.includes('kurang') || v.includes('gizi') || v.includes('berat')
-      },
-      {
-        q: 'Kasus 4 (Audit Menu Hal. 143): Bandingkan Menu A (nasi, ikan, sayur bayam, buah) vs Menu B (burger, sosis, keripik, es krim). Menu mana yang memberi energi stabil dan memenuhi 5 nutrisi seimbang?',
-        explain: 'Menu A memenuhi karbohidrat, protein, lemak sehat, vitamin, dan mineral secara seimbang.',
-        validate: (v) => v === 'a' || v.includes('menu a') || v.includes('nasi')
-      }
-    ];
-
-    // MODULE 3: TIMELINE & PUBERTY
-    const correctStages = [
-      '1. Embrio & Janin',
-      '2. Bayi',
-      '3. Balita (0–5 Tahun)',
-      '4. Anak-anak (6–10 Tahun)',
-      '5. Remaja / Pubertas'
-    ];
-
-    const m3Data = [
-      {
-        q: 'Mengapa tangisan bayi yang baru dilahirkan dianggap sangat penting sebagai tanda awal kehidupan di luar rahim (Hal. 152)?',
-        opts: [
-          { t: 'Sebagai tanda bahwa paru-paru bayi sudah mulai mengembang dan bernapas sendiri.', ok: true },
-          { t: 'Karena bayi langsung bisa makan makanan padat.', ok: false },
-          { t: 'Karena bayi sudah memasuki masa anak-anak.', ok: false }
-        ],
-        info: 'Tangisan pertama menandakan paru-paru bayi mulai aktif menghirup udara secara mandiri.'
-      },
-      {
-        q: 'Pada masa peralihan anak-anak menuju remaja (pubertas), perubahan apa yang terjadi secara alami?',
-        opts: [
-          { t: 'Perubahan fisik yang cepat, kematangan hormon, serta perkembangan kemandirian & emosi.', ok: true },
-          { t: 'Tinggi badan berhenti total selamanya.', ok: false },
-          { t: 'Manusia kembali ke fase balita.', ok: false }
-        ],
-        info: 'Pubertas adalah fase alami menuju kedewasaan fisik dan emosional.'
-      },
-      {
-        q: 'Manakah sikap paling bijak dalam menjaga diri selama masa pubertas (Hal. 155)?',
-        opts: [
-          { t: 'Menjaga kebersihan diri secara rutin, makan bergizi seimbang, dan terbuka berdiskusi dengan orang tua/guru.', ok: true },
-          { t: 'Menghindari semua makanan berprotein dan tidak pernah minum air putih.', ok: false },
-          { t: 'Memendam kebingungan sendirian tanpa mau bertanya kepada orang tua.', ok: false }
-        ],
-        info: 'Kebersihan diri, nutrisi seimbang, dan komunikasi terbuka membantu kita melewati pubertas dengan percaya diri.'
-      }
-    ];
-
-    function updateHUD(modNum) {
-      document.getElementById('val-score').innerText = score;
-      const acc = totalAtt === 0 ? 100 : Math.round((correctAtt / totalAtt) * 100);
-      document.getElementById('val-acc').innerText = `${acc}%`;
-      if (modNum) document.getElementById('val-mod').innerText = `${modNum} / 3`;
-    }
-
-    function switchMod(num) {
+    // Tab Switching
+    function switchTab(num) {
       [1, 2, 3].forEach(i => {
-        document.getElementById(`tab-${i}`).classList.toggle('active', i === num);
+        document.getElementById(`tab-btn-${i}`).classList.toggle('active', i === num);
         document.getElementById(`pane-${i}`).style.display = i === num ? 'block' : 'none';
       });
-      document.getElementById('pane-trophy').style.display = 'none';
-      updateHUD(num);
-      if (num === 1) renderM1();
-      if (num === 2) renderM2();
-      if (num === 3) renderTimeline();
+      if (num === 2 && !currentJebakan) loadJebakan(1);
+      if (num === 3) {
+        if (!currentCase) loadCase(1);
+        setTimeout(initCanvas, 50);
+      }
     }
 
+    // ==========================================
+    // TAB 1: BREATH SIMULATOR
+    // ==========================================
     function setBreath(mode) {
-      const svg = document.getElementById('lung-svg');
-      const dia = document.getElementById('diaphragm-path');
-      const txt = document.getElementById('sim-status-text');
-      document.getElementById('btn-inhale').classList.toggle('active', mode === 'inhale');
-      document.getElementById('btn-exhale').classList.toggle('active', mode === 'exhale');
+      const leftLung = document.getElementById('left-lung');
+      const rightLung = document.getElementById('right-lung');
+      const curve = document.getElementById('diaphragm-curve');
+      const txt = document.getElementById('txt-action');
+      const desc = document.getElementById('breath-desc');
 
       if (mode === 'inhale') {
-        svg.classList.add('lung-inhale'); svg.classList.remove('lung-exhale');
-        dia.setAttribute('d', 'M24 114 Q80 122 136 114');
-        txt.innerText = 'Menarik Napas: Diafragma Kontraksi (Mendatar) & Paru-paru Mengembang';
+        sndOk();
+        leftLung.setAttribute('d', 'M 220,90 C 170,105 160,175 200,200 C 240,210 270,195 270,135 Z');
+        rightLung.setAttribute('d', 'M 380,90 C 430,105 440,175 400,200 C 360,210 330,195 330,135 Z');
+        curve.setAttribute('d', 'M 180,215 Q 300,215 420,215'); // Flattens down
+        txt.textContent = 'TARIK NAPAS: Diafragma MENDATAR ke bawah, rongga dada MEMBESAR, udara MASUK!';
+        txt.setAttribute('fill', '#047857');
+        desc.innerHTML = '<strong>Mekanisme Tarik Napas:</strong> Diafragma berkontraksi mendatar ➔ Volume rongga dada membesar ➔ Tekanan udara di dalam paru-paru mengecil ➔ Udara kaya O₂ terhisap masuk!';
       } else {
-        svg.classList.add('lung-exhale'); svg.classList.remove('lung-inhale');
-        dia.setAttribute('d', 'M24 114 Q80 96 136 114');
-        txt.innerText = 'Buang Napas: Diafragma Relaksasi (Melengkung) & Paru-paru Mengempis';
+        playTone(392, 'sine', 0.2);
+        leftLung.setAttribute('d', 'M 230,105 C 200,115 190,160 215,175 C 235,185 255,175 255,145 Z');
+        rightLung.setAttribute('d', 'M 370,105 C 400,115 410,160 385,175 C 365,185 345,175 345,145 Z');
+        curve.setAttribute('d', 'M 180,180 Q 300,140 420,180'); // Curves up
+        txt.textContent = 'BUANG NAPAS: Diafragma MELENGKUNG ke atas, rongga dada MENGECIL, udara KELUAR!';
+        txt.setAttribute('fill', '#B91C1C');
+        desc.innerHTML = '<strong>Mekanisme Buang Napas:</strong> Diafragma relaksasi melengkung ke atas ➔ Volume rongga dada mengecil ➔ Tekanan udara di paru-paru membesar ➔ Udara kaya CO₂ terdorong keluar!';
       }
     }
 
-    function renderM1() {
-      if (m1Idx >= m1Data.length) { switchMod(2); return; }
-      const item = m1Data[m1Idx];
-      document.getElementById('m1-step').innerText = `Airflow Question ${m1Idx + 1} of ${m1Data.length}`;
-      document.getElementById('m1-q').innerText = item.q;
-      document.getElementById('m1-feedback').className = 'feedback-banner';
+    // ==========================================
+    // TAB 2: BEDAH 4 SOAL JEBAKAN SAS
+    // ==========================================
+    let currentJebakan = 1;
+    const jebakanData = {
+      1: {
+        title: 'Soal 1 (Bab 1: Cahaya) — Misteri Pensil Patah di Gelas',
+        desc: 'Rani meletakkan pensil ke dalam gelas berisi air bening. Dari samping, pensil terlihat seolah patah dan tampak lebih besar.',
+        question: 'Peristiwa pensil tampak patah membuktikan bahwa cahaya memiliki sifat...',
+        options: [
+          { t: 'A. Merambat lurus di dalam medium yang sama sepanjang waktu', ok: false },
+          { t: 'B. Mengalami pemantulan teratur pada permukaan air gelas', ok: false },
+          { t: 'C. Dibiaskan karena merambat melalui dua medium yang kerapatannya berbeda', ok: true },
+          { t: 'D. Mengalami penguraian menjadi spektrum warna pelangi', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KLASIK: Banyak siswa menjawab Pemantulan (karena cermin). Ingat, pensil ada di dalam air dan cahaya MENEMBUS dari udara ke air (dua zat berbeda kerapatan)!',
+        teacher: '💬 Naskah Bu Tiara: "Mishka, cahaya menembus udara lalu masuk ke air. Saat menembus dua medium yang kerapatannya beda, kecepatannya berubah sehingga jalurnya dibelokkan. Inilah yang disebut PEMBIASAN (Refraksi)!"',
+        renderSvg: () => `
+          <svg width="100%" height="220" viewBox="0 0 500 220" style="max-width:460px;">
+            <!-- Glass -->
+            <rect x="180" y="30" width="140" height="170" rx="8" fill="#F0FDF4" stroke="#64748B" stroke-width="3" opacity="0.9"/>
+            <!-- Water inside -->
+            <rect x="183" y="90" width="134" height="106" fill="#BAE6FD" opacity="0.6"/>
+            <!-- Water Line -->
+            <line x1="183" y1="90" x2="317" y2="90" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="4,2"/>
+            <text x="325" y="95" font-size="11" font-weight="700" fill="#0284C7">Batas Udara / Air</text>
+            <!-- Pencil top (in air) -->
+            <line x1="220" y1="20" x2="250" y2="90" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+            <line x1="220" y1="20" x2="250" y2="90" stroke="#B45309" stroke-width="2"/>
+            <!-- Pencil bottom (in water, shifted & magnified!) -->
+            <line x1="262" y1="92" x2="295" y2="185" stroke="#F59E0B" stroke-width="12" stroke-linecap="round"/>
+            <line x1="262" y1="92" x2="295" y2="185" stroke="#B45309" stroke-width="3"/>
+            <!-- Refraction Angle indicator -->
+            <circle cx="250" cy="90" r="14" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="3,2"/>
+            <text x="250" y="212" text-anchor="middle" font-weight="800" font-size="13" fill="#0369A1">Pensil bergeser & membesar akibat PEMBIASAN CAHAYA</text>
+          </svg>
+        `
+      },
+      2: {
+        title: 'Soal 2 (Bab 2: Ekosistem) — Jaring Makanan & Efek Domino Sawah',
+        desc: 'Rantai makanan sawah: Padi ➔ Belalang & Tikus ➔ Katak & Ular ➔ Elang. Coba klik tombol "Basmi Ular" untuk melihat akibatnya!',
+        question: 'Jika seluruh ular sawah dibasmi oleh petani, akibat PALING CEPAT yang terjadi adalah...',
+        options: [
+          { t: 'A. Populasi padi meningkat pesat karena elang memakan tikus', ok: false },
+          { t: 'B. Populasi tikus melonjak tajam sehingga hasil panen padi terancam gagal', ok: true },
+          { t: 'C. Populasi katak langsung habis tak bersisa seketika', ok: false },
+          { t: 'D. Elang akan beralih memakan padi karena kehabisan ular', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KLASIK: Banyak siswa mengira "ular dibasmi = petani untung". Padahal tanpa predator ular, tikus berkembang biak tanpa kendali dan memakan habis tanaman padi!',
+        teacher: '💬 Naskah Bu Tiara: "Mishka, lihat rantai makanannya: Ular adalah rem alami populasi tikus. Kalau remnya dicopot, populasi tikus meledak dan memusnahkan padi. Ini namanya Hukum Keseimbangan Ekosistem!"',
+        interactiveAction: true,
+        renderSvg: (state) => `
+          <div style="margin-bottom:10px;">
+            <button class="btn-act" style="background:${state ? '#10B981':'#EF4444'}; font-size:0.85rem;" onclick="toggleSnakeEradication()">
+              ${state ? '🔄 Pulihkan Ekosistem Normal' : '❌ Simulasikan: Basmi Seluruh Ular Sawah'}
+            </button>
+          </div>
+          <svg width="100%" height="220" viewBox="0 0 540 220" style="max-width:500px;">
+            <!-- Padi -->
+            <rect x="20" y="80" width="85" height="70" rx="10" fill="${state ? '#FEF2F2':'#ECFDF5'}" stroke="${state ? '#EF4444':'#10B981'}" stroke-width="2.5"/>
+            <text x="62" y="112" text-anchor="middle" font-size="24">🌾</text>
+            <text x="62" y="132" text-anchor="middle" font-size="11" font-weight="700">Padi</text>
+            <text x="62" y="146" text-anchor="middle" font-size="10" fill="${state ? '#DC2626':'#047857'}" font-weight="800">${state ? 'PANEN GAGAL!' : 'Subur 100%'}</text>
 
-      const wrap = document.getElementById('m1-opts');
-      wrap.innerHTML = '';
-      [...item.opts].sort(() => Math.random() - 0.5).forEach(o => {
-        const b = document.createElement('button');
-        b.className = 'mcq-btn';
-        b.innerText = o.t;
-        b.onclick = () => {
-          totalAtt++;
-          const fb = document.getElementById('m1-feedback');
-          if (o.ok) {
-            correctAtt++; sndSuccess(); score += 20; updateHUD();
-            fb.className = 'feedback-banner success';
-            fb.innerHTML = `✨ Tepat! ${item.info} (+20 pts)`;
-            setTimeout(() => { m1Idx++; renderM1(); }, 1300);
-          } else {
-            sndError(); updateHUD();
-            fb.className = 'feedback-banner error';
-            fb.innerHTML = `🔍 Coba amati kembali simulator paru-paru dan diafragma di samping ya!`;
-          }
-        };
-        wrap.appendChild(b);
+            <path d="M 110,115 L 145,115" stroke="#94A3B8" stroke-width="3" marker-end="url(#arr)"/>
+
+            <!-- Tikus -->
+            <rect x="155" y="80" width="85" height="70" rx="10" fill="${state ? '#FEE2E2':'#F1F5F9'}" stroke="${state ? '#DC2626':'#94A3B8'}" stroke-width="${state ? 4:2}"/>
+            <text x="197" y="112" text-anchor="middle" font-size="24">🐀</text>
+            <text x="197" y="132" text-anchor="middle" font-size="11" font-weight="700">Tikus</text>
+            <text x="197" y="146" text-anchor="middle" font-size="10" fill="${state ? '#B91C1C':'#475569'}" font-weight="800">${state ? 'MELEDAK +300%' : 'Terkendali'}</text>
+
+            <path d="M 245,115 L 280,115" stroke="#94A3B8" stroke-width="3"/>
+
+            <!-- Ular -->
+            <rect x="290" y="80" width="85" height="70" rx="10" fill="${state ? '#94A3B8':'#FEF3C7'}" stroke="${state ? '#475569':'#D97706'}" stroke-width="2.5" opacity="${state ? 0.35:1}"/>
+            <text x="332" y="112" text-anchor="middle" font-size="24">${state ? '💀':'🐍'}</text>
+            <text x="332" y="132" text-anchor="middle" font-size="11" font-weight="700">${state ? 'Ular Punah':'Ular Sawah'}</text>
+            <text x="332" y="146" text-anchor="middle" font-size="10" fill="${state ? '#EF4444':'#B45309'}" font-weight="800">${state ? 'NOL EKOR':'Predator Alami'}</text>
+
+            <path d="M 380,115 L 415,115" stroke="#94A3B8" stroke-width="3"/>
+
+            <!-- Elang -->
+            <rect x="425" y="80" width="85" height="70" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
+            <text x="467" y="112" text-anchor="middle" font-size="24">🦅</text>
+            <text x="467" y="132" text-anchor="middle" font-size="11" font-weight="700">Elang</text>
+            <text x="467" y="146" text-anchor="middle" font-size="10" fill="#64748B" font-weight="700">Konsumen Puncak</text>
+          </svg>
+        `
+      },
+      3: {
+        title: 'Soal 3 (Bab 3: Listrik) — Sirkuit 3 Lampu: Cabut L2!',
+        desc: 'Sebuah rangkaian listrik memiliki tiga lampu (L1, L2, L3). Coba klik tombol "Cabut Lampu L2" dan lihat apakah L1 dan L3 ikut mati atau tetap menyala!',
+        question: 'Ketika lampu L2 dilepas namun lampu L1 dan L3 TETAP MENYALA sama terang, rangkaian tersebut adalah...',
+        options: [
+          { t: 'A. Rangkaian seri, karena semua lampu dapat menyala terang bersamaan', ok: false },
+          { t: 'B. Rangkaian paralel, karena memiliki percabangan arus mandiri', ok: true },
+          { t: 'C. Rangkaian terbuka, karena arusnya terputus di salah satu titik', ok: false },
+          { t: 'D. Rangkaian campuran tanpa sumber tegangan baterai', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KLASIK: Banyak siswa mengira "semua lampu menyala = seri". Padahal ciri mutlak PARALEL adalah: satu lampu dicabut/mati, lampu lain TETAP MENYALA karena jalurnya bercabang mandiri!',
+        teacher: '💬 Naskah Bu Tiara: "Mishka, ingat instalasi listrik di rumah kita! Kalau lampu kamar dimatikan, apakah lampu dapur ikut mati? Tidak, kan? Karena rumah menggunakan rangkaian PARALEL!"',
+        interactiveAction: true,
+        renderSvg: (l2Off) => `
+          <div style="margin-bottom:10px;">
+            <button class="btn-act" style="background:${l2Off ? '#10B981':'#D97706'}; font-size:0.85rem;" onclick="toggleL2()">
+              ${l2Off ? '💡 Pasang Kembali Lampu L2' : '🔌 Cabut Lampu L2 dari Dudukan'}
+            </button>
+          </div>
+          <svg width="100%" height="220" viewBox="0 0 520 220" style="max-width:480px;">
+            <!-- Battery Left -->
+            <rect x="40" y="85" width="30" height="50" rx="4" fill="#1E293B" stroke="#000" stroke-width="2"/>
+            <rect x="50" y="78" width="10" height="7" fill="#F59E0B"/>
+            <text x="55" y="115" text-anchor="middle" fill="#FFF" font-weight="900" font-size="12">12V</text>
+
+            <!-- Main Wires -->
+            <line x1="55" y1="78" x2="55" y2="35" stroke="#2563EB" stroke-width="4"/>
+            <line x1="55" y1="35" x2="450" y2="35" stroke="#2563EB" stroke-width="4"/>
+
+            <line x1="55" y1="135" x2="55" y2="190" stroke="#2563EB" stroke-width="4"/>
+            <line x1="55" y1="190" x2="450" y2="190" stroke="#2563EB" stroke-width="4"/>
+
+            <!-- Branch L1 -->
+            <line x1="160" y1="35" x2="160" y2="85" stroke="#2563EB" stroke-width="3"/>
+            <circle cx="160" cy="110" r="22" fill="#FEF08A" stroke="#EAB308" stroke-width="3"/>
+            <text x="160" y="116" text-anchor="middle" font-size="20">💡</text>
+            <text x="160" y="145" text-anchor="middle" font-weight="800" font-size="11" fill="#854D0E">L1: MENYALA</text>
+            <line x1="160" y1="132" x2="160" y2="190" stroke="#2563EB" stroke-width="3"/>
+
+            <!-- Branch L2 -->
+            <line x1="290" y1="35" x2="290" y2="85" stroke="${l2Off ? '#94A3B8':'#2563EB'}" stroke-width="3" stroke-dasharray="${l2Off ? '4,4':'none'}"/>
+            <circle cx="290" cy="110" r="22" fill="${l2Off ? '#E2E8F0':'#FEF08A'}" stroke="${l2Off ? '#64748B':'#EAB308'}" stroke-width="3"/>
+            <text x="290" y="116" text-anchor="middle" font-size="20">${l2Off ? '❌':'💡'}</text>
+            <text x="290" y="145" text-anchor="middle" font-weight="800" font-size="11" fill="${l2Off ? '#DC2626':'#854D0E'}">${l2Off ? 'L2: DICABUT':'L2: MENYALA'}</text>
+            <line x1="290" y1="132" x2="290" y2="190" stroke="${l2Off ? '#94A3B8':'#2563EB'}" stroke-width="3" stroke-dasharray="${l2Off ? '4,4':'none'}"/>
+
+            <!-- Branch L3 -->
+            <line x1="420" y1="35" x2="420" y2="85" stroke="#2563EB" stroke-width="3"/>
+            <circle cx="420" cy="110" r="22" fill="#FEF08A" stroke="#EAB308" stroke-width="3"/>
+            <text x="420" y="116" text-anchor="middle" font-size="20">💡</text>
+            <text x="420" y="145" text-anchor="middle" font-weight="800" font-size="11" fill="#854D0E">L3: MENYALA</text>
+            <line x1="420" y1="132" x2="420" y2="190" stroke="#2563EB" stroke-width="3"/>
+          </svg>
+        `
+      },
+      4: {
+        title: 'Soal 4 (Bab 4: Siklus Air) — Tahapan Pengembunan Menjadi Awan',
+        desc: 'Uap air yang naik ke atmosfer mengalami pendinginan sehingga berubah wujud menjadi butiran-butiran air kecil yang berkumpul membentuk awan.',
+        question: 'Proses perubahan uap air menjadi titik-titik air pembentuk awan ini disebut...',
+        options: [
+          { t: 'A. Evaporasi (penguapan air laut dan danau)', ok: false },
+          { t: 'B. Transpirasi (penguapan dari daun tumbuhan)', ok: false },
+          { t: 'C. Presipitasi (jatuhnya air dari awan ke bumi sebagai hujan)', ok: false },
+          { t: 'D. Kondensasi (pengembunan uap air menjadi awan)', ok: true }
+        ],
+        trap: '⚠️ JEBAKAN KLASIK: Sering tertukar antara KONDENSASI (uap jadi awan) dengan PRESIPITASI (awan turun jadi hujan)!',
+        teacher: '💬 Naskah Bu Tiara: "Jembatan Ingatan Mishka: Evaporasi = Menguap. Kondensasi = Kabut/Awan mengental. Presipitasi = Pasrah turun hujan!"',
+        renderSvg: () => `
+          <svg width="100%" height="220" viewBox="0 0 520 220" style="max-width:480px;">
+            <!-- Sun -->
+            <circle cx="60" cy="40" r="22" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>
+            <text x="60" y="46" text-anchor="middle" font-size="18">☀️</text>
+
+            <!-- Ocean -->
+            <rect x="0" y="170" width="520" height="50" fill="#38BDF8"/>
+            <path d="M 0,170 Q 60,165 120,170 T 240,170 T 360,170 T 480,170 T 520,170" fill="none" stroke="#0284C7" stroke-width="3"/>
+            <text x="80" y="200" font-weight="800" fill="#0C4A6E" font-size="12">Laut (Air)</text>
+
+            <!-- Evaporation arrows -->
+            <path d="M 120,160 L 120,110" stroke="#F59E0B" stroke-width="3" stroke-dasharray="4,3"/>
+            <polygon points="115,110 120,98 125,110" fill="#F59E0B"/>
+            <text x="130" y="135" font-weight="700" fill="#D97706" font-size="11">1. Evaporasi</text>
+
+            <!-- Cloud (Condensation) Highlighted! -->
+            <g transform="translate(200, 30)">
+              <rect x="-10" y="-10" width="160" height="90" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4,2"/>
+              <path d="M 20,40 Q 30,15 60,20 Q 80,5 110,25 Q 130,30 125,55 Q 115,65 20,60 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="2.5"/>
+              <text x="70" y="45" text-anchor="middle" font-weight="900" fill="#1E3A8A" font-size="13">KONDENSASI</text>
+              <text x="70" y="72" text-anchor="middle" font-weight="800" fill="#B45309" font-size="10">Uap Air ➔ Awan</text>
+            </g>
+
+            <!-- Precipitation arrow -->
+            <path d="M 390,75 L 390,135" stroke="#2563EB" stroke-width="3" stroke-dasharray="4,3"/>
+            <polygon points="385,135 390,147 395,135" fill="#2563EB"/>
+            <text x="400" y="115" font-weight="700" fill="#1D4ED8" font-size="11">3. Presipitasi (Hujan)</text>
+          </svg>
+        `
+      }
+    };
+
+    let snakeEradicated = false;
+    function toggleSnakeEradication() {
+      snakeEradicated = !snakeEradicated;
+      playTone(snakeEradicated ? 200 : 500, 'sine', 0.15);
+      document.getElementById('jebakan-vis').innerHTML = jebakanData[2].renderSvg(snakeEradicated);
+    }
+
+    let l2State = false;
+    function toggleL2() {
+      l2State = !l2State;
+      playTone(l2State ? 220 : 660, 'sine', 0.15);
+      document.getElementById('jebakan-vis').innerHTML = jebakanData[3].renderSvg(l2State);
+    }
+
+    function loadJebakan(num) {
+      currentJebakan = num;
+      [1, 2, 3, 4].forEach(i => document.getElementById(`qp-${i}`).classList.toggle('active', i === num));
+
+      const d = jebakanData[num];
+      const container = document.getElementById('jebakan-content');
+
+      let html = `
+        <div style="font-weight:900; color:#312E81; font-size:1.15rem; margin-bottom:4px;">${d.title}</div>
+        <p style="font-size:0.88rem; color:#475569; margin-bottom:14px;">${d.desc}</p>
+
+        <div class="visual-stage" id="jebakan-vis">
+          ${d.interactiveAction ? (num === 2 ? d.renderSvg(snakeEradicated) : d.renderSvg(l2State)) : d.renderSvg()}
+        </div>
+
+        <div style="font-weight:800; font-size:0.95rem; margin-bottom:10px; color:#1E1B4B;">${d.question}</div>
+
+        <div class="opt-grid">
+          ${d.options.map((o, idx) => `
+            <button class="opt-btn" onclick="checkJebakan(${idx}, ${o.ok}, this)">
+              <span>${o.t}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="jebakan-feedback" class="feedback-box">
+          <div id="jebakan-fb-text"></div>
+          <div class="teacher-cue">${d.teacher}</div>
+          <div style="background:#FFF1F2; border-left:4px solid #F43F5E; padding:8px 12px; margin-top:8px; border-radius:0 8px 8px 0; font-size:0.84rem; color:#881337;">
+            ${d.trap}
+          </div>
+        </div>
+      `;
+      container.innerHTML = html;
+    }
+
+    function checkJebakan(idx, isOk, btn) {
+      const allBtns = document.querySelectorAll('.opt-btn');
+      allBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+
+      const fb = document.getElementById('jebakan-feedback');
+      const txt = document.getElementById('jebakan-fb-text');
+      fb.classList.remove('correct', 'wrong');
+
+      if (isOk) {
+        sndOk();
+        confetti({ particleCount: 35, spread: 60, origin: { y: 0.7 } });
+        btn.classList.add('correct');
+        fb.classList.add('show', 'correct');
+        txt.innerHTML = '<strong>✅ TEPAT SEKALI!</strong> Analisis logika Mishka sudah sangat tajam dan tidak terkecoh jebakan!';
+        document.getElementById(`qp-${currentJebakan}`).classList.add('done');
+      } else {
+        sndErr();
+        btn.classList.add('wrong');
+        fb.classList.add('show', 'wrong');
+        txt.innerHTML = '<strong>❌ MASIH KURANG TEPAT!</strong> Coba perhatikan petunjuk visual di atas dan baca kembali jebakannya.';
+      }
+    }
+
+    // ==========================================
+    // TAB 3: PAPAN SKETSA CEPAT
+    // ==========================================
+    let currentCase = 1;
+    const caseData = {
+      1: {
+        title: 'Kasus A (Bab 1: Bunyi) — Alur Gelombang Masuk ke Telinga',
+        instruction: '<strong>Misi Sketsa Mishka:</strong> Gambar 3 kotak alur masuknya getaran suara di kanvas:<br><code>[ Daun Telinga ] ➔ [ Gendang Telinga (Bergetar) ] ➔ [ Koklea (Rumah Siput) ]</code><br><em>Pertanyaan Guru: Jika gendang telinga robek karena suara petasan, kotak mana yang gagal bekerja?</em>',
+        renderDiagram: () => `
+          <div style="font-weight:800; color:#047857; margin-bottom:8px;">✅ Kunci Diagram Referensi: Alur Pendengaran</div>
+          <svg width="100%" height="110" viewBox="0 0 540 110">
+            <rect x="20" y="25" width="140" height="60" rx="8" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2"/>
+            <text x="90" y="52" text-anchor="middle" font-weight="800" font-size="12" fill="#312E81">Daun Telinga</text>
+            <text x="90" y="68" text-anchor="middle" font-size="10" fill="#64748B">Menangkap Suara</text>
+
+            <line x1="160" y1="55" x2="195" y2="55" stroke="#4F46E5" stroke-width="3"/>
+
+            <rect x="200" y="25" width="140" height="60" rx="8" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+            <text x="270" y="52" text-anchor="middle" font-weight="800" font-size="12" fill="#92400E">Gendang Telinga</text>
+            <text x="270" y="68" text-anchor="middle" font-size="10" fill="#B45309">Bergetar Meneruskan</text>
+
+            <line x1="340" y1="55" x2="375" y2="55" stroke="#4F46E5" stroke-width="3"/>
+
+            <rect x="380" y="25" width="140" height="60" rx="8" fill="#ECFDF5" stroke="#10B981" stroke-width="2"/>
+            <text x="450" y="52" text-anchor="middle" font-weight="800" font-size="12" fill="#065F46">Koklea (Siput)</text>
+            <text x="450" y="68" text-anchor="middle" font-size="10" fill="#047857">Ubah jadi impuls saraf</text>
+          </svg>
+          <div style="font-size:0.85rem; color:#1E293B; margin-top:6px;">
+            <strong>Jawaban:</strong> Gendang telinga gagal bergetar ➔ getaran tidak sampai ke koklea ➔ suara tidak bisa dikirim ke otak.
+          </div>
+        `
+      },
+      2: {
+        title: 'Kasus B (Bab 3: Magnet) — Menentukan Kutub yang Tolak-Menolak',
+        instruction: '<strong>Misi Sketsa Mishka:</strong> Gambar 2 batang magnet berhadapan:<br><code>[ Magnet 1: U ---- S ] >>>>>>>> [ ? ---- S : Magnet 2 ]</code><br><em>Jika kedua kutub yang didekatkan saling TOLAK-MENOLAK, maka tanda (?) adalah kutub apa?</em>',
+        renderDiagram: () => `
+          <div style="font-weight:800; color:#047857; margin-bottom:8px;">✅ Kunci Diagram Referensi: Sifat Kutub Magnet</div>
+          <svg width="100%" height="120" viewBox="0 0 540 120">
+            <!-- Magnet 1 -->
+            <rect x="30" y="35" width="80" height="45" fill="#EF4444" rx="4"/>
+            <text x="70" y="63" text-anchor="middle" fill="#FFF" font-weight="900" font-size="16">U</text>
+            <rect x="110" y="35" width="80" height="45" fill="#3B82F6" rx="4"/>
+            <text x="150" y="63" text-anchor="middle" fill="#FFF" font-weight="900" font-size="16">S</text>
+
+            <!-- Force Repel Arrows -->
+            <text x="270" y="50" text-anchor="middle" font-size="18">⚡ TOLAK ⚡</text>
+            <path d="M 230,65 L 205,65" stroke="#DC2626" stroke-width="3"/>
+            <path d="M 310,65 L 335,65" stroke="#DC2626" stroke-width="3"/>
+
+            <!-- Magnet 2 -->
+            <rect x="350" y="35" width="80" height="45" fill="#3B82F6" rx="4"/>
+            <text x="390" y="63" text-anchor="middle" fill="#FFF" font-weight="900" font-size="16">S (?)</text>
+            <rect x="430" y="35" width="80" height="45" fill="#EF4444" rx="4"/>
+            <text x="470" y="63" text-anchor="middle" fill="#FFF" font-weight="900" font-size="16">U</text>
+          </svg>
+          <div style="font-size:0.85rem; color:#1E293B; margin-top:6px;">
+            <strong>Jawaban:</strong> Tanda (?) adalah <strong>Kutub SELATAN (S)</strong>. Karena hanya kutub yang SENAMA (Selatan bertemu Selatan) yang saling tolak-menolak!
+          </div>
+        `
+      },
+      3: {
+        title: 'Kasus C (Bab 4: Bumi) — 3 Lapisan Utama Bumi',
+        instruction: '<strong>Misi Sketsa Mishka:</strong> Gambar lingkaran 3 lapis bumi dari luar ke dalam:<br>1. Lapisan Luar (paling tipis tempat kita hidup)<br>2. Lapisan Tengah (magma cair sangat tebal)<br>3. Lapisan Inti (paling dalam dan paling panas)',
+        renderDiagram: () => `
+          <div style="font-weight:800; color:#047857; margin-bottom:8px;">✅ Kunci Diagram Referensi: Struktur Lapisan Bumi</div>
+          <svg width="100%" height="150" viewBox="0 0 540 150">
+            <!-- Outermost Layer -->
+            <circle cx="180" cy="75" r="65" fill="#86EFAC" stroke="#16A34A" stroke-width="2"/>
+            <!-- Middle Layer -->
+            <circle cx="180" cy="75" r="48" fill="#FDBA74" stroke="#EA580C" stroke-width="2"/>
+            <!-- Core Layer -->
+            <circle cx="180" cy="75" r="22" fill="#F87171" stroke="#DC2626" stroke-width="2"/>
+
+            <!-- Labels -->
+            <line x1="245" y1="75" x2="290" y2="40" stroke="#16A34A" stroke-width="2"/>
+            <text x="295" y="42" font-weight="800" font-size="12" fill="#15803D">1. Kerak Bumi (Paling TIPIS: 5–70 km)</text>
+
+            <line x1="228" y1="75" x2="290" y2="78" stroke="#EA580C" stroke-width="2"/>
+            <text x="295" y="82" font-weight="800" font-size="12" fill="#C2410C">2. Mantel Bumi (Paling TEBAL: ~2.900 km, Magma)</text>
+
+            <line x1="202" y1="75" x2="290" y2="115" stroke="#DC2626" stroke-width="2"/>
+            <text x="295" y="120" font-weight="800" font-size="12" fill="#B91C1C">3. Inti Bumi (Paling PANAS: ~6.000°C)</text>
+          </svg>
+        `
+      }
+    };
+
+    function loadCase(num) {
+      currentCase = num;
+      [1, 2, 3].forEach(i => document.getElementById(`cp-${i}`).classList.toggle('active', i === num));
+      document.getElementById('case-instruction').innerHTML = caseData[num].instruction;
+      document.getElementById('case-answer-diagram').style.display = 'none';
+      clearWb();
+    }
+
+    function toggleAnswerDiagram() {
+      const box = document.getElementById('case-answer-diagram');
+      if (box.style.display === 'none') {
+        sndOk();
+        box.innerHTML = caseData[currentCase].renderDiagram();
+        box.style.display = 'block';
+      } else {
+        box.style.display = 'none';
+      }
+    }
+
+    // Canvas Whiteboard implementation
+    let canvas, ctx;
+    let isDrawing = false;
+    let currentColor = '#7C3AED';
+    let isEraser = false;
+
+    function initCanvas() {
+      canvas = document.getElementById('mishka-canvas');
+      if (!canvas) return;
+      ctx = canvas.getContext('2d');
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.lineWidth = 3;
+
+      // Event listeners for mouse & touch
+      canvas.addEventListener('mousedown', startDraw);
+      canvas.addEventListener('mousemove', draw);
+      canvas.addEventListener('mouseup', endDraw);
+      canvas.addEventListener('mouseleave', endDraw);
+
+      canvas.addEventListener('touchstart', (e) => {
+        e.preventDefault();
+        const touch = e.touches[0];
+        const rect = canvas.getBoundingClientRect();
+        isDrawing = true;
+        ctx.beginPath();
+        ctx.moveTo(touch.clientX - rect.left, touch.clientY - rect.top);
       });
-    }
-
-    function renderM2() {
-      if (m2Idx >= m2Cases.length) { switchMod(3); return; }
-      const c = m2Cases[m2Idx];
-      document.getElementById('m2-step').innerText = `Case ${m2Idx + 1} of ${m2Cases.length}`;
-      document.getElementById('m2-q').innerText = c.q;
-      const inp = document.getElementById('m2-input');
-      inp.value = '';
-      inp.focus();
-      document.getElementById('m2-feedback').className = 'feedback-banner';
-    }
-
-    function checkTypingCase() {
-      const inp = document.getElementById('m2-input');
-      const raw = inp.value.trim().toLowerCase().replace(/[.,!?'"]/g, '');
-      if (!raw) { inp.focus(); return; }
-
-      totalAtt++;
-      const c = m2Cases[m2Idx];
-      const fb = document.getElementById('m2-feedback');
-      if (c.validate(raw)) {
-        correctAtt++; sndSuccess(); score += 25; updateHUD();
-        fb.className = 'feedback-banner success';
-        fb.innerHTML = `✨ Analisis Cerdas! ${c.explain} (+25 pts)`;
-        setTimeout(() => { m2Idx++; renderM2(); }, 1500);
-      } else {
-        sndError(); updateHUD();
-        fb.className = 'feedback-banner error';
-        fb.innerHTML = `🔍 Jawaban masih kurang tepat. Periksa kata kunci fungsi organ / perbandingan menunya ya!`;
-      }
-    }
-
-    function renderTimeline() {
-      document.getElementById('timeline-part').style.display = 'block';
-      document.getElementById('puberty-part').style.display = 'none';
-      document.getElementById('m3-feedback').className = 'feedback-banner';
-      timelineChosen = [];
-      updateTimelineView();
-
-      const pool = document.getElementById('timeline-pool');
-      pool.innerHTML = '';
-      const shuffled = [...correctStages].sort(() => Math.random() - 0.5);
-      shuffled.forEach(st => {
-        const b = document.createElement('button');
-        b.className = 'stage-chip';
-        b.innerText = st.replace(/^\d+\.\s*/, '');
-        b.onclick = () => {
-          timelineChosen.push(st);
-          b.disabled = true;
-          updateTimelineView();
-        };
-        pool.appendChild(b);
+      canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        if (!isDrawing) return;
+        const touch = e.touches[0];
+        const rect = canvas.getBoundingClientRect();
+        ctx.strokeStyle = isEraser ? '#FFFFFF' : currentColor;
+        ctx.lineWidth = isEraser ? 18 : 3;
+        ctx.lineTo(touch.clientX - rect.left, touch.clientY - rect.top);
+        ctx.stroke();
       });
+      canvas.addEventListener('touchend', () => { isDrawing = false; });
     }
 
-    function updateTimelineView() {
-      const box = document.getElementById('timeline-slots');
-      if (timelineChosen.length === 0) {
-        box.innerHTML = '<span style="color:#94A3B8; font-style:italic;">Klik kartu fase hidup di bawah sesuai urutan dari paling awal...</span>';
-      } else {
-        box.innerHTML = timelineChosen.map((s, idx) => `<span class="placed-pill">${idx + 1}. ${s.replace(/^\d+\.\s*/, '')}</span>`).join(' ➔ ');
-      }
+    function startDraw(e) {
+      isDrawing = true;
+      const rect = canvas.getBoundingClientRect();
+      ctx.beginPath();
+      ctx.moveTo(e.clientX - rect.left, e.clientY - rect.top);
+    }
+    function draw(e) {
+      if (!isDrawing) return;
+      const rect = canvas.getBoundingClientRect();
+      ctx.strokeStyle = isEraser ? '#FFFFFF' : currentColor;
+      ctx.lineWidth = isEraser ? 18 : 3;
+      ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+      ctx.stroke();
+    }
+    function endDraw() { isDrawing = false; }
+
+    function setWbColor(color, btn) {
+      isEraser = false;
+      currentColor = color;
+      document.querySelectorAll('.wb-color-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    function setWbEraser(btn) {
+      isEraser = true;
+      document.querySelectorAll('.wb-color-btn').forEach(b => b.classList.remove('active'));
+    }
+    function clearWb() {
+      if (!ctx || !canvas) return;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
 
-    function resetTimeline() { renderTimeline(); }
-
-    function checkTimeline() {
-      const fb = document.getElementById('m3-feedback');
-      totalAtt++;
-      const ok = timelineChosen.length === correctStages.length && timelineChosen.every((v, i) => v === correctStages[i]);
-      if (ok) {
-        correctAtt++; sndSuccess(); score += 30; updateHUD();
-        fb.className = 'feedback-banner success';
-        fb.innerHTML = '✨ Urutan Timeline Sempurna! Sekarang lanjut ke 3 analisis kasus pertumbuhan (+30 pts).';
-        setTimeout(() => {
-          document.getElementById('timeline-part').style.display = 'none';
-          document.getElementById('puberty-part').style.display = 'block';
-          fb.className = 'feedback-banner';
-          renderM3Puberty();
-        }, 1400);
-      } else {
-        sndError(); updateHUD();
-        fb.className = 'feedback-banner error';
-        fb.innerHTML = '❌ Urutan timeline belum tepat! Pastikan dimulai dari fase paling awal sebelum lahir hingga remaja.';
-      }
-    }
-
-    function renderM3Puberty() {
-      if (m3Idx >= m3Data.length) { showTrophy(); return; }
-      const item = m3Data[m3Idx];
-      document.getElementById('m3-step').innerText = `Growth Case ${m3Idx + 1} of ${m3Data.length}`;
-      document.getElementById('m3-q').innerText = item.q;
-      document.getElementById('m3-feedback').className = 'feedback-banner';
-
-      const wrap = document.getElementById('m3-opts');
-      wrap.innerHTML = '';
-      [...item.opts].sort(() => Math.random() - 0.5).forEach(o => {
-        const b = document.createElement('button');
-        b.className = 'mcq-btn';
-        b.innerText = o.t;
-        b.onclick = () => {
-          totalAtt++;
-          const fb = document.getElementById('m3-feedback');
-          if (o.ok) {
-            correctAtt++; sndSuccess(); score += 20; updateHUD();
-            fb.className = 'feedback-banner success';
-            fb.innerHTML = `✨ Tepat! ${item.info} (+20 pts)`;
-            setTimeout(() => { m3Idx++; renderM3Puberty(); }, 1300);
-          } else {
-            sndError(); updateHUD();
-            fb.className = 'feedback-banner error';
-            fb.innerHTML = '🔍 Pikirkan kembali dari sisi pertumbuhan alami dan perawatan diri yang bijak.';
-          }
-        };
-        wrap.appendChild(b);
-      });
-    }
-
-    function showTrophy() {
-      sndTrophy();
-      confetti({ particleCount: 150, spread: 90, origin: { y: 0.6 } });
-      [1, 2, 3].forEach(i => document.getElementById(`pane-${i}`).style.display = 'none');
-      document.getElementById('final-score').innerText = score;
-      document.getElementById('pane-trophy').style.display = 'block';
-    }
-
-    function restartStudio() {
-      score = 0; totalAtt = 0; correctAtt = 0;
-      m1Idx = 0; m2Idx = 0; m3Idx = 0;
-      switchMod(1);
-    }
-
-    updateHUD(1);
-    renderM1();
+    // Auto-init on load
+    window.onload = () => {
+      loadJebakan(1);
+    };
   </script>
 </body>
 </html>

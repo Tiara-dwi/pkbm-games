@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ini Khas Daerahku!: Nusantara Skate Expedition (Aqlan - Kelas 4)</title>
+  <title>Aqlan Skatepark: Ekspedisi IPAS & SAS Boss Rush (Kelas 4)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +20,7 @@
       --green: #16A34A;
       --green-soft: #DCFCE7;
       --amber: #D97706;
-      --amber-soft: #FEF3C7;
-      --bg: #F1F5F9;
+      --bg: #0F172A;
       --card: #FFFFFF;
       --border: #CBD5E1;
     }
@@ -30,7 +29,7 @@
 
     body {
       font-family: 'Poppins', sans-serif;
-      background: linear-gradient(135deg, #0F172A 0%, #1E293B 55%, #0284C7 100%);
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 45%, #0284C7 100%);
       color: var(--navy);
       min-height: 100vh;
       padding: 20px 14px 60px;
@@ -39,357 +38,299 @@
       align-items: center;
     }
 
-    .container { width: 100%; max-width: 860px; }
+    .container { width: 100%; max-width: 960px; }
 
-    header { text-align: center; margin-bottom: 18px; color: #FFFFFF; }
-    .badge-top {
-      display: inline-block;
-      background: var(--orange);
-      color: #FFFFFF;
-      font-family: 'League Spartan', sans-serif;
-      font-weight: 800;
-      font-size: 0.85rem;
-      letter-spacing: 0.8px;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-      text-transform: uppercase;
+    /* Top Bar */
+    .top-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
     }
-    h1 {
-      font-family: 'League Spartan', sans-serif;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 900;
-      line-height: 1.1;
-      text-shadow: 0 3px 10px rgba(0,0,0,0.35);
-    }
-    .subtitle { font-size: 0.95rem; color: #E2E8F0; margin-top: 6px; }
-
-    /* HUD */
-    .hud-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .hud-box {
-      background: rgba(255,255,255,0.96);
-      border-radius: 16px;
-      padding: 12px;
-      text-align: center;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.18);
-      border-bottom: 4px solid var(--orange);
-    }
-    .hud-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748B; }
-    .hud-val { font-family: 'League Spartan', sans-serif; font-size: 1.55rem; font-weight: 900; color: var(--navy); }
-
-    /* Nav Tabs */
-    .stage-nav {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .stage-btn {
-      background: rgba(255,255,255,0.14);
-      border: 2px solid rgba(255,255,255,0.28);
-      color: #FFFFFF;
-      border-radius: 14px;
-      padding: 10px 8px;
-      cursor: pointer;
-      font-family: 'League Spartan', sans-serif;
-      font-weight: 800;
-      font-size: 0.95rem;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
+    .back-btn {
+      background: rgba(255,255,255,0.9); border: 2px solid #334155;
+      color: #0F172A; font-weight: 700; font-size: 0.85rem; padding: 8px 16px;
+      border-radius: 12px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
       transition: all 0.2s;
     }
-    .stage-btn .tag { font-family: 'Poppins', sans-serif; font-size: 0.72rem; font-weight: 500; opacity: 0.85; }
-    .stage-btn.active {
-      background: var(--orange);
-      border-color: #FDBA74;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(234, 88, 12, 0.45);
+    .back-btn:hover { background: #FFF; transform: translateY(-2px); }
+
+    .badge-skater {
+      background: #F97316; color: white; font-weight: 900;
+      padding: 6px 14px; border-radius: 20px; font-size: 0.8rem; border: 2px solid #FFF;
+      text-transform: uppercase; letter-spacing: 0.5px;
     }
 
-    /* Main Card */
-    .arena-card {
-      background: var(--card);
-      border-radius: 24px;
-      padding: 26px 24px;
-      box-shadow: 0 18px 40px rgba(0,0,0,0.28);
-      border: 4px solid #E2E8F0;
-    }
-
-    .stage-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .progress-pill {
-      font-family: 'League Spartan', sans-serif;
-      font-weight: 800;
-      color: #475569;
-      font-size: 0.95rem;
-    }
-    .ref-pill {
-      background: var(--orange-soft);
-      color: var(--orange);
-      font-weight: 700;
-      font-size: 0.8rem;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-
-    /* Stage 1: Bio-Tracker */
-    .prompt-card {
-      background: #F8FAFC;
-      border: 3px solid var(--navy);
-      border-radius: 20px;
-      padding: 24px 20px;
-      text-align: center;
-      margin-bottom: 18px;
-    }
-    .big-emoji { font-size: 4rem; line-height: 1.1; margin-bottom: 10px; }
-    .item-title { font-family: 'League Spartan', sans-serif; font-size: 1.75rem; font-weight: 900; color: var(--navy); }
-    .item-sub { font-size: 0.92rem; color: #475569; margin-top: 6px; }
-
-    .zone-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-    @media (max-width: 640px) { .zone-grid { grid-template-columns: 1fr; } }
-
-    .choice-btn {
-      background: #FFFFFF;
-      border: 3px solid var(--border);
-      border-radius: 16px;
-      padding: 16px 12px;
-      font-family: 'League Spartan', sans-serif;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--navy);
-      cursor: pointer;
-      transition: all 0.16s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-    }
-    .choice-btn:hover { transform: translateY(-2px); border-color: var(--orange); background: var(--orange-soft); }
-    .choice-btn .sub { font-family: 'Poppins', sans-serif; font-size: 0.78rem; font-weight: 500; color: #64748B; }
-
-    /* Stage 2: Dual Filter Resource Hunter */
-    .dual-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 16px;
-    }
-    @media (max-width: 640px) { .dual-grid { grid-template-columns: 1fr; } }
-    .filter-box {
-      background: #F8FAFC;
-      border: 2px solid #CBD5E1;
-      border-radius: 16px;
-      padding: 14px;
-    }
-    .filter-title { font-weight: 700; font-size: 0.88rem; color: var(--navy); margin-bottom: 10px; text-align: center; }
-    .toggle-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .toggle-btn {
-      padding: 12px 8px;
-      border-radius: 12px;
-      border: 2px solid #CBD5E1;
-      background: #FFFFFF;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-      color: var(--navy);
-      transition: all 0.15s;
-    }
-    .toggle-btn.selected {
-      background: var(--cyan);
-      color: #FFFFFF;
-      border-color: var(--navy);
-    }
-
-    .btn-primary {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 14px;
-      background: var(--orange);
-      color: #FFFFFF;
-      font-family: 'League Spartan', sans-serif;
-      font-size: 1.15rem;
-      font-weight: 800;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(234,88,12,0.3);
-      transition: transform 0.15s;
-    }
-    .btn-primary:hover { transform: translateY(-2px); }
-
-    /* Stage 3: Boss Battle */
-    .boss-options { display: grid; gap: 10px; }
-    .boss-btn {
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 14px;
-      border: 2px solid #CBD5E1;
-      background: #FFFFFF;
-      font-family: 'Poppins', sans-serif;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--navy);
-      cursor: pointer;
-      transition: all 0.15s;
-    }
-    .boss-btn:hover { border-color: var(--cyan); background: var(--cyan-soft); }
-
-    /* Feedback */
-    .feedback-banner {
-      display: none;
-      margin-top: 16px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      font-weight: 600;
-      font-size: 0.94rem;
+    /* Hero Banner */
+    .hero-card {
+      background: #FFFFFF; border: 3.5px solid #0284C7; border-radius: 20px;
+      padding: 20px 24px; margin-bottom: 18px; box-shadow: 0 10px 25px rgba(0,0,0,0.3);
       text-align: center;
     }
-    .feedback-banner.success { display: block; background: var(--green-soft); color: #166534; border: 2px solid #86EFAC; }
-    .feedback-banner.error { display: block; background: #FEE2E2; color: #991B1B; border: 2px solid #FCA5A5; }
+    .hero-title {
+      font-family: 'League Spartan', sans-serif; font-size: 1.85rem; font-weight: 900;
+      color: #0369A1; letter-spacing: -0.5px;
+    }
+    .hero-subtitle { font-size: 0.95rem; color: #475569; margin-top: 4px; font-weight: 600; }
 
-    /* Trophy */
-    .trophy-box { display: none; text-align: center; padding: 20px 10px; }
-    .trophy-box h2 { font-family: 'League Spartan', sans-serif; font-size: 2rem; color: var(--orange); margin: 10px 0; }
+    /* Tab Navigation */
+    .tab-bar {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px;
+    }
+    .tab-btn {
+      background: rgba(255, 255, 255, 0.9); border: 3px solid #334155;
+      border-radius: 14px; padding: 12px 8px; cursor: pointer;
+      font-family: 'League Spartan', sans-serif; font-weight: 800; font-size: 0.95rem;
+      color: var(--navy); display: flex; flex-direction: column; align-items: center; gap: 2px;
+      transition: all 0.2s; text-align: center;
+    }
+    .tab-btn .subtag { font-family: 'Poppins', sans-serif; font-size: 0.72rem; font-weight: 500; color: #64748B; }
+    .tab-btn.active {
+      background: #EA580C; color: #FFF; border-color: #FDE047;
+      transform: translateY(-2px); box-shadow: 0 6px 16px rgba(234, 88, 12, 0.45);
+    }
+    .tab-btn.active .subtag { color: #FEF08A; }
+
+    /* Main Content Card */
+    .content-card {
+      background: #FFFFFF; border: 3.5px solid #334155; border-radius: 24px;
+      padding: 26px 22px; box-shadow: 0 16px 36px rgba(0,0,0,0.35); margin-bottom: 24px;
+    }
+
+    .section-header {
+      border-bottom: 2px dashed #CBD5E1; padding-bottom: 12px; margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .section-title {
+      font-family: 'League Spartan', sans-serif; font-size: 1.45rem; font-weight: 900;
+      color: #0F172A;
+    }
+    .section-desc { font-size: 0.88rem; color: #475569; margin-top: 2px; }
+
+    /* Visual Stage */
+    .visual-stage {
+      background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 18px;
+      padding: 16px; margin-bottom: 18px; display: flex; flex-direction: column;
+      align-items: center; position: relative;
+    }
+
+    /* Option Buttons */
+    .opt-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
+    .opt-btn {
+      background: #FFFFFF; border: 2px solid #CBD5E1; border-radius: 12px;
+      padding: 12px 16px; text-align: left; font-size: 0.92rem; font-family: 'Poppins', sans-serif;
+      cursor: pointer; transition: all 0.2s; font-weight: 500; color: #1E293B;
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .opt-btn:hover { background: #FFF7ED; border-color: #EA580C; transform: translateX(3px); }
+    .opt-btn.correct { background: #DCFCE7 !important; border-color: #16A34A !important; color: #14532D !important; font-weight: 700; }
+    .opt-btn.wrong { background: #FEE2E2 !important; border-color: #EF4444 !important; color: #7F1D1D !important; }
+
+    .btn-act {
+      background: #EA580C; color: white; border: 2px solid #9A3412; border-radius: 12px;
+      padding: 10px 20px; font-weight: 800; font-family: 'League Spartan', sans-serif;
+      font-size: 1rem; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-act:hover { background: #C2410C; transform: translateY(-2px); }
+
+    .feedback-box {
+      border-radius: 12px; padding: 14px 18px; margin-top: 14px; display: none;
+      font-size: 0.88rem; line-height: 1.6;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.correct { background: #DCFCE7; border: 2px solid #16A34A; color: #14532D; }
+    .feedback-box.wrong { background: #FEE2E2; border: 2px solid #EF4444; color: #7F1D1D; }
+
+    .teacher-cue {
+      background: #FFFBEB; border-left: 4px solid #F59E0B; padding: 10px 14px;
+      font-size: 0.84rem; color: #92400E; margin-top: 10px; border-radius: 0 8px 8px 0;
+    }
+    .keyword-pill {
+      display: inline-block; background: #FEF08A; color: #854D0E; font-weight: 800;
+      padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; margin-bottom: 6px;
+    }
+
+    /* Question Pills */
+    .q-pills { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+    .q-pill {
+      background: #E2E8F0; border: 1.5px solid #CBD5E1; border-radius: 20px;
+      padding: 6px 14px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      color: #475569; transition: all 0.2s;
+    }
+    .q-pill.active { background: #EA580C; color: #FFF; border-color: #9A3412; }
+    .q-pill.done { border-color: #16A34A; color: #15803D; }
+
+    /* Boss Rush Timer HUD */
+    .boss-hud {
+      display: flex; justify-content: space-between; align-items: center;
+      background: #0F172A; color: white; padding: 12px 18px; border-radius: 16px;
+      margin-bottom: 18px; border: 2px solid #334155;
+    }
+    .timer-val {
+      font-family: 'League Spartan', sans-serif; font-size: 2rem; font-weight: 900;
+      color: #FACC15;
+    }
+    .timer-val.urgent { color: #EF4444; animation: blink 0.6s infinite alternate; }
+    @keyframes blink { from { opacity: 1; } to { opacity: 0.3; } }
+    .skater-score {
+      font-family: 'League Spartan', sans-serif; font-size: 1.6rem; font-weight: 900;
+      color: #4ADE80;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div class="badge-top">IPAS Kelas 4 • Bab 5 • The Nusantara Skate Expedition</div>
-      <h1>🗺️ INI KHAS DAERAHKU!</h1>
-      <p class="subtitle">Misi Captain Aqlan: Peta Fauna Nusantara, Sortir Kekayaan Alam &amp; Bentang Alam</p>
-    </header>
 
-    <div class="hud-bar">
-      <div class="hud-box">
-        <div class="hud-label">Skor Ekspedisi</div>
-        <div class="hud-val" id="val-score">0</div>
+  <div class="container">
+    <!-- Top Navigation -->
+    <div class="top-nav">
+      <a href="index.html" class="back-btn">← Kembali ke Portal Sains</a>
+      <span class="badge-skater">🛹 Sesi Terakhir Pra-SAS • Kelas 4 SD</span>
+    </div>
+
+    <!-- Hero Card -->
+    <div class="hero-card">
+      <div class="hero-title">🛹 SKATEPARK SAINS & SAS BOSS RUSH — AQLAN</div>
+      <div class="hero-subtitle">Review Menyeluruh Pra-SAS: Bab 5 Nusantara + Bedah Jebakan Kata Kunci Bab 1–4</div>
+    </div>
+
+    <!-- Tab Bar -->
+    <div class="tab-bar">
+      <button class="tab-btn active" id="tab-btn-1" onclick="switchTab(1)">
+        <span>1. Ekspedisi Nusantara</span>
+        <span class="subtag">Bab 5: 3 Zona Fauna & SDA</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">
+        <span>2. Bedah 4 Soal Jebakan</span>
+        <span class="subtag">Bab 1–4: Tunjuk Kata Kunci</span>
+      </button>
+      <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">
+        <span>3. ⚡ SAS Boss Rush</span>
+        <span class="subtag">5 Soal Kilat 15 Detik</span>
+      </button>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 1: BAB 5 EKSPEDISI NUSANTARA -->
+    <!-- ======================================================== -->
+    <div class="content-card" id="pane-1">
+      <div class="section-header">
+        <div>
+          <div class="section-title">🗺️ Pos 1: Peta 3 Zona Fauna Indonesia (Garis Wallace & Weber)</div>
+          <div class="section-desc">Klik tombol wilayah untuk melihat fauna khas dan garis batasnya!</div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-act" style="background:#0284C7;" onclick="selectZone('barat')">🐅 Zona Barat (Asiatis)</button>
+          <button class="btn-act" style="background:#D97706;" onclick="selectZone('tengah')">🦎 Zona Tengah (Peralihan)</button>
+          <button class="btn-act" style="background:#16A34A;" onclick="selectZone('timur')">🦘 Zona Timur (Australis)</button>
+        </div>
       </div>
-      <div class="hud-box">
-        <div class="hud-label">Streak Beruntun</div>
-        <div class="hud-val" id="val-streak">0</div>
+
+      <div class="visual-stage">
+        <svg width="100%" height="220" viewBox="0 0 600 220" style="max-width:540px;">
+          <!-- Map Background Zone Blocks -->
+          <!-- Barat -->
+          <rect id="zone-barat-rect" x="30" y="40" width="160" height="130" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+          <text x="110" y="70" text-anchor="middle" font-weight="900" font-size="14" fill="#0369A1">BARAT (Asiatis)</text>
+          <text x="110" y="105" text-anchor="middle" font-size="30">🐅 🐘</text>
+          <text x="110" y="135" text-anchor="middle" font-weight="700" font-size="11" fill="#0C4A6E">Harimau, Gajah, Orang Utan</text>
+          <text x="110" y="152" text-anchor="middle" font-size="10" fill="#64748B">Mamalia Besar & Berbulu</text>
+
+          <!-- Garis Wallace -->
+          <line x1="205" y1="20" x2="205" y2="190" stroke="#DC2626" stroke-width="3.5" stroke-dasharray="6,4"/>
+          <text x="205" y="206" text-anchor="middle" font-weight="900" font-size="10" fill="#DC2626">GARIS WALLACE</text>
+
+          <!-- Tengah -->
+          <rect id="zone-tengah-rect" x="220" y="40" width="160" height="130" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+          <text x="300" y="70" text-anchor="middle" font-weight="900" font-size="14" fill="#B45309">TENGAH (Peralihan)</text>
+          <text x="300" y="105" text-anchor="middle" font-size="30">🦎 🐗</text>
+          <text x="300" y="135" text-anchor="middle" font-weight="700" font-size="11" fill="#78350F">Komodo, Anoa, Babi Rusa</text>
+          <text x="300" y="152" text-anchor="middle" font-size="10" fill="#64748B">Hewan Endemik Unik</text>
+
+          <!-- Garis Weber -->
+          <line x1="395" y1="20" x2="395" y2="190" stroke="#4F46E5" stroke-width="3.5" stroke-dasharray="6,4"/>
+          <text x="395" y="206" text-anchor="middle" font-weight="900" font-size="10" fill="#4F46E5">GARIS WEBER</text>
+
+          <!-- Timur -->
+          <rect id="zone-timur-rect" x="410" y="40" width="160" height="130" rx="14" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.5"/>
+          <text x="490" y="70" text-anchor="middle" font-weight="900" font-size="14" fill="#15803D">TIMUR (Australis)</text>
+          <text x="490" y="105" text-anchor="middle" font-size="30">🦘 🦜</text>
+          <text x="490" y="135" text-anchor="middle" font-weight="700" font-size="11" fill="#14532D">Cendrawasih, Kanguru Pohon</text>
+          <text x="490" y="152" text-anchor="middle" font-size="10" fill="#64748B">Hewan Berkantung & Burung</text>
+        </svg>
+
+        <div id="zone-info-card" style="background:#FFF7ED; border:2px solid #FB923C; border-radius:12px; padding:10px 16px; margin-top:10px; width:100%; text-align:center; font-size:0.88rem; color:#9A3412;">
+          <strong>Trik Ingatan Aqlan:</strong> W = Wallace di Barat (dekat Sumatra-Jawa). Weber di Timur (dekat Papua). Komodo ada di TENGAH (Peralihan)!
+        </div>
       </div>
-      <div class="hud-box">
-        <div class="hud-label">Nyawa Skater</div>
-        <div class="hud-val" id="val-lives">❤️❤️❤️</div>
+
+      <!-- Quick Summary Cards Bab 5 -->
+      <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-top:16px;">
+        <div style="background:#FFF; border:2px solid #E2E8F0; border-radius:14px; padding:14px;">
+          <div style="font-weight:900; color:#0284C7; font-size:0.95rem; margin-bottom:6px;">🌱 SDA Hayati vs Nonhayati</div>
+          <p style="font-size:0.83rem; color:#475569; line-height:1.5;"><strong>Hayati:</strong> Dari makhluk hidup (Kayu, Ikan, Karet, Sutra).<br><strong>Nonhayati:</strong> Benda mati/tambang (Minyak bumi, Batu bara, Emas, Besi, Air).</p>
+        </div>
+        <div style="background:#FFF; border:2px solid #E2E8F0; border-radius:14px; padding:14px;">
+          <div style="font-weight:900; color:#16A34A; font-size:0.95rem; margin-bottom:6px;">♻️ Terbarukan vs Tidak Terbarukan</div>
+          <p style="font-size:0.83rem; color:#475569; line-height:1.5;"><strong>Terbarukan (Tak Pernah Habis):</strong> Matahari, Angin, Air, Hutan.<br><strong>Tidak Terbarukan (Bisa Habis):</strong> Minyak Bumi, Batu Bara, Gas Alam, Logam.</p>
+        </div>
       </div>
     </div>
 
-    <nav class="stage-nav">
-      <button class="stage-btn active" id="tab-1" onclick="switchStage(1)">
-        <span>Pos 1: Bio-Tracker</span>
-        <span class="tag">Zona &amp; Tingkat Hayati</span>
-      </button>
-      <button class="stage-btn" id="tab-2" onclick="switchStage(2)">
-        <span>Pos 2: Resource Hunter</span>
-        <span class="tag">Hayati &amp; Terbarukan</span>
-      </button>
-      <button class="stage-btn" id="tab-3" onclick="switchStage(3)">
-        <span>Pos 3: Boss Battle</span>
-        <span class="tag">Bentang Alam &amp; Profesi</span>
-      </button>
-    </nav>
-
-    <main class="arena-card">
-      <!-- STAGE 1: BIO-TRACKER -->
-      <section id="stage-1">
-        <div class="stage-head">
-          <span class="progress-pill">Target <span id="s1-cur">1</span> dari <span id="s1-tot">12</span></span>
-          <span class="ref-pill">BSE Hal. 99–103</span>
+    <!-- ======================================================== -->
+    <!-- TAB 2: BEDAH 4 SOAL JEBAKAN SAS -->
+    <!-- ======================================================== -->
+    <div class="content-card" id="pane-2" style="display:none;">
+      <div class="section-header">
+        <div>
+          <div class="section-title">🔍 Bedah 4 Soal Jebakan Kata Kunci SAS (Bab 1–4)</div>
+          <div class="section-desc">Cari kata kunci penting di soal sebelum buru-buru memilih jawaban!</div>
         </div>
+      </div>
 
-        <div class="prompt-card">
-          <div class="big-emoji" id="s1-emoji">🐅</div>
-          <div class="item-title" id="s1-title">Harimau Sumatra</div>
-          <div class="item-sub" id="s1-sub">Tentukan wilayah penyebaran fauna ini di Indonesia:</div>
+      <!-- Question Selector Pills -->
+      <div class="q-pills">
+        <button class="q-pill active" id="qp-1" onclick="loadJebakanAqlan(1)">Soal 1: Energi Skater</button>
+        <button class="q-pill" id="qp-2" onclick="loadJebakanAqlan(2)">Soal 2: Fotosintesis O₂</button>
+        <button class="q-pill" id="qp-3" onclick="loadJebakanAqlan(3)">Soal 3: Gaya Gesek Sepatu</button>
+        <button class="q-pill" id="qp-4" onclick="loadJebakanAqlan(4)">Soal 4: Arah Mata Angin</button>
+      </div>
+
+      <div id="jebakan-content-aqlan"></div>
+    </div>
+
+    <!-- ======================================================== -->
+    <!-- TAB 3: SAS BOSS RUSH -->
+    <!-- ======================================================== -->
+    <div class="content-card" id="pane-3" style="display:none;">
+      <div class="section-header">
+        <div>
+          <div class="section-title">⚡ SAS Boss Rush: 5 Rintangan Kilat (15 Detik)</div>
+          <div class="section-desc">Pilih jawaban tercepat sebelum waktu habis! Amankan gelar Juara Skater SAS!</div>
         </div>
+      </div>
 
-        <div class="zone-grid" id="s1-buttons"></div>
-        <div id="s1-feedback" class="feedback-banner"></div>
-      </section>
-
-      <!-- STAGE 2: RESOURCE HUNTER -->
-      <section id="stage-2" style="display:none;">
-        <div class="stage-head">
-          <span class="progress-pill">Sumber Daya <span id="s2-cur">1</span> dari <span id="s2-tot">8</span></span>
-          <span class="ref-pill">BSE Hal. 103–108</span>
+      <!-- Boss HUD -->
+      <div class="boss-hud">
+        <div>
+          <span style="font-size:0.8rem; text-transform:uppercase; color:#94A3B8;">RINTANGAN KE:</span>
+          <div style="font-family:'League Spartan',sans-serif; font-size:1.4rem; font-weight:900;" id="boss-level-text">1 dari 5</div>
         </div>
-
-        <div class="prompt-card">
-          <div class="big-emoji" id="s2-emoji">🛹</div>
-          <div class="item-title" id="s2-title">Kayu Jati (Papan Dek Skateboard)</div>
-          <div class="item-sub">Pilih 2 klasifikasi yang tepat lalu klik Cek Klasifikasi:</div>
+        <div style="text-align:center;">
+          <span style="font-size:0.8rem; text-transform:uppercase; color:#94A3B8;">SISA WAKTU:</span>
+          <div class="timer-val" id="boss-timer">15</div>
         </div>
-
-        <div class="dual-grid">
-          <div class="filter-box">
-            <div class="filter-title">1. Asal Sumber Daya:</div>
-            <div class="toggle-pair">
-              <button class="toggle-btn" id="btn-hayati" onclick="pickOrigin('hayati')">🌱 Hayati</button>
-              <button class="toggle-btn" id="btn-nonhayati" onclick="pickOrigin('nonhayati')">🪨 Nonhayati</button>
-            </div>
-          </div>
-          <div class="filter-box">
-            <div class="filter-title">2. Ketersediaan:</div>
-            <div class="toggle-pair">
-              <button class="toggle-btn" id="btn-renewable" onclick="pickRenew('renewable')">♻️ Dapat Diperbarui</button>
-              <button class="toggle-btn" id="btn-nonrenewable" onclick="pickRenew('nonrenewable')">⏳ Tidak Dapat Diperbarui</button>
-            </div>
-          </div>
+        <div style="text-align:right;">
+          <span style="font-size:0.8rem; text-transform:uppercase; color:#94A3B8;">SKOR SKATER:</span>
+          <div class="skater-score" id="boss-score">0</div>
         </div>
+      </div>
 
-        <button class="btn-primary" onclick="checkResource()">Cek Klasifikasi ➔</button>
-        <div id="s2-feedback" class="feedback-banner"></div>
-      </section>
+      <!-- Boss Question Stage -->
+      <div id="boss-stage"></div>
+    </div>
 
-      <!-- STAGE 3: BOSS BATTLE -->
-      <section id="stage-3" style="display:none;">
-        <div class="stage-head">
-          <span class="progress-pill">Misi Wilayah <span id="s3-cur">1</span> dari <span id="s3-tot">4</span></span>
-          <span class="ref-pill">BSE Hal. 112–117</span>
-        </div>
-
-        <div class="prompt-card" style="text-align:left;">
-          <div style="font-size:0.82rem; font-weight:700; color:var(--orange); text-transform:uppercase;" id="s3-tag">Studi Kasus Wilayah</div>
-          <div class="item-title" style="font-size:1.3rem; margin-top:4px;" id="s3-question">Pertanyaan...</div>
-        </div>
-
-        <div class="boss-options" id="s3-options"></div>
-        <div id="s3-feedback" class="feedback-banner"></div>
-      </section>
-
-      <!-- TROPHY -->
-      <section id="trophy-screen" class="trophy-box">
-        <div style="font-size:4.5rem;">🏆</div>
-        <h2>MASTER NUSANTARA EXPEDITION!</h2>
-        <p style="color:#475569; max-width:520px; margin:0 auto 18px;">
-          Luar biasa, Captain Aqlan! Kamu telah menaklukkan seluruh peta keanekaragaman hayati, sumber daya alam, dan adaptasi masyarakat Nusantara di Bab 5.
-        </p>
-        <p style="font-weight:800; font-size:1.3rem; color:var(--navy); margin-bottom:20px;">
-          Skor Akhir: <span id="final-score">0</span> Poin
-        </p>
-        <button class="btn-primary" style="max-width:260px;" onclick="restartGame()">🔄 Main Lagi</button>
-      </section>
-    </main>
   </div>
 
   <script>
+    // Audio synthesizer
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playTone(freq, type, dur, delay = 0) {
       try {
@@ -397,257 +338,400 @@
         const gain = audioCtx.createGain();
         osc.type = type;
         osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay / 1000);
-        gain.gain.setValueAtTime(0.12, audioCtx.currentTime + delay / 1000);
+        gain.gain.setValueAtTime(0.1, audioCtx.currentTime + delay / 1000);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay / 1000 + dur);
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.start(audioCtx.currentTime + delay / 1000);
         osc.stop(audioCtx.currentTime + delay / 1000 + dur);
       } catch (e) {}
     }
-    function sndSuccess() { playTone(523.25, 'sine', 0.14, 0); playTone(659.25, 'sine', 0.2, 100); }
-    function sndError() { playTone(220, 'sawtooth', 0.25, 0); }
-    function sndTrophy() { [523, 659, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.22, i * 100)); }
+    function sndOk() { playTone(523.25, 'sine', 0.12, 0); playTone(659.25, 'sine', 0.18, 90); }
+    function sndErr() { playTone(220, 'sawtooth', 0.22, 0); }
 
-    let score = 0, streak = 0, lives = 3;
-    let s1Idx = 0, s2Idx = 0, s3Idx = 0;
-    let selOrigin = null, selRenew = null;
-
-    // STAGE 1: BIO-TRACKER (BSE Hal. 99-103)
-    const s1Items = [
-      { mode: 'zone', emoji: '🐅', title: 'Harimau Sumatra', sub: 'Tentukan wilayah penyebaran fauna ini di Indonesia:', ans: 'barat', info: 'Wilayah Barat bercorak Asiatis (hutan lebat).' },
-      { mode: 'zone', emoji: '🦎', title: 'Komodo', sub: 'Tentukan wilayah penyebaran fauna ini di Indonesia:', ans: 'tengah', info: 'Wilayah Tengah bercorak Peralihan (sabana/stepa).' },
-      { mode: 'zone', emoji: '🦜', title: 'Burung Cendrawasih', sub: 'Tentukan wilayah penyebaran fauna ini di Indonesia:', ans: 'timur', info: 'Wilayah Timur bercorak Australis (Papua & sekitarnya).' },
-      { mode: 'zone', emoji: '🦧', title: 'Orangutan', sub: 'Tentukan wilayah penyebaran fauna ini di Indonesia:', ans: 'barat', info: 'Orangutan hidup di hutan lebat Wilayah Barat (Sumatra/Kalimantan).' },
-      { mode: 'zone', emoji: '🐃', title: 'Anoa', sub: 'Tentukan wilayah penyebaran fauna ini di Indonesia:', ans: 'tengah', info: 'Anoa adalah satwa endemik Sulawesi (Wilayah Tengah/Peralihan).' },
-      { mode: 'zone', emoji: '🦘', title: 'Kanguru Pohon', sub: 'Tentukan wilayah penyebaran fauna ini di Indonesia:', ans: 'timur', info: 'Kanguru pohon hidup di hutan Wilayah Timur (Australis).' },
-      { mode: 'zone', emoji: '🐒', title: 'Bekantan', sub: 'Tentukan wilayah penyebaran fauna ini di Indonesia:', ans: 'barat', info: 'Bekantan mendiami hutan bakau & rawa Kalimantan (Barat).' },
-      { mode: 'zone', emoji: '👀', title: 'Tarsius', sub: 'Tentukan wilayah penyebaran fauna ini di Indonesia:', ans: 'tengah', info: 'Tarsius mendiami wilayah Peralihan di Sulawesi.' },
-      { mode: 'zone', emoji: '🦚', title: 'Burung Kasuari', sub: 'Tentukan wilayah penyebaran fauna ini di Indonesia:', ans: 'timur', info: 'Kasuari adalah burung besar khas Wilayah Timur.' },
-      { mode: 'level', emoji: '🌹', title: 'Mawar Merah, Putih & Kuning', sub: 'Termasuk tingkatan keanekaragaman hayati apakah variasi warna dalam 1 spesies ini?', ans: 'gen', info: 'Variasi antarindividu dalam satu spesies disebut Keanekaragaman Gen.' },
-      { mode: 'level', emoji: '🦁', title: 'Harimau, Singa & Macan Tutul', sub: 'Termasuk tingkatan keanekaragaman hayati apakah perbedaan antarjenis kucing besar ini?', ans: 'spesies', info: 'Variasi beda jenis/spesies disebut Keanekaragaman Spesies.' },
-      { mode: 'level', emoji: '🌴', title: 'Hutan Hujan Tropis, Sabana & Rawa', sub: 'Termasuk tingkatan keanekaragaman hayati apakah variasi kenampakan alam ini?', ans: 'ekosistem', info: 'Interaksi makhluk hidup dan lingkungannya membentuk Keanekaragaman Ekosistem.' }
-    ];
-
-    // STAGE 2: RESOURCE HUNTER (BSE Hal. 103-108)
-    const s2Items = [
-      { emoji: '🛹', title: 'Kayu Jati (Papan Dek Skateboard)', origin: 'hayati', renew: 'renewable', info: 'Kayu berasal dari pohon (hayati) dan bisa ditanam kembali (dapat diperbarui).' },
-      { emoji: '⚙️', title: 'Bijih Besi (Truk & Bearing Skateboard)', origin: 'nonhayati', renew: 'nonrenewable', info: 'Logam berasal dari benda mati tambang (nonhayati) dan terbatas (tidak dapat diperbarui).' },
-      { emoji: '🛞', title: 'Getah Karet (Bahan Roda Skateboard)', origin: 'hayati', renew: 'renewable', info: 'Karet berasal dari pohon karet (hayati) dan dapat dibudidayakan kembali.' },
-      { emoji: '⛽', title: 'Minyak Bumi', origin: 'nonhayati', renew: 'nonrenewable', info: 'Minyak bumi adalah barang tambang (nonhayati) yang butuh jutaan tahun untuk terbentuk.' },
-      { emoji: '🌬️', title: 'Angin (Pembangkit Listrik PLTB Sidrap)', origin: 'nonhayati', renew: 'renewable', info: 'Angin adalah benda tak hidup (nonhayati) namun selalu tersedia berkelanjutan (dapat diperbarui).' },
-      { emoji: '🪱', title: 'Cacing Tanah (Bahan Obat Tifus)', origin: 'hayati', renew: 'renewable', info: 'Cacing adalah makhluk hidup (hayati) yang dapat berkembang biak.' },
-      { emoji: '🪨', title: 'Batu Bara', origin: 'nonhayati', renew: 'nonrenewable', info: 'Batu bara adalah bahan tambang (nonhayati) yang persediaannya bisa habis.' },
-      { emoji: '🌾', title: 'Padi (Bahan Makanan Pokok)', origin: 'hayati', renew: 'renewable', info: 'Padi adalah tumbuhan (hayati) yang terus dapat ditanam ulang.' }
-    ];
-
-    // STAGE 3: BOSS BATTLE (BSE Hal. 112-117)
-    const s3Items = [
-      {
-        tag: 'Studi Kasus 1: Kabupaten Bima (Hal. 112)',
-        q: 'Kabupaten Bima dikelilingi 3 perairan besar (Laut Flores, Selat Sape, Samudra Hindia). Mata pencaharian utama apa yang paling sesuai dengan bentang alam ini?',
-        options: [
-          { text: 'Nelayan, petambak ikan, dan pengrajin perahu', correct: true },
-          { text: 'Petani teh dataran tinggi dan penambang batu bara', correct: false },
-          { text: 'Pemburu rusa di hutan salju', correct: false }
-        ],
-        info: 'Wilayah pesisir & perairan luas mendorong mata pencaharian nelayan dan petambak.'
-      },
-      {
-        tag: 'Studi Kasus 2: Sungai Kapuas (Hal. 113)',
-        q: 'Sebagian besar warga di sekitar Sungai Kapuas bermata pencaharian sebagai nelayan. Mengapa profesi seperti Guru dan Dokter tetap dibutuhkan di sana?',
-        options: [
-          { text: 'Karena profesi bergantung pada kebutuhan dasar masyarakat (pendidikan & kesehatan), bukan hanya bentang alam.', correct: true },
-          { text: 'Karena guru dan dokter tugasnya menangkap ikan di sungai.', correct: false },
-          { text: 'Karena di pinggir sungai tidak ada anak-anak yang sekolah.', correct: false }
-        ],
-        info: 'Tepat! Mata pencaharian dipengaruhi bentang alam, sedangkan profesi dipengaruhi kebutuhan masyarakat.'
-      },
-      {
-        tag: 'Studi Kasus 3: Dataran Tinggi (Hal. 117)',
-        q: 'Manakah pasangan SDA dan Mata Pencaharian yang paling tepat untuk wilayah Dataran Tinggi yang sejuk?',
-        options: [
-          { text: 'Tanah subur & sayur/teh ➔ Petani perkebunan & pemandu wisata alam', correct: true },
-          { text: 'Air asin & terumbu karang ➔ Petambak garam', correct: false },
-          { text: 'Padang pasir kering ➔ Nelayan laut dalam', correct: false }
-        ],
-        info: 'Dataran tinggi berudara sejuk cocok untuk teh, sayuran, dan wisata pegunungan.'
-      },
-      {
-        tag: 'Studi Kasus 4: Bijak Memanfaatkan SDA (Hal. 108)',
-        q: 'Batu bara dan minyak bumi menghasilkan energi besar, tetapi persediaannya bisa habis dan menimbulkan limbah. Sikap bijak apa yang harus dilakukan?',
-        options: [
-          { text: 'Menghemat pemakaiannya dan beralih ke energi terbarukan seperti angin & matahari.', correct: true },
-          { text: 'Menggalinya terus-menerus tanpa henti sampai habis.', correct: false },
-          { text: 'Membuang limbah minyak bumi langsung ke sungai.', correct: false }
-        ],
-        info: 'Menghemat SDA tak terbarukan dan memakai energi terbarukan menjaga kelestarian bumi!'
-      }
-    ];
-
-    function updateHUD() {
-      document.getElementById('val-score').innerText = score;
-      document.getElementById('val-streak').innerText = streak;
-      document.getElementById('val-lives').innerText = '❤️'.repeat(Math.max(0, lives)) + '🖤'.repeat(Math.max(0, 3 - lives));
-    }
-
-    function switchStage(num) {
+    // Tab Switcher
+    function switchTab(num) {
       [1, 2, 3].forEach(i => {
-        document.getElementById(`tab-${i}`).classList.toggle('active', i === num);
-        document.getElementById(`stage-${i}`).style.display = i === num ? 'block' : 'none';
+        document.getElementById(`tab-btn-${i}`).classList.toggle('active', i === num);
+        document.getElementById(`pane-${i}`).style.display = i === num ? 'block' : 'none';
       });
-      document.getElementById('trophy-screen').style.display = 'none';
-      if (num === 1) renderStage1();
-      if (num === 2) renderStage2();
-      if (num === 3) renderStage3();
+      if (num === 2 && !currentJebakanAqlan) loadJebakanAqlan(1);
+      if (num === 3) startBossRush();
+      else stopBossTimer();
     }
 
-    function renderStage1() {
-      if (s1Idx >= s1Items.length) { switchStage(2); return; }
-      const item = s1Items[s1Idx];
-      document.getElementById('s1-cur').innerText = s1Idx + 1;
-      document.getElementById('s1-tot').innerText = s1Items.length;
-      document.getElementById('s1-emoji').innerText = item.emoji;
-      document.getElementById('s1-title').innerText = item.title;
-      document.getElementById('s1-sub').innerText = item.sub;
-      document.getElementById('s1-feedback').className = 'feedback-banner';
-
-      const btnWrap = document.getElementById('s1-buttons');
-      btnWrap.innerHTML = '';
-
-      const opts = item.mode === 'zone'
-        ? [
-            { id: 'barat', label: 'Wilayah Barat', sub: 'Asiatis' },
-            { id: 'tengah', label: 'Wilayah Tengah', sub: 'Peralihan' },
-            { id: 'timur', label: 'Wilayah Timur', sub: 'Australis' }
-          ]
-        : [
-            { id: 'gen', label: 'Tingkat Gen', sub: '1 Spesies Sama' },
-            { id: 'spesies', label: 'Tingkat Spesies', sub: 'Beda Jenis' },
-            { id: 'ekosistem', label: 'Tingkat Ekosistem', sub: 'Kenampakan Alam' }
-          ];
-
-      opts.forEach(o => {
-        const b = document.createElement('button');
-        b.className = 'choice-btn';
-        b.innerHTML = `<span>${o.label}</span><span class="sub">${o.sub}</span>`;
-        b.onclick = () => checkStage1(o.id);
-        btnWrap.appendChild(b);
-      });
-    }
-
-    function checkStage1(choice) {
-      const item = s1Items[s1Idx];
-      const fb = document.getElementById('s1-feedback');
-      if (choice === item.ans) {
-        sndSuccess(); score += 10; streak++; updateHUD();
-        fb.className = 'feedback-banner success';
-        fb.innerHTML = `✅ Tepat! ${item.info} (+10 pts)`;
-        setTimeout(() => { s1Idx++; renderStage1(); }, 1100);
+    // Tab 1 Zone Selector
+    function selectZone(zone) {
+      playTone(440, 'sine', 0.15);
+      const card = document.getElementById('zone-info-card');
+      if (zone === 'barat') {
+        card.innerHTML = '<strong>🐅 ZONA BARAT (Asiatis):</strong> Sumatra, Jawa, Kalimantan, Bali. Fauna mamalia besar: Harimau Sumatra, Gajah, Orang Utan, Badak. Dibatasi oleh GARIS WALLACE di sebelah timur!';
+      } else if (zone === 'tengah') {
+        card.innerHTML = '<strong>🦎 ZONA TENGAH (Peralihan):</strong> Sulawesi & Nusa Tenggara. Fauna endemik khas Indonesia: Komodo, Anoa, Babi Rusa, Tarsius. Terletak di antara GARIS WALLACE dan GARIS WEBER!';
       } else {
-        sndError(); streak = 0; lives = Math.max(0, lives - 1); updateHUD();
-        fb.className = 'feedback-banner error';
-        fb.innerHTML = `❌ Belum tepat! Coba cek ciri wilayah/tingkatannya lagi ya.`;
+        card.innerHTML = '<strong>🦘 ZONA TIMUR (Australis):</strong> Papua & Maluku. Fauna mirip Australia (marsupial/berkantung & burung berwarna): Cendrawasih, Kanguru Pohon, Kasuari, Kuskus!';
       }
     }
 
-    function renderStage2() {
-      if (s2Idx >= s2Items.length) { switchStage(3); return; }
-      const item = s2Items[s2Idx];
-      document.getElementById('s2-cur').innerText = s2Idx + 1;
-      document.getElementById('s2-tot').innerText = s2Items.length;
-      document.getElementById('s2-emoji').innerText = item.emoji;
-      document.getElementById('s2-title').innerText = item.title;
-      document.getElementById('s2-feedback').className = 'feedback-banner';
-      selOrigin = null; selRenew = null;
-      ['hayati', 'nonhayati', 'renewable', 'nonrenewable'].forEach(id => {
-        document.getElementById(`btn-${id}`).classList.remove('selected');
-      });
+    // ==========================================
+    // TAB 2: BEDAH 4 SOAL JEBAKAN KATA KUNCI
+    // ==========================================
+    let currentJebakanAqlan = 1;
+    const jebakanAqlanData = {
+      1: {
+        title: 'Soal 1 (Bab 1: Perubahan Energi) — Dari Roti ke Skateboard!',
+        desc: 'Aqlan sarapan roti lapis sebelum bermain skateboard di taman. Setelah meluncur selama 30 menit, tubuhnya terasa panas dan berkeringat.',
+        keyword: 'KATA KUNCI URUTAN: Roti Lapis ➔ Meluncur Skateboard ➔ Keringat & Panas',
+        question: 'Perubahan bentuk energi yang terjadi secara berurutan pada peristiwa di atas adalah...',
+        options: [
+          { t: 'A. Energi gerak ➔ energi kimia ➔ energi panas', ok: false },
+          { t: 'B. Energi kimia ➔ energi gerak ➔ energi panas', ok: true },
+          { t: 'C. Energi panas ➔ energi listrik ➔ energi kimia', ok: false },
+          { t: 'D. Energi potensial ➔ energi cahaya ➔ energi gerak', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KATA KUNCI: Jangan terbalik antara energi awal dan energi akhir! Roti lapis = BATERAI kimia tubuh. Meluncur = Gerak. Keringat = Panas.',
+        teacher: '💬 Naskah Bu Tiara: "Aqlan, cari kata pertama: Roti lapis itu baterai kimia kita. Saat meluncur = Gerak. Keringat dan badan gerah = Panas. Jadi urutannya: Kimia ➔ Gerak ➔ Panas!"',
+        renderSvg: () => `
+          <svg width="100%" height="150" viewBox="0 0 540 150" style="max-width:500px;">
+            <!-- Box 1: Kimia -->
+            <rect x="20" y="35" width="140" height="75" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+            <text x="90" y="65" text-anchor="middle" font-size="24">🥪</text>
+            <text x="90" y="86" text-anchor="middle" font-weight="900" font-size="11" fill="#B45309">1. ENERGI KIMIA</text>
+            <text x="90" y="100" text-anchor="middle" font-size="9" fill="#78350F">Sarapan Roti Lapis</text>
+
+            <path d="M 165,72 L 195,72" stroke="#EA580C" stroke-width="4"/>
+
+            <!-- Box 2: Gerak -->
+            <rect x="200" y="35" width="140" height="75" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+            <text x="270" y="65" text-anchor="middle" font-size="24">🛹</text>
+            <text x="270" y="86" text-anchor="middle" font-weight="900" font-size="11" fill="#0369A1">2. ENERGI GERAK</text>
+            <text x="270" y="100" text-anchor="middle" font-size="9" fill="#0C4A6E">Meluncur Skateboard</text>
+
+            <path d="M 345,72 L 375,72" stroke="#EA580C" stroke-width="4"/>
+
+            <!-- Box 3: Panas -->
+            <rect x="380" y="35" width="140" height="75" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+            <text x="450" y="65" text-anchor="middle" font-size="24">💦</text>
+            <text x="450" y="86" text-anchor="middle" font-weight="900" font-size="11" fill="#B91C1C">3. ENERGI PANAS</text>
+            <text x="450" y="100" text-anchor="middle" font-size="9" fill="#7F1D1D">Tubuh Berkeringat</text>
+          </svg>
+        `
+      },
+      2: {
+        title: 'Soal 2 (Bab 1: Fotosintesis) — Gas yang Dihasilkan vs Diserap',
+        desc: 'Tumbuhan hijau menyerap air dan gas karbon dioksida dengan bantuan sinar matahari untuk fotosintesis.',
+        keyword: 'KATA KUNCI SOAL: Gas yang DIHASILKAN dan dilepaskan (bukan yang diserap!)',
+        question: 'Gas penting yang DIHASILKAN oleh proses fotosintesis untuk pernapasan manusia adalah...',
+        options: [
+          { t: 'A. Karbon dioksida (CO₂)', ok: false },
+          { t: 'B. Oksigen (O₂) untuk bernapas', ok: true },
+          { t: 'C. Nitrogen (N₂)', ok: false },
+          { t: 'D. Gas karbon monoksida (CO)', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KATA KUNCI: Siswa sering buru-buru memilih CO₂ karena ingat tumbuhan butuh CO₂. Perhatikan kata kuncinya: DIHASILKAN!',
+        teacher: '💬 Naskah Bu Tiara: "Aqlan, lihat kata kuncinya: DIHASILKAN! Pohon itu baik banget: dia bersihkan udara kotor CO₂, lalu kasih hadiah OKSIGEN segar buat kita bernapas!"',
+        renderSvg: () => `
+          <svg width="100%" height="160" viewBox="0 0 520 160" style="max-width:480px;">
+            <!-- Big Leaf -->
+            <path d="M 260,30 C 340,30 380,80 340,130 C 300,140 220,140 180,130 C 140,80 180,30 260,30 Z" fill="#4ADE80" stroke="#15803D" stroke-width="3"/>
+            <line x1="260" y1="30" x2="260" y2="135" stroke="#166534" stroke-width="2.5"/>
+
+            <!-- Inflow: CO2 + Sun -->
+            <rect x="30" y="25" width="115" height="40" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
+            <text x="87" y="49" text-anchor="middle" font-weight="800" font-size="11" fill="#5B21B6">DISERAP: CO₂ + Air</text>
+            <path d="M 148,45 L 195,55" stroke="#7C3AED" stroke-width="2.5" stroke-dasharray="3,2"/>
+
+            <!-- Outflow: O2 (Highlighted!) -->
+            <rect x="360" y="25" width="130" height="50" rx="10" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+            <text x="425" y="47" text-anchor="middle" font-weight="900" font-size="12" fill="#854D0E">DIHASILKAN: O₂</text>
+            <text x="425" y="64" text-anchor="middle" font-weight="700" font-size="10" fill="#15803D">Oksigen Segar!</text>
+            <path d="M 320,60 L 358,50" stroke="#16A34A" stroke-width="3.5"/>
+          </svg>
+        `
+      },
+      3: {
+        title: 'Soal 3 (Bab 2: Gaya Gesek) — Menguntungkan vs Merugikan',
+        desc: 'Gaya gesek terjadi saat dua permukaan benda saling bersentuhan. Ada yang membantu aktivitas kita, ada yang merugikan.',
+        keyword: 'KATA KUNCI SOAL: Pemanfaatan yang MENGUNTUNGKAN (bukan yang bikin rugi!)',
+        question: 'Peristiwa sehari-hari berikut yang menunjukkan gaya gesek MENGUNTUNGKAN adalah...',
+        options: [
+          { t: 'A. Rantai sepeda yang berkarat sehingga susah dikayuh', ok: false },
+          { t: 'B. Ban mobil yang menjadi aus dan gundul setelah lama dipakai', ok: false },
+          { t: 'C. Alur bergerigi pada sol sepatu agar tidak terpeleset saat berlari', ok: true },
+          { t: 'D. Mesin motor yang cepat panas karena gesekan antar komponen', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KATA KUNCI: Siswa membaca cepat hanya melihat "gaya gesek" lalu memilih ban aus atau rantai berkarat. Padahal keduanya gaya gesek MERUGIKAN!',
+        teacher: '💬 Naskah Bu Tiara: "Aqlan, coba bayangkan kalau sol sepatu skater kamu licin tanpa gerigi, apa yang terjadi saat mau ngerem? Pasti tergelincir! Jadi alur bergerigi itu MENGUNTUNGKAN!"',
+        renderSvg: () => `
+          <svg width="100%" height="150" viewBox="0 0 520 150" style="max-width:480px;">
+            <!-- Card C: Menguntungkan -->
+            <rect x="160" y="20" width="200" height="110" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="3"/>
+            <text x="260" y="55" text-anchor="middle" font-size="30">👟</text>
+            <text x="260" y="85" text-anchor="middle" font-weight="900" font-size="12" fill="#14532D">SOL SEPATU BERGERIGI</text>
+            <text x="260" y="105" text-anchor="middle" font-weight="800" font-size="11" fill="#15803D">✅ MENGUNTUNGKAN: Anti Terpeleset</text>
+          </svg>
+        `
+      },
+      4: {
+        title: 'Soal 4 (Bab 3: Arah Mata Angin) — Orientasi Tubuh Aqlan!',
+        desc: 'Pada peta, arah Utara selalu menunjuk ke sisi ATAS kertas. Sekarang simulasikan arah tubuhmu!',
+        keyword: 'KATA KUNCI: Menghadap ke BARAT ➔ Sisi BELAKANG menunjuk ke mana?',
+        question: 'Jika Aqlan berdiri menghadap ke arah Barat, maka sisi BELAKANG tubuh Aqlan menunjuk ke arah...',
+        options: [
+          { t: 'A. Selatan', ok: false },
+          { t: 'B. Utara', ok: false },
+          { t: 'C. Timur (lawan arah Barat)', ok: true },
+          { t: 'D. Barat Daya', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KATA KUNCI: Siswa sering asal menjawab Utara karena Utara ada di bagian atas peta. Ingat: Lawan arah BARAT selalu TIMUR!',
+        teacher: '💬 Naskah Bu Tiara: "Aqlan, berdiri di depan kamera! Depanmu Barat. Punggungmu di belakang pasti menghadap ke lawannya, yaitu... TIMUR!"',
+        renderSvg: () => `
+          <svg width="100%" height="170" viewBox="0 0 500 170" style="max-width:460px;">
+            <!-- Compass cross -->
+            <line x1="250" y1="20" x2="250" y2="150" stroke="#CBD5E1" stroke-width="3"/>
+            <line x1="120" y1="85" x2="380" y2="85" stroke="#CBD5E1" stroke-width="3"/>
+
+            <!-- Cardinal points -->
+            <text x="250" y="16" text-anchor="middle" font-weight="900" fill="#0284C7" font-size="13">U (Kanan Tubuh)</text>
+            <text x="250" y="165" text-anchor="middle" font-weight="900" fill="#0284C7" font-size="13">S (Kiri Tubuh)</text>
+            <text x="95" y="90" text-anchor="middle" font-weight="900" fill="#EA580C" font-size="13">BARAT (Depan 🛹)</text>
+            <text x="405" y="90" text-anchor="middle" font-weight="900" fill="#16A34A" font-size="13">TIMUR (Belakang ✅)</text>
+
+            <!-- Skater Boy in center facing West -->
+            <circle cx="250" cy="85" r="22" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
+            <text x="250" y="92" text-anchor="middle" font-size="18">👈🛹</text>
+          </svg>
+        `
+      }
+    };
+
+    function loadJebakanAqlan(num) {
+      currentJebakanAqlan = num;
+      [1, 2, 3, 4].forEach(i => document.getElementById(`qp-${i}`).classList.toggle('active', i === num));
+
+      const d = jebakanAqlanData[num];
+      const container = document.getElementById('jebakan-content-aqlan');
+
+      let html = `
+        <div style="font-weight:900; color:#0F172A; font-size:1.15rem; margin-bottom:4px;">${d.title}</div>
+        <div class="keyword-pill">${d.keyword}</div>
+        <p style="font-size:0.88rem; color:#475569; margin-bottom:14px;">${d.desc}</p>
+
+        <div class="visual-stage">${d.renderSvg()}</div>
+
+        <div style="font-weight:800; font-size:0.95rem; margin-bottom:10px; color:#0F172A;">${d.question}</div>
+
+        <div class="opt-grid">
+          ${d.options.map((o, idx) => `
+            <button class="opt-btn" onclick="checkJebakanAqlan(${idx}, ${o.ok}, this)">
+              <span>${o.t}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div id="jebakan-feedback-aqlan" class="feedback-box">
+          <div id="jebakan-fb-text-aqlan"></div>
+          <div class="teacher-cue">${d.teacher}</div>
+          <div style="background:#FFF1F2; border-left:4px solid #F43F5E; padding:8px 12px; margin-top:8px; border-radius:0 8px 8px 0; font-size:0.84rem; color:#881337;">
+            ${d.trap}
+          </div>
+        </div>
+      `;
+      container.innerHTML = html;
     }
 
-    function pickOrigin(val) {
-      selOrigin = val;
-      document.getElementById('btn-hayati').classList.toggle('selected', val === 'hayati');
-      document.getElementById('btn-nonhayati').classList.toggle('selected', val === 'nonhayati');
+    function checkJebakanAqlan(idx, isOk, btn) {
+      const allBtns = document.querySelectorAll('.opt-btn');
+      allBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+
+      const fb = document.getElementById('jebakan-feedback-aqlan');
+      const txt = document.getElementById('jebakan-fb-text-aqlan');
+      fb.classList.remove('correct', 'wrong');
+
+      if (isOk) {
+        sndOk();
+        confetti({ particleCount: 40, spread: 60, origin: { y: 0.7 } });
+        btn.classList.add('correct');
+        fb.classList.add('show', 'correct');
+        txt.innerHTML = '<strong>🔥 MANTAP AQLAN!</strong> Trik mata elangmu sukses menemukan kata kunci yang benar!';
+        document.getElementById(`qp-${currentJebakanAqlan}`).classList.add('done');
+      } else {
+        sndErr();
+        btn.classList.add('wrong');
+        fb.classList.add('show', 'wrong');
+        txt.innerHTML = '<strong>❌ TERGELINCIR!</strong> Cek kembali kata kunci warna kuning di atas!';
+      }
     }
 
-    function pickRenew(val) {
-      selRenew = val;
-      document.getElementById('btn-renewable').classList.toggle('selected', val === 'renewable');
-      document.getElementById('btn-nonrenewable').classList.toggle('selected', val === 'nonrenewable');
+    // ==========================================
+    // TAB 3: SAS BOSS RUSH (5 SOAL 15 DETIK)
+    // ==========================================
+    let bossLevel = 0;
+    let bossScore = 0;
+    let bossTimerInterval = null;
+    let bossTimeLeft = 15;
+
+    const bossData = [
+      {
+        title: 'Rintangan 1 (Bab 2: Gaya Magnet)',
+        q: 'Benda di skatepark yang TIDAK BISA ditarik oleh magnet adalah...',
+        icon: '🧲',
+        opts: [
+          { t: 'A. Baut dan mur besi pada ramp', ok: false },
+          { t: 'B. Roda polyurethane skateboard & karet sol', ok: true },
+          { t: 'C. Pipa besi pegangan tangan', ok: false }
+        ],
+        cue: 'Trik: Magnet hanya menarik logam besi/baja. Karet & plastik = TIDAK ditarik magnet!'
+      },
+      {
+        title: 'Rintangan 2 (Bab 4: Iklim & Angin Muson)',
+        q: 'Indonesia mengalami musim hujan ketika angin bertiup membawa banyak uap air dari...',
+        icon: '🌧️',
+        opts: [
+          { t: 'A. Samudra Pasifik dan Benua Asia yang lembap', ok: true },
+          { t: 'B. Benua Australia yang kering dan gersang', ok: false },
+          { t: 'C. Kutub Utara yang membeku', ok: false }
+        ],
+        cue: 'Trik: Musim hujan = Angin dari ASIA basah. Musim kemarau = Angin dari AUSTRALIA kering!'
+      },
+      {
+        title: 'Rintangan 3 (Bab 2: Gaya Gravitasi)',
+        q: 'Saat Aqlan melompat tinggi bersama skateboard (trik ollie), ia pasti kembali mendarat ke tanah karena gaya...',
+        icon: '🚀',
+        opts: [
+          { t: 'A. Gaya gesek udara', ok: false },
+          { t: 'B. Gaya pegas tanah', ok: false },
+          { t: 'C. Gaya gravitasi bumi yang menarik ke bawah', ok: true }
+        ],
+        cue: 'Trik: Semua benda yang melompat di bumi akan ditarik ke pusat bumi oleh gaya GRAVITASI!'
+      },
+      {
+        title: 'Rintangan 4 (Bab 4: Efek Rumah Kaca)',
+        q: 'Gas di atmosfer yang jika jumlahnya BERLEBIHAN menyebabkan suhu bumi semakin panas adalah...',
+        icon: '🌡️',
+        opts: [
+          { t: 'A. Gas Karbon Dioksida (CO₂)', ok: true },
+          { t: 'B. Gas Oksigen murni (O₂)', ok: false },
+          { t: 'C. Gas Nitrogen (N₂)', ok: false }
+        ],
+        cue: 'Trik: CO₂ adalah "selimut gas" penahan panas. Makin tebal selimutnya, makin panas suhu bumi!'
+      },
+      {
+        title: 'Rintangan 5 (Bab 3: Simbol Warna Peta)',
+        q: 'Warna HIJAU pada peta bentang alam biasanya menggambarkan wilayah...',
+        icon: '🗺️',
+        opts: [
+          { t: 'A. Laut dalam', ok: false },
+          { t: 'B. Dataran rendah yang subur', ok: true },
+          { t: 'C. Puncak gunung salju', ok: false }
+        ],
+        cue: 'Trik: Biru = Laut. Hijau = Dataran Rendah. Coklat = Pegunungan Tinggi!'
+      }
+    ];
+
+    function startBossRush() {
+      bossLevel = 0;
+      bossScore = 0;
+      document.getElementById('boss-score').textContent = '0';
+      nextBossQuestion();
     }
 
-    function checkResource() {
-      const fb = document.getElementById('s2-feedback');
-      if (!selOrigin || !selRenew) {
-        fb.className = 'feedback-banner error';
-        fb.innerHTML = '⚠️ Pilih kedua kategori (Asal &amp; Ketersediaan) terlebih dahulu!';
+    function nextBossQuestion() {
+      if (bossLevel >= bossData.length) {
+        finishBossRush();
         return;
       }
-      const item = s2Items[s2Idx];
-      if (selOrigin === item.origin && selRenew === item.renew) {
-        sndSuccess(); score += 15; streak++; updateHUD();
-        fb.className = 'feedback-banner success';
-        fb.innerHTML = `✅ Akurat! ${item.info} (+15 pts)`;
-        setTimeout(() => { s2Idx++; renderStage2(); }, 1300);
-      } else {
-        sndError(); streak = 0; lives = Math.max(0, lives - 1); updateHUD();
-        fb.className = 'feedback-banner error';
-        fb.innerHTML = `❌ Masih ada yang tertukar! Pikirkan: berasal dari makhluk hidup atau benda mati, dan bisa diperbarui atau tidak?`;
+      const d = bossData[bossLevel];
+      document.getElementById('boss-level-text').textContent = `${bossLevel + 1} dari ${bossData.length}`;
+
+      const stage = document.getElementById('boss-stage');
+      stage.innerHTML = `
+        <div style="text-align:center; margin-bottom:12px;">
+          <div style="font-size:3rem; margin-bottom:6px;">${d.icon}</div>
+          <div style="font-family:'League Spartan',sans-serif; font-size:1.25rem; font-weight:900; color:#0F172A;">${d.title}</div>
+          <div style="font-size:1rem; font-weight:700; color:#334155; margin-top:8px;">${d.q}</div>
+        </div>
+
+        <div class="opt-grid">
+          ${d.opts.map((o, idx) => `
+            <button class="opt-btn" onclick="answerBoss(${o.ok}, this)">
+              <span>${o.t}</span>
+            </button>
+          `).join('')}
+        </div>
+      `;
+
+      resetBossTimer();
+    }
+
+    function resetBossTimer() {
+      stopBossTimer();
+      bossTimeLeft = 15;
+      const timerEl = document.getElementById('boss-timer');
+      timerEl.textContent = bossTimeLeft;
+      timerEl.classList.remove('urgent');
+
+      bossTimerInterval = setInterval(() => {
+        bossTimeLeft--;
+        timerEl.textContent = bossTimeLeft;
+        if (bossTimeLeft <= 4) timerEl.classList.add('urgent');
+        if (bossTimeLeft <= 0) {
+          stopBossTimer();
+          sndErr();
+          alert('⏰ WAKTU HABIS! Ayo lanjut ke rintangan berikutnya!');
+          bossLevel++;
+          nextBossQuestion();
+        }
+      }, 1000);
+    }
+
+    function stopBossTimer() {
+      if (bossTimerInterval) {
+        clearInterval(bossTimerInterval);
+        bossTimerInterval = null;
       }
     }
 
-    function renderStage3() {
-      if (s3Idx >= s3Items.length) { showTrophy(); return; }
-      const item = s3Items[s3Idx];
-      document.getElementById('s3-cur').innerText = s3Idx + 1;
-      document.getElementById('s3-tot').innerText = s3Items.length;
-      document.getElementById('s3-tag').innerText = item.tag;
-      document.getElementById('s3-question').innerText = item.q;
-      document.getElementById('s3-feedback').className = 'feedback-banner';
-
-      const wrap = document.getElementById('s3-options');
-      wrap.innerHTML = '';
-      const shuffled = [...item.options].sort(() => Math.random() - 0.5);
-      shuffled.forEach(opt => {
-        const b = document.createElement('button');
-        b.className = 'boss-btn';
-        b.innerText = opt.text;
-        b.onclick = () => checkStage3(opt.correct, item.info);
-        wrap.appendChild(b);
-      });
-    }
-
-    function checkStage3(isCorrect, info) {
-      const fb = document.getElementById('s3-feedback');
-      if (isCorrect) {
-        sndSuccess(); score += 20; streak++; updateHUD();
-        fb.className = 'feedback-banner success';
-        fb.innerHTML = `🌟 Analisis Hebat! ${info} (+20 pts)`;
-        setTimeout(() => { s3Idx++; renderStage3(); }, 1400);
+    function answerBoss(isOk, btn) {
+      stopBossTimer();
+      if (isOk) {
+        sndOk();
+        bossScore += 100;
+        document.getElementById('boss-score').textContent = bossScore;
+        btn.classList.add('correct');
+        confetti({ particleCount: 30, spread: 50, origin: { y: 0.6 } });
       } else {
-        sndError(); streak = 0; lives = Math.max(0, lives - 1); updateHUD();
-        fb.className = 'feedback-banner error';
-        fb.innerHTML = `🔍 Periksa kembali kondisi bentang alamnya ya!`;
+        sndErr();
+        btn.classList.add('wrong');
       }
+
+      setTimeout(() => {
+        bossLevel++;
+        nextBossQuestion();
+      }, 1200);
     }
 
-    function showTrophy() {
-      sndTrophy();
-      confetti({ particleCount: 140, spread: 80, origin: { y: 0.6 } });
-      [1, 2, 3].forEach(i => document.getElementById(`stage-${i}`).style.display = 'none');
-      document.getElementById('final-score').innerText = score;
-      document.getElementById('trophy-screen').style.display = 'block';
+    function finishBossRush() {
+      stopBossTimer();
+      sndOk();
+      confetti({ particleCount: 100, spread: 90, origin: { y: 0.5 } });
+      const stage = document.getElementById('boss-stage');
+      stage.innerHTML = `
+        <div style="text-align:center; padding:20px;">
+          <div style="font-size:4rem;">🏆</div>
+          <div style="font-family:'League Spartan',sans-serif; font-size:2rem; font-weight:900; color:#15803D;">BOSS RUSH SELESAI!</div>
+          <div style="font-size:1.1rem; color:#475569; margin-top:8px;">Skor Akhir Aqlan: <strong>${bossScore} / 500</strong></div>
+          <div style="background:#DCFCE7; border:2px solid #16A34A; border-radius:14px; padding:14px; margin-top:16px; font-weight:800; color:#14532D;">
+            🛹 GELAR RESMI: MASTER SKATER SAINS SAS 2026! Aqlan siap taklukkan ujian minggu depan!
+          </div>
+          <button class="btn-act" style="margin-top:18px;" onclick="startBossRush()">🔄 Mainkan Boss Rush Lagi</button>
+        </div>
+      `;
     }
 
-    function restartGame() {
-      score = 0; streak = 0; lives = 3;
-      s1Idx = 0; s2Idx = 0; s3Idx = 0;
-      updateHUD();
-      switchStage(1);
-    }
-
-    updateHUD();
-    renderStage1();
+    // Auto-init on load
+    window.onload = () => {
+      loadJebakanAqlan(1);
+    };
   </script>
 </body>
 </html>
