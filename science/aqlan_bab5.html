@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aqlan Skatepark: Ekspedisi IPAS & SAS Boss Rush (Kelas 4)</title>
+  <title>Aqlan Skatepark: Ekspedisi IPAS & 10 Bedah Soal SAS (Kelas 4)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -105,6 +105,19 @@
     }
     .section-desc { font-size: 0.88rem; color: #475569; margin-top: 2px; }
 
+    /* Top Hint Banner */
+    .hint-banner {
+      background: linear-gradient(135deg, #FEF08A 0%, #FDE047 100%);
+      border: 2px solid #CA8A04;
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.15);
+      color: #713F12;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
     /* Visual Stage */
     .visual-stage {
       background: #F8FAFC; border: 2px solid #CBD5E1; border-radius: 18px;
@@ -143,20 +156,16 @@
       background: #FFFBEB; border-left: 4px solid #F59E0B; padding: 10px 14px;
       font-size: 0.84rem; color: #92400E; margin-top: 10px; border-radius: 0 8px 8px 0;
     }
-    .keyword-pill {
-      display: inline-block; background: #FEF08A; color: #854D0E; font-weight: 800;
-      padding: 2px 8px; border-radius: 6px; font-size: 0.82rem; margin-bottom: 6px;
-    }
 
     /* Question Pills */
     .q-pills { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .q-pill {
       background: #E2E8F0; border: 1.5px solid #CBD5E1; border-radius: 20px;
-      padding: 6px 14px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      padding: 6px 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
       color: #475569; transition: all 0.2s;
     }
     .q-pill.active { background: #EA580C; color: #FFF; border-color: #9A3412; }
-    .q-pill.done { border-color: #16A34A; color: #15803D; }
+    .q-pill.done { border-color: #16A34A; color: #15803D; background: #DCFCE7; }
 
     /* Boss Rush Timer HUD */
     .boss-hud {
@@ -179,16 +188,14 @@
 <body>
 
   <div class="container">
-    <!-- Top Navigation -->
     <div class="top-nav">
       <a href="index.html" class="back-btn">← Kembali ke Portal Sains</a>
       <span class="badge-skater">🛹 Sesi Terakhir Pra-SAS • Kelas 4 SD</span>
     </div>
 
-    <!-- Hero Card -->
     <div class="hero-card">
-      <div class="hero-title">🛹 SKATEPARK SAINS & SAS BOSS RUSH — AQLAN</div>
-      <div class="hero-subtitle">Review Menyeluruh Pra-SAS: Bab 5 Nusantara + Bedah Jebakan Kata Kunci Bab 1–4</div>
+      <div class="hero-title">🛹 SKATEPARK SAINS & 10 BEDAH SOAL SAS — AQLAN</div>
+      <div class="hero-subtitle">Review Menyeluruh Pra-SAS: Bab 5 Nusantara + Bedah 10 Soal Jebakan SAS (Bab 1–5)</div>
     </div>
 
     <!-- Tab Bar -->
@@ -198,8 +205,8 @@
         <span class="subtag">Bab 5: 3 Zona Fauna & SDA</span>
       </button>
       <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">
-        <span>2. Bedah 4 Soal Jebakan</span>
-        <span class="subtag">Bab 1–4: Tunjuk Kata Kunci</span>
+        <span>2. Bedah 10 Soal SAS</span>
+        <span class="subtag">Lengkap dengan Hint di Atas</span>
       </button>
       <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">
         <span>3. ⚡ SAS Boss Rush</span>
@@ -207,9 +214,7 @@
       </button>
     </div>
 
-    <!-- ======================================================== -->
     <!-- TAB 1: BAB 5 EKSPEDISI NUSANTARA -->
-    <!-- ======================================================== -->
     <div class="content-card" id="pane-1">
       <div class="section-header">
         <div>
@@ -225,30 +230,24 @@
 
       <div class="visual-stage">
         <svg width="100%" height="220" viewBox="0 0 600 220" style="max-width:540px;">
-          <!-- Map Background Zone Blocks -->
-          <!-- Barat -->
           <rect id="zone-barat-rect" x="30" y="40" width="160" height="130" rx="14" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
           <text x="110" y="70" text-anchor="middle" font-weight="900" font-size="14" fill="#0369A1">BARAT (Asiatis)</text>
           <text x="110" y="105" text-anchor="middle" font-size="30">🐅 🐘</text>
           <text x="110" y="135" text-anchor="middle" font-weight="700" font-size="11" fill="#0C4A6E">Harimau, Gajah, Orang Utan</text>
           <text x="110" y="152" text-anchor="middle" font-size="10" fill="#64748B">Mamalia Besar & Berbulu</text>
 
-          <!-- Garis Wallace -->
           <line x1="205" y1="20" x2="205" y2="190" stroke="#DC2626" stroke-width="3.5" stroke-dasharray="6,4"/>
           <text x="205" y="206" text-anchor="middle" font-weight="900" font-size="10" fill="#DC2626">GARIS WALLACE</text>
 
-          <!-- Tengah -->
           <rect id="zone-tengah-rect" x="220" y="40" width="160" height="130" rx="14" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
           <text x="300" y="70" text-anchor="middle" font-weight="900" font-size="14" fill="#B45309">TENGAH (Peralihan)</text>
           <text x="300" y="105" text-anchor="middle" font-size="30">🦎 🐗</text>
           <text x="300" y="135" text-anchor="middle" font-weight="700" font-size="11" fill="#78350F">Komodo, Anoa, Babi Rusa</text>
           <text x="300" y="152" text-anchor="middle" font-size="10" fill="#64748B">Hewan Endemik Unik</text>
 
-          <!-- Garis Weber -->
           <line x1="395" y1="20" x2="395" y2="190" stroke="#4F46E5" stroke-width="3.5" stroke-dasharray="6,4"/>
           <text x="395" y="206" text-anchor="middle" font-weight="900" font-size="10" fill="#4F46E5">GARIS WEBER</text>
 
-          <!-- Timur -->
           <rect id="zone-timur-rect" x="410" y="40" width="160" height="130" rx="14" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.5"/>
           <text x="490" y="70" text-anchor="middle" font-weight="900" font-size="14" fill="#15803D">TIMUR (Australis)</text>
           <text x="490" y="105" text-anchor="middle" font-size="30">🦘 🦜</text>
@@ -261,7 +260,6 @@
         </div>
       </div>
 
-      <!-- Quick Summary Cards Bab 5 -->
       <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin-top:16px;">
         <div style="background:#FFF; border:2px solid #E2E8F0; border-radius:14px; padding:14px;">
           <div style="font-weight:900; color:#0284C7; font-size:0.95rem; margin-bottom:6px;">🌱 SDA Hayati vs Nonhayati</div>
@@ -274,31 +272,33 @@
       </div>
     </div>
 
-    <!-- ======================================================== -->
-    <!-- TAB 2: BEDAH 4 SOAL JEBAKAN SAS -->
-    <!-- ======================================================== -->
+    <!-- TAB 2: BEDAH 10 SOAL JEBAKAN SAS -->
     <div class="content-card" id="pane-2" style="display:none;">
       <div class="section-header">
         <div>
-          <div class="section-title">🔍 Bedah 4 Soal Jebakan Kata Kunci SAS (Bab 1–4)</div>
-          <div class="section-desc">Cari kata kunci penting di soal sebelum buru-buru memilih jawaban!</div>
+          <div class="section-title">🔍 Bedah 10 Soal Jebakan SAS (Semester 1 Lengkap)</div>
+          <div class="section-desc">Setiap soal dilengkapi 💡 HINT KUNCI di bagian atas agar konsep langsung dipahami sebelum memilih!</div>
         </div>
       </div>
 
-      <!-- Question Selector Pills -->
+      <!-- 10 Question Selector Pills -->
       <div class="q-pills">
-        <button class="q-pill active" id="qp-1" onclick="loadJebakanAqlan(1)">Soal 1: Energi Skater</button>
-        <button class="q-pill" id="qp-2" onclick="loadJebakanAqlan(2)">Soal 2: Fotosintesis O₂</button>
-        <button class="q-pill" id="qp-3" onclick="loadJebakanAqlan(3)">Soal 3: Gaya Gesek Sepatu</button>
-        <button class="q-pill" id="qp-4" onclick="loadJebakanAqlan(4)">Soal 4: Arah Mata Angin</button>
+        <button class="q-pill active" id="qp-1" onclick="loadJebakanAqlan(1)">1. Energi Skater</button>
+        <button class="q-pill" id="qp-2" onclick="loadJebakanAqlan(2)">2. Fotosintesis O₂</button>
+        <button class="q-pill" id="qp-3" onclick="loadJebakanAqlan(3)">3. Gaya Gesek Sol</button>
+        <button class="q-pill" id="qp-4" onclick="loadJebakanAqlan(4)">4. Arah Mata Angin</button>
+        <button class="q-pill" id="qp-5" onclick="loadJebakanAqlan(5)">5. Tarikan Magnet</button>
+        <button class="q-pill" id="qp-6" onclick="loadJebakanAqlan(6)">6. Gravitasi Bumi</button>
+        <button class="q-pill" id="qp-7" onclick="loadJebakanAqlan(7)">7. Profesi Pantai</button>
+        <button class="q-pill" id="qp-8" onclick="loadJebakanAqlan(8)">8. Angin Muson</button>
+        <button class="q-pill" id="qp-9" onclick="loadJebakanAqlan(9)">9. Gas Rumah Kaca</button>
+        <button class="q-pill" id="qp-10" onclick="loadJebakanAqlan(10)">10. Garis Wallace</button>
       </div>
 
       <div id="jebakan-content-aqlan"></div>
     </div>
 
-    <!-- ======================================================== -->
     <!-- TAB 3: SAS BOSS RUSH -->
-    <!-- ======================================================== -->
     <div class="content-card" id="pane-3" style="display:none;">
       <div class="section-header">
         <div>
@@ -307,7 +307,6 @@
         </div>
       </div>
 
-      <!-- Boss HUD -->
       <div class="boss-hud">
         <div>
           <span style="font-size:0.8rem; text-transform:uppercase; color:#94A3B8;">RINTANGAN KE:</span>
@@ -323,14 +322,12 @@
         </div>
       </div>
 
-      <!-- Boss Question Stage -->
       <div id="boss-stage"></div>
     </div>
 
   </div>
 
   <script>
-    // Audio synthesizer
     const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
     function playTone(freq, type, dur, delay = 0) {
       try {
@@ -348,7 +345,6 @@
     function sndOk() { playTone(523.25, 'sine', 0.12, 0); playTone(659.25, 'sine', 0.18, 90); }
     function sndErr() { playTone(220, 'sawtooth', 0.22, 0); }
 
-    // Tab Switcher
     function switchTab(num) {
       [1, 2, 3].forEach(i => {
         document.getElementById(`tab-btn-${i}`).classList.toggle('active', i === num);
@@ -359,7 +355,6 @@
       else stopBossTimer();
     }
 
-    // Tab 1 Zone Selector
     function selectZone(zone) {
       playTone(440, 'sine', 0.15);
       const card = document.getElementById('zone-info-card');
@@ -372,15 +367,14 @@
       }
     }
 
-    // ==========================================
-    // TAB 2: BEDAH 4 SOAL JEBAKAN KATA KUNCI
-    // ==========================================
+    // 10 Soal Aqlan Data
     let currentJebakanAqlan = 1;
     const jebakanAqlanData = {
       1: {
-        title: 'Soal 1 (Bab 1: Perubahan Energi) — Dari Roti ke Skateboard!',
+        bab: 'Bab 1: Perubahan Energi',
+        title: 'Soal 1: Dari Roti ke Skateboard!',
+        hint: '💡 <strong>HINT KUNCI:</strong> Roti lapis = Baterai tubuh (Energi Kimia). Meluncur skateboard = Energi Gerak. Keringat dan badan gerah = Energi Panas. Urutannya: Kimia ➔ Gerak ➔ Panas!',
         desc: 'Aqlan sarapan roti lapis sebelum bermain skateboard di taman. Setelah meluncur selama 30 menit, tubuhnya terasa panas dan berkeringat.',
-        keyword: 'KATA KUNCI URUTAN: Roti Lapis ➔ Meluncur Skateboard ➔ Keringat & Panas',
         question: 'Perubahan bentuk energi yang terjadi secara berurutan pada peristiwa di atas adalah...',
         options: [
           { t: 'A. Energi gerak ➔ energi kimia ➔ energi panas', ok: false },
@@ -391,35 +385,33 @@
         trap: '⚠️ JEBAKAN KATA KUNCI: Jangan terbalik antara energi awal dan energi akhir! Roti lapis = BATERAI kimia tubuh. Meluncur = Gerak. Keringat = Panas.',
         teacher: '💬 Naskah Bu Tiara: "Aqlan, cari kata pertama: Roti lapis itu baterai kimia kita. Saat meluncur = Gerak. Keringat dan badan gerah = Panas. Jadi urutannya: Kimia ➔ Gerak ➔ Panas!"',
         renderSvg: () => `
-          <svg width="100%" height="150" viewBox="0 0 540 150" style="max-width:500px;">
-            <!-- Box 1: Kimia -->
-            <rect x="20" y="35" width="140" height="75" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
-            <text x="90" y="65" text-anchor="middle" font-size="24">🥪</text>
-            <text x="90" y="86" text-anchor="middle" font-weight="900" font-size="11" fill="#B45309">1. ENERGI KIMIA</text>
-            <text x="90" y="100" text-anchor="middle" font-size="9" fill="#78350F">Sarapan Roti Lapis</text>
+          <svg width="100%" height="130" viewBox="0 0 540 130" style="max-width:500px;">
+            <rect x="20" y="25" width="140" height="75" rx="12" fill="#FEF3C7" stroke="#D97706" stroke-width="2.5"/>
+            <text x="90" y="55" text-anchor="middle" font-size="24">🥪</text>
+            <text x="90" y="76" text-anchor="middle" font-weight="900" font-size="11" fill="#B45309">1. ENERGI KIMIA</text>
+            <text x="90" y="90" text-anchor="middle" font-size="9" fill="#78350F">Sarapan Roti Lapis</text>
 
-            <path d="M 165,72 L 195,72" stroke="#EA580C" stroke-width="4"/>
+            <path d="M 165,62 L 195,62" stroke="#EA580C" stroke-width="4"/>
 
-            <!-- Box 2: Gerak -->
-            <rect x="200" y="35" width="140" height="75" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
-            <text x="270" y="65" text-anchor="middle" font-size="24">🛹</text>
-            <text x="270" y="86" text-anchor="middle" font-weight="900" font-size="11" fill="#0369A1">2. ENERGI GERAK</text>
-            <text x="270" y="100" text-anchor="middle" font-size="9" fill="#0C4A6E">Meluncur Skateboard</text>
+            <rect x="200" y="25" width="140" height="75" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="2.5"/>
+            <text x="270" y="55" text-anchor="middle" font-size="24">🛹</text>
+            <text x="270" y="76" text-anchor="middle" font-weight="900" font-size="11" fill="#0369A1">2. ENERGI GERAK</text>
+            <text x="270" y="90" text-anchor="middle" font-size="9" fill="#0C4A6E">Meluncur Skateboard</text>
 
-            <path d="M 345,72 L 375,72" stroke="#EA580C" stroke-width="4"/>
+            <path d="M 345,62 L 375,62" stroke="#EA580C" stroke-width="4"/>
 
-            <!-- Box 3: Panas -->
-            <rect x="380" y="35" width="140" height="75" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
-            <text x="450" y="65" text-anchor="middle" font-size="24">💦</text>
-            <text x="450" y="86" text-anchor="middle" font-weight="900" font-size="11" fill="#B91C1C">3. ENERGI PANAS</text>
-            <text x="450" y="100" text-anchor="middle" font-size="9" fill="#7F1D1D">Tubuh Berkeringat</text>
+            <rect x="380" y="25" width="140" height="75" rx="12" fill="#FEE2E2" stroke="#DC2626" stroke-width="2.5"/>
+            <text x="450" y="55" text-anchor="middle" font-size="24">💦</text>
+            <text x="450" y="76" text-anchor="middle" font-weight="900" font-size="11" fill="#B91C1C">3. ENERGI PANAS</text>
+            <text x="450" y="90" text-anchor="middle" font-size="9" fill="#7F1D1D">Tubuh Berkeringat</text>
           </svg>
         `
       },
       2: {
-        title: 'Soal 2 (Bab 1: Fotosintesis) — Gas yang Dihasilkan vs Diserap',
+        bab: 'Bab 1: Fotosintesis',
+        title: 'Soal 2: Fotosintesis & Gas yang Dihasilkan',
+        hint: '💡 <strong>HINT KUNCI:</strong> Perhatikan kata: DIHASILKAN (bukan yang diserap). Pohon menghirup gas CO₂ kotor dari udara dan melepaskan hadiah OKSIGEN (O₂) segar untuk manusia bernapas!',
         desc: 'Tumbuhan hijau menyerap air dan gas karbon dioksida dengan bantuan sinar matahari untuk fotosintesis.',
-        keyword: 'KATA KUNCI SOAL: Gas yang DIHASILKAN dan dilepaskan (bukan yang diserap!)',
         question: 'Gas penting yang DIHASILKAN oleh proses fotosintesis untuk pernapasan manusia adalah...',
         options: [
           { t: 'A. Karbon dioksida (CO₂)', ok: false },
@@ -427,31 +419,27 @@
           { t: 'C. Nitrogen (N₂)', ok: false },
           { t: 'D. Gas karbon monoksida (CO)', ok: false }
         ],
-        trap: '⚠️ JEBAKAN KATA KUNCI: Siswa sering buru-buru memilih CO₂ karena ingat tumbuhan butuh CO₂. Perhatikan kata kuncinya: DIHASILKAN!',
-        teacher: '💬 Naskah Bu Tiara: "Aqlan, lihat kata kuncinya: DIHASILKAN! Pohon itu baik banget: dia bersihkan udara kotor CO₂, lalu kasih hadiah OKSIGEN segar buat kita bernapas!"',
+        trap: '⚠️ JEBAKAN KATA KUNCI: Siswa sering buru-buru memilih CO₂ karena ingat tumbuhan butuh CO₂. Kata kuncinya: DIHASILKAN!',
+        teacher: '💬 Naskah Bu Tiara: "Aqlan, lihat kata kuncinya: DIHASILKAN! Pohon itu baik banget: dia bersihkan CO₂, lalu kasih hadiah OKSIGEN segar buat kita bernapas!"',
         renderSvg: () => `
-          <svg width="100%" height="160" viewBox="0 0 520 160" style="max-width:480px;">
-            <!-- Big Leaf -->
-            <path d="M 260,30 C 340,30 380,80 340,130 C 300,140 220,140 180,130 C 140,80 180,30 260,30 Z" fill="#4ADE80" stroke="#15803D" stroke-width="3"/>
-            <line x1="260" y1="30" x2="260" y2="135" stroke="#166534" stroke-width="2.5"/>
+          <svg width="100%" height="150" viewBox="0 0 520 150" style="max-width:480px;">
+            <path d="M 260,25 C 340,25 380,75 340,125 C 300,135 220,135 180,125 C 140,75 180,25 260,25 Z" fill="#4ADE80" stroke="#15803D" stroke-width="3"/>
+            <line x1="260" y1="25" x2="260" y2="130" stroke="#166534" stroke-width="2.5"/>
 
-            <!-- Inflow: CO2 + Sun -->
             <rect x="30" y="25" width="115" height="40" rx="8" fill="#EDE9FE" stroke="#7C3AED" stroke-width="2"/>
             <text x="87" y="49" text-anchor="middle" font-weight="800" font-size="11" fill="#5B21B6">DISERAP: CO₂ + Air</text>
-            <path d="M 148,45 L 195,55" stroke="#7C3AED" stroke-width="2.5" stroke-dasharray="3,2"/>
 
-            <!-- Outflow: O2 (Highlighted!) -->
             <rect x="360" y="25" width="130" height="50" rx="10" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
             <text x="425" y="47" text-anchor="middle" font-weight="900" font-size="12" fill="#854D0E">DIHASILKAN: O₂</text>
             <text x="425" y="64" text-anchor="middle" font-weight="700" font-size="10" fill="#15803D">Oksigen Segar!</text>
-            <path d="M 320,60 L 358,50" stroke="#16A34A" stroke-width="3.5"/>
           </svg>
         `
       },
       3: {
-        title: 'Soal 3 (Bab 2: Gaya Gesek) — Menguntungkan vs Merugikan',
+        bab: 'Bab 2: Gaya Gesek',
+        title: 'Soal 3: Gaya Gesek yang Menguntungkan',
+        hint: '💡 <strong>HINT KUNCI:</strong> Cari peristiwa yang MENGUNTUNGKAN (membantu manusia): Alur bergerigi pada sol sepatu menahan kita agar TIDAK terpeleset saat berlari atau meluncur!',
         desc: 'Gaya gesek terjadi saat dua permukaan benda saling bersentuhan. Ada yang membantu aktivitas kita, ada yang merugikan.',
-        keyword: 'KATA KUNCI SOAL: Pemanfaatan yang MENGUNTUNGKAN (bukan yang bikin rugi!)',
         question: 'Peristiwa sehari-hari berikut yang menunjukkan gaya gesek MENGUNTUNGKAN adalah...',
         options: [
           { t: 'A. Rantai sepeda yang berkarat sehingga susah dikayuh', ok: false },
@@ -459,22 +447,22 @@
           { t: 'C. Alur bergerigi pada sol sepatu agar tidak terpeleset saat berlari', ok: true },
           { t: 'D. Mesin motor yang cepat panas karena gesekan antar komponen', ok: false }
         ],
-        trap: '⚠️ JEBAKAN KATA KUNCI: Siswa membaca cepat hanya melihat "gaya gesek" lalu memilih ban aus atau rantai berkarat. Padahal keduanya gaya gesek MERUGIKAN!',
-        teacher: '💬 Naskah Bu Tiara: "Aqlan, coba bayangkan kalau sol sepatu skater kamu licin tanpa gerigi, apa yang terjadi saat mau ngerem? Pasti tergelincir! Jadi alur bergerigi itu MENGUNTUNGKAN!"',
+        trap: '⚠️ JEBAKAN KATA KUNCI: Siswa membaca cepat hanya melihat "gaya gesek" lalu memilih ban aus atau rantai berkarat. Padahal keduanya MERUGIKAN!',
+        teacher: '💬 Naskah Bu Tiara: "Aqlan, kalau sol sepatu skater kamu licin tanpa gerigi, apa yang terjadi saat ngerem? Pasti jatuh! Jadi sol bergerigi itu MENGUNTUNGKAN!"',
         renderSvg: () => `
-          <svg width="100%" height="150" viewBox="0 0 520 150" style="max-width:480px;">
-            <!-- Card C: Menguntungkan -->
-            <rect x="160" y="20" width="200" height="110" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="3"/>
-            <text x="260" y="55" text-anchor="middle" font-size="30">👟</text>
-            <text x="260" y="85" text-anchor="middle" font-weight="900" font-size="12" fill="#14532D">SOL SEPATU BERGERIGI</text>
-            <text x="260" y="105" text-anchor="middle" font-weight="800" font-size="11" fill="#15803D">✅ MENGUNTUNGKAN: Anti Terpeleset</text>
+          <svg width="100%" height="140" viewBox="0 0 500 140" style="max-width:460px;">
+            <rect x="150" y="15" width="200" height="110" rx="12" fill="#DCFCE7" stroke="#16A34A" stroke-width="3"/>
+            <text x="250" y="50" text-anchor="middle" font-size="28">👟</text>
+            <text x="250" y="80" text-anchor="middle" font-weight="900" font-size="12" fill="#14532D">SOL SEPATU BERGERIGI</text>
+            <text x="250" y="100" text-anchor="middle" font-weight="800" font-size="11" fill="#15803D">✅ MENGUNTUNGKAN: Anti Terpeleset</text>
           </svg>
         `
       },
       4: {
-        title: 'Soal 4 (Bab 3: Arah Mata Angin) — Orientasi Tubuh Aqlan!',
+        bab: 'Bab 3: Arah Mata Angin',
+        title: 'Soal 4: Orientasi Tubuh Aqlan di Peta',
+        hint: '💡 <strong>HINT KUNCI:</strong> Lawan arah Barat selalu TIMUR! Jika depan menghadap Barat, maka punggung (belakang tubuh) pasti menunjuk ke TIMUR!',
         desc: 'Pada peta, arah Utara selalu menunjuk ke sisi ATAS kertas. Sekarang simulasikan arah tubuhmu!',
-        keyword: 'KATA KUNCI: Menghadap ke BARAT ➔ Sisi BELAKANG menunjuk ke mana?',
         question: 'Jika Aqlan berdiri menghadap ke arah Barat, maka sisi BELAKANG tubuh Aqlan menunjuk ke arah...',
         options: [
           { t: 'A. Selatan', ok: false },
@@ -483,22 +471,179 @@
           { t: 'D. Barat Daya', ok: false }
         ],
         trap: '⚠️ JEBAKAN KATA KUNCI: Siswa sering asal menjawab Utara karena Utara ada di bagian atas peta. Ingat: Lawan arah BARAT selalu TIMUR!',
-        teacher: '💬 Naskah Bu Tiara: "Aqlan, berdiri di depan kamera! Depanmu Barat. Punggungmu di belakang pasti menghadap ke lawannya, yaitu... TIMUR!"',
+        teacher: '💬 Naskah Bu Tiara: "Aqlan, berdiri di depan kamera! Depanmu Barat. Punggungmu di belakang pasti menghadap ke lawannya, yaitu TIMUR!"',
         renderSvg: () => `
-          <svg width="100%" height="170" viewBox="0 0 500 170" style="max-width:460px;">
-            <!-- Compass cross -->
-            <line x1="250" y1="20" x2="250" y2="150" stroke="#CBD5E1" stroke-width="3"/>
-            <line x1="120" y1="85" x2="380" y2="85" stroke="#CBD5E1" stroke-width="3"/>
+          <svg width="100%" height="150" viewBox="0 0 500 150" style="max-width:460px;">
+            <line x1="250" y1="15" x2="250" y2="135" stroke="#CBD5E1" stroke-width="3"/>
+            <line x1="120" y1="75" x2="380" y2="75" stroke="#CBD5E1" stroke-width="3"/>
+            <text x="250" y="14" text-anchor="middle" font-weight="900" fill="#0284C7" font-size="12">U (Kanan Tubuh)</text>
+            <text x="250" y="148" text-anchor="middle" font-weight="900" fill="#0284C7" font-size="12">S (Kiri Tubuh)</text>
+            <text x="95" y="80" text-anchor="middle" font-weight="900" fill="#EA580C" font-size="12">BARAT (Depan 🛹)</text>
+            <text x="405" y="80" text-anchor="middle" font-weight="900" fill="#16A34A" font-size="12">TIMUR (Belakang ✅)</text>
+            <circle cx="250" cy="75" r="18" fill="#FEF08A" stroke="#CA8A04" stroke-width="2.5"/>
+            <text x="250" y="81" text-anchor="middle" font-size="14">👈🛹</text>
+          </svg>
+        `
+      },
+      5: {
+        bab: 'Bab 2: Gaya Magnet',
+        title: 'Soal 5: Benda yang Menempel pada Magnet',
+        hint: '💡 <strong>HINT KUNCI:</strong> Magnet hanya menarik benda logam berbahan BESI, BAJA, atau NIKEL. Karet sol sepatu, plastik, dan kayu TIDAK bisa ditarik magnet!',
+        desc: 'Di skatepark terdapat berbagai macam peralatan: baut besi pada ramp, roda polyurethane karet, pegangan besi, dan papan kayu.',
+        question: 'Benda di skatepark yang TIDAK BISA ditarik oleh magnet adalah...',
+        options: [
+          { t: 'A. Baut dan mur besi penyambung papan ramp', ok: false },
+          { t: 'B. Roda karet polyurethane dan grip tape amplas', ok: true },
+          { t: 'C. Tiang besi pegangan handrail', ok: false },
+          { t: 'D. Bearing logam baja di dalam roda', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KATA KUNCI: Siswa membaca cepat dan mengira bearing roda tidak bisa ditarik. Bearing terbuat dari BAJA (bisa ditarik). Yang TIDAK BISA ditarik adalah RODA KARET!',
+        teacher: '💬 Naskah Bu Tiara: "Aqlan, coba tempelkan magnet kulkas ke karet penghapusmu, nempel tidak? Tidak! Karet bukan logam besi!"',
+        renderSvg: () => `
+          <svg width="100%" height="140" viewBox="0 0 500 140" style="max-width:460px;">
+            <rect x="80" y="40" width="80" height="40" rx="4" fill="#EF4444"/>
+            <text x="120" y="65" text-anchor="middle" fill="#FFF" font-weight="900">U 🧲 S</text>
 
-            <!-- Cardinal points -->
-            <text x="250" y="16" text-anchor="middle" font-weight="900" fill="#0284C7" font-size="13">U (Kanan Tubuh)</text>
-            <text x="250" y="165" text-anchor="middle" font-weight="900" fill="#0284C7" font-size="13">S (Kiri Tubuh)</text>
-            <text x="95" y="90" text-anchor="middle" font-weight="900" fill="#EA580C" font-size="13">BARAT (Depan 🛹)</text>
-            <text x="405" y="90" text-anchor="middle" font-weight="900" fill="#16A34A" font-size="13">TIMUR (Belakang ✅)</text>
+            <line x1="170" y1="60" x2="220" y2="60" stroke="#94A3B8" stroke-width="3" stroke-dasharray="4,2"/>
+            <text x="245" y="66" font-size="24">🛞</text>
+            <text x="290" y="55" font-weight="900" font-size="12" fill="#DC2626">RODA KARET</text>
+            <text x="290" y="75" font-size="11" fill="#64748B">❌ TIDAK BISA DITARIK MAGNET</text>
+          </svg>
+        `
+      },
+      6: {
+        bab: 'Bab 2: Gaya Gravitasi',
+        title: 'Soal 6: Trik Ollie Melompat & Gravitasi',
+        hint: '💡 <strong>HINT KUNCI:</strong> Semua benda di bumi yang melompat ke atas selalu kembali jatuh ke tanah karena ditarik oleh GAYA GRAVITASI BUMI!',
+        desc: 'Saat Aqlan melompat tinggi bersama papan skateboard-nya melakukan trik ollie, ia pasti kembali mendarat ke lantai semen.',
+        question: 'Gaya yang menyebabkan Aqlan dan skateboard selalu kembali mendarat ke bawah adalah...',
+        options: [
+          { t: 'A. Gaya gesek antara papan dengan udara', ok: false },
+          { t: 'B. Gaya pegas dari sepatu', ok: false },
+          { t: 'C. Gaya gravitasi bumi yang menarik semua benda ke pusat bumi', ok: true },
+          { t: 'D. Gaya magnet bumi yang menarik logam di skateboard', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KATA KUNCI: Mengira dorongan kaki menghasilkan gaya pegas. Yang menarik kembali ke bawah adalah GRAVITASI!',
+        teacher: '💬 Naskah Bu Tiara: "Aqlan, setinggi apa pun kamu melompat, bumi selalu setia memelukmu kembali berkat gaya GRAVITASI!"',
+        renderSvg: () => `
+          <svg width="100%" height="150" viewBox="0 0 500 150" style="max-width:460px;">
+            <line x1="50" y1="130" x2="450" y2="130" stroke="#334155" stroke-width="4"/>
+            <text x="250" y="50" text-anchor="middle" font-size="30">🛹💨</text>
+            <path d="M 250,65 L 250,115" stroke="#EA580C" stroke-width="4"/>
+            <polygon points="244,115 250,126 256,115" fill="#EA580C"/>
+            <text x="265" y="95" font-weight="900" font-size="11" fill="#EA580C">TARIKAN GRAVITASI BUMI</text>
+          </svg>
+        `
+      },
+      7: {
+        bab: 'Bab 3: Bentang Alam & Profesi',
+        title: 'Soal 7: Profesi Masyarakat Pesisir Pantai',
+        hint: '💡 <strong>HINT KUNCI:</strong> Kondisi alam pesisir pantai: banyak air laut asin, terik panas matahari, dan tiupan angin kencang. Pekerjaan yang cocok adalah Petani Garam dan Nelayan!',
+        desc: 'Pak Wayan tinggal di wilayah pesisir pantai dengan terik sinar matahari yang kuat dan angin laut yang kencang sepanjang hari.',
+        question: 'Pekerjaan yang paling sesuai dengan kondisi bentang alam tempat tinggal Pak Wayan adalah...',
+        options: [
+          { t: 'A. Petani sayur kubis dan pemetik daun teh di lereng', ok: false },
+          { t: 'B. Petani garam dan nelayan tangkap ikan laut', ok: true },
+          { t: 'C. Penambang pasir batu di lereng gunung berapi', ok: false },
+          { t: 'D. Peternak sapi perah di daerah dingin', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KATA KUNCI: Perhatikan bentang alamnya: PESISIR PANTAI. Kubis dan sapi perah ada di dataran tinggi pegunungan!',
+        teacher: '💬 Naskah Bu Tiara: "Aqlan, di pantai ada apa? Air laut dan panas terik matahari! Air laut dijemur jadi kristal garam, dan ikannya ditangkap nelayan!"',
+        renderSvg: () => `
+          <svg width="100%" height="130" viewBox="0 0 500 130" style="max-width:460px;">
+            <rect x="150" y="15" width="200" height="100" rx="12" fill="#E0F2FE" stroke="#0284C7" stroke-width="3"/>
+            <text x="250" y="50" text-anchor="middle" font-size="28">🏖️ 🐟 🧂</text>
+            <text x="250" y="80" text-anchor="middle" font-weight="900" font-size="12" fill="#0369A1">PESISIR PANTAI</text>
+            <text x="250" y="98" text-anchor="middle" font-weight="700" font-size="10" fill="#0C4A6E">Petani Garam & Nelayan</text>
+          </svg>
+        `
+      },
+      8: {
+        bab: 'Bab 4: Iklim & Angin Muson',
+        title: 'Soal 8: Angin Muson Penyebab Musim Hujan',
+        hint: '💡 <strong>HINT KUNCI:</strong> Musim hujan (November-April) terjadi saat angin muson berhembus membawa banyak uap air basah dari Samudra Pasifik dan Benua ASIA ke Indonesia!',
+        desc: 'Indonesia mengalami dua musim utama, yaitu musim hujan dan musim kemarau, yang dipengaruhi oleh pergerakan angin muson.',
+        question: 'Indonesia mengalami musim hujan ketika angin muson berhembus membawa uap air dari...',
+        options: [
+          { t: 'A. Benua Australia yang kering dan tandus', ok: false },
+          { t: 'B. Samudra Pasifik dan Benua Asia yang lembap dan basah', ok: true },
+          { t: 'C. Kutub Utara yang membeku', ok: false },
+          { t: 'D. Samudra Atlantik di sebelah barat', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KATA KUNCI: Tertukar antara angin dari Asia (Hujan) dengan angin dari Australia (Kemarau/Kering)!',
+        teacher: '💬 Naskah Bu Tiara: "Trik Ingat Aqlan: ASIA = Air melimpah (Hujan). AUSTRALIA = Gersang panas (Kemarau)!"',
+        renderSvg: () => `
+          <svg width="100%" height="130" viewBox="0 0 500 130" style="max-width:460px;">
+            <rect x="50" y="30" width="100" height="70" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+            <text x="100" y="60" text-anchor="middle" font-weight="900" font-size="12" fill="#0369A1">BENUA ASIA</text>
+            <text x="100" y="80" text-anchor="middle" font-size="10" fill="#0284C7">Lembap & Basah</text>
 
-            <!-- Skater Boy in center facing West -->
-            <circle cx="250" cy="85" r="22" fill="#FEF08A" stroke="#CA8A04" stroke-width="3"/>
-            <text x="250" y="92" text-anchor="middle" font-size="18">👈🛹</text>
+            <path d="M 160,65 L 230,65" stroke="#2563EB" stroke-width="4" stroke-dasharray="4,2"/>
+            <text x="200" y="55" font-size="20">🌧️</text>
+
+            <rect x="240" y="30" width="120" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2.5"/>
+            <text x="300" y="60" text-anchor="middle" font-weight="900" font-size="12" fill="#15803D">INDONESIA</text>
+            <text x="300" y="80" text-anchor="middle" font-size="10" fill="#166534">Musim Hujan!</text>
+          </svg>
+        `
+      },
+      9: {
+        bab: 'Bab 4: Efek Rumah Kaca',
+        title: 'Soal 9: Gas Karbon & Pemanasan Global',
+        hint: '💡 <strong>HINT KUNCI:</strong> Gas Karbon Dioksida (CO₂) dari knalpot kendaraan dan cerobong pabrik bekerja seperti selimut tebal yang menahan panas matahari berlebih di bumi!',
+        desc: 'Aktivitas manusia seperti membakar bahan bakar fosil menghasilkan gas buang yang menumpuk di atmosfer bumi.',
+        question: 'Gas di atmosfer yang jika jumlahnya BERLEBIHAN menyebabkan pemanasan global adalah...',
+        options: [
+          { t: 'A. Gas Karbon Dioksida (CO₂)', ok: true },
+          { t: 'B. Gas Oksigen (O₂)', ok: false },
+          { t: 'C. Gas Uap Air murni', ok: false },
+          { t: 'D. Gas Nitrogen alami', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KATA KUNCI: Mengira Oksigen berbahaya. Oksigen itu teman kita! Yang menahan panas berlebih adalah GAS KARBON DIOKSIDA (CO₂)!',
+        teacher: '💬 Naskah Bu Tiara: "Aqlan, bayangkan tidur pakai 5 lapis selimut tebal, gerah tidak? Nah, gas CO₂ itu seperti selimut yang bikin bumi makin gerah!"',
+        renderSvg: () => `
+          <svg width="100%" height="140" viewBox="0 0 500 140" style="max-width:460px;">
+            <circle cx="250" cy="70" r="40" fill="#38BDF8"/>
+            <text x="250" y="78" text-anchor="middle" font-size="28">🌍</text>
+            <circle cx="250" cy="70" r="58" fill="none" stroke="#F59E0B" stroke-width="6" stroke-dasharray="6,4"/>
+            <text x="375" y="75" font-weight="900" font-size="11" fill="#D97706">SELIMUT GAS CO₂</text>
+            <text x="375" y="92" font-size="10" fill="#78350F">Menahan Panas Bumi</text>
+          </svg>
+        `
+      },
+      10: {
+        bab: 'Bab 5: Keanekaragaman Hayati',
+        title: 'Soal 10: Garis Batas Hewan Wallace & Weber',
+        hint: '💡 <strong>HINT KUNCI:</strong> W = Wallace di sebelah Barat (memisahkan Barat & Tengah). Weber di sebelah Timur (memisahkan Tengah & Timur). Komodo ada di Zona TENGAH (Peralihan)!',
+        desc: 'Penyebaran hewan di Indonesia dibagi menjadi tiga wilayah utama berdasarkan dua garis khayal terkenal.',
+        question: 'Garis khayal yang membatasi wilayah fauna tipe Asiatis (Barat) dengan tipe Peralihan (Tengah) adalah...',
+        options: [
+          { t: 'A. Garis Khatulistiwa', ok: false },
+          { t: 'B. Garis Wallace', ok: true },
+          { t: 'C. Garis Weber', ok: false },
+          { t: 'D. Garis Bujur 0 Derajat', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KATA KUNCI: Tertukar antara Wallace (Barat-Tengah) dan Weber (Tengah-Timur)!',
+        teacher: '💬 Naskah Bu Tiara: "Trik Ingat Aqlan: W = Wallace paling barat, Weber paling timur. Komodo dijaga di tengah-tengah oleh keduanya!"',
+        renderSvg: () => `
+          <svg width="100%" height="130" viewBox="0 0 500 130" style="max-width:460px;">
+            <rect x="40" y="30" width="110" height="70" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+            <text x="95" y="62" text-anchor="middle" font-weight="900" font-size="11" fill="#0369A1">BARAT</text>
+            <text x="95" y="80" text-anchor="middle" font-size="10">🐅 Gajah, Harimau</text>
+
+            <line x1="175" y1="20" x2="175" y2="110" stroke="#DC2626" stroke-width="3" stroke-dasharray="4,2"/>
+            <text x="175" y="122" text-anchor="middle" font-weight="900" font-size="9" fill="#DC2626">WALLACE</text>
+
+            <rect x="200" y="30" width="110" height="70" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+            <text x="255" y="62" text-anchor="middle" font-weight="900" font-size="11" fill="#B45309">TENGAH</text>
+            <text x="255" y="80" text-anchor="middle" font-size="10">🦎 Komodo, Anoa</text>
+
+            <line x1="335" y1="20" x2="335" y2="110" stroke="#4F46E5" stroke-width="3" stroke-dasharray="4,2"/>
+            <text x="335" y="122" text-anchor="middle" font-weight="900" font-size="9" fill="#4F46E5">WEBER</text>
+
+            <rect x="360" y="30" width="110" height="70" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2"/>
+            <text x="415" y="62" text-anchor="middle" font-weight="900" font-size="11" fill="#15803D">TIMUR</text>
+            <text x="415" y="80" text-anchor="middle" font-size="10">🦘 Cendrawasih</text>
           </svg>
         `
       }
@@ -506,14 +651,21 @@
 
     function loadJebakanAqlan(num) {
       currentJebakanAqlan = num;
-      [1, 2, 3, 4].forEach(i => document.getElementById(`qp-${i}`).classList.toggle('active', i === num));
+      for (let i = 1; i <= 10; i++) {
+        const p = document.getElementById(`qp-${i}`);
+        if (p) p.classList.toggle('active', i === num);
+      }
 
       const d = jebakanAqlanData[num];
       const container = document.getElementById('jebakan-content-aqlan');
 
       let html = `
-        <div style="font-weight:900; color:#0F172A; font-size:1.15rem; margin-bottom:4px;">${d.title}</div>
-        <div class="keyword-pill">${d.keyword}</div>
+        <div class="hint-banner">${d.hint}</div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-weight:900; color:#0F172A; font-size:1.15rem;">${d.title}</span>
+          <span style="background:#FFEDD5; color:#9A3412; font-weight:800; padding:4px 10px; border-radius:12px; font-size:0.75rem;">${d.bab}</span>
+        </div>
         <p style="font-size:0.88rem; color:#475569; margin-bottom:14px;">${d.desc}</p>
 
         <div class="visual-stage">${d.renderSvg()}</div>
@@ -553,23 +705,18 @@
         btn.classList.add('correct');
         fb.classList.add('show', 'correct');
         txt.innerHTML = '<strong>🔥 MANTAP AQLAN!</strong> Trik mata elangmu sukses menemukan kata kunci yang benar!';
-        document.getElementById(`qp-${currentJebakanAqlan}`).classList.add('done');
+        const pill = document.getElementById(`qp-${currentJebakanAqlan}`);
+        if (pill) pill.classList.add('done');
       } else {
         sndErr();
         btn.classList.add('wrong');
         fb.classList.add('show', 'wrong');
-        txt.innerHTML = '<strong>❌ TERGELINCIR!</strong> Cek kembali kata kunci warna kuning di atas!';
+        txt.innerHTML = '<strong>❌ TERGELINCIR!</strong> Coba perhatikan petunjuk visual dan baca HINT kuning di atas!';
       }
     }
 
-    // ==========================================
-    // TAB 3: SAS BOSS RUSH (5 SOAL 15 DETIK)
-    // ==========================================
-    let bossLevel = 0;
-    let bossScore = 0;
-    let bossTimerInterval = null;
-    let bossTimeLeft = 15;
-
+    // Boss Rush
+    let bossLevel = 0, bossScore = 0, bossTimerInterval = null, bossTimeLeft = 15;
     const bossData = [
       {
         title: 'Rintangan 1 (Bab 2: Gaya Magnet)',
@@ -579,8 +726,7 @@
           { t: 'A. Baut dan mur besi pada ramp', ok: false },
           { t: 'B. Roda polyurethane skateboard & karet sol', ok: true },
           { t: 'C. Pipa besi pegangan tangan', ok: false }
-        ],
-        cue: 'Trik: Magnet hanya menarik logam besi/baja. Karet & plastik = TIDAK ditarik magnet!'
+        ]
       },
       {
         title: 'Rintangan 2 (Bab 4: Iklim & Angin Muson)',
@@ -590,8 +736,7 @@
           { t: 'A. Samudra Pasifik dan Benua Asia yang lembap', ok: true },
           { t: 'B. Benua Australia yang kering dan gersang', ok: false },
           { t: 'C. Kutub Utara yang membeku', ok: false }
-        ],
-        cue: 'Trik: Musim hujan = Angin dari ASIA basah. Musim kemarau = Angin dari AUSTRALIA kering!'
+        ]
       },
       {
         title: 'Rintangan 3 (Bab 2: Gaya Gravitasi)',
@@ -601,8 +746,7 @@
           { t: 'A. Gaya gesek udara', ok: false },
           { t: 'B. Gaya pegas tanah', ok: false },
           { t: 'C. Gaya gravitasi bumi yang menarik ke bawah', ok: true }
-        ],
-        cue: 'Trik: Semua benda yang melompat di bumi akan ditarik ke pusat bumi oleh gaya GRAVITASI!'
+        ]
       },
       {
         title: 'Rintangan 4 (Bab 4: Efek Rumah Kaca)',
@@ -612,8 +756,7 @@
           { t: 'A. Gas Karbon Dioksida (CO₂)', ok: true },
           { t: 'B. Gas Oksigen murni (O₂)', ok: false },
           { t: 'C. Gas Nitrogen (N₂)', ok: false }
-        ],
-        cue: 'Trik: CO₂ adalah "selimut gas" penahan panas. Makin tebal selimutnya, makin panas suhu bumi!'
+        ]
       },
       {
         title: 'Rintangan 5 (Bab 3: Simbol Warna Peta)',
@@ -623,23 +766,17 @@
           { t: 'A. Laut dalam', ok: false },
           { t: 'B. Dataran rendah yang subur', ok: true },
           { t: 'C. Puncak gunung salju', ok: false }
-        ],
-        cue: 'Trik: Biru = Laut. Hijau = Dataran Rendah. Coklat = Pegunungan Tinggi!'
+        ]
       }
     ];
 
     function startBossRush() {
-      bossLevel = 0;
-      bossScore = 0;
+      bossLevel = 0; bossScore = 0;
       document.getElementById('boss-score').textContent = '0';
       nextBossQuestion();
     }
-
     function nextBossQuestion() {
-      if (bossLevel >= bossData.length) {
-        finishBossRush();
-        return;
-      }
+      if (bossLevel >= bossData.length) { finishBossRush(); return; }
       const d = bossData[bossLevel];
       document.getElementById('boss-level-text').textContent = `${bossLevel + 1} dari ${bossData.length}`;
 
@@ -650,19 +787,16 @@
           <div style="font-family:'League Spartan',sans-serif; font-size:1.25rem; font-weight:900; color:#0F172A;">${d.title}</div>
           <div style="font-size:1rem; font-weight:700; color:#334155; margin-top:8px;">${d.q}</div>
         </div>
-
         <div class="opt-grid">
-          ${d.opts.map((o, idx) => `
+          ${d.opts.map((o) => `
             <button class="opt-btn" onclick="answerBoss(${o.ok}, this)">
               <span>${o.t}</span>
             </button>
           `).join('')}
         </div>
       `;
-
       resetBossTimer();
     }
-
     function resetBossTimer() {
       stopBossTimer();
       bossTimeLeft = 15;
@@ -683,33 +817,21 @@
         }
       }, 1000);
     }
-
     function stopBossTimer() {
-      if (bossTimerInterval) {
-        clearInterval(bossTimerInterval);
-        bossTimerInterval = null;
-      }
+      if (bossTimerInterval) { clearInterval(bossTimerInterval); bossTimerInterval = null; }
     }
-
     function answerBoss(isOk, btn) {
       stopBossTimer();
       if (isOk) {
-        sndOk();
-        bossScore += 100;
+        sndOk(); bossScore += 100;
         document.getElementById('boss-score').textContent = bossScore;
         btn.classList.add('correct');
         confetti({ particleCount: 30, spread: 50, origin: { y: 0.6 } });
       } else {
-        sndErr();
-        btn.classList.add('wrong');
+        sndErr(); btn.classList.add('wrong');
       }
-
-      setTimeout(() => {
-        bossLevel++;
-        nextBossQuestion();
-      }, 1200);
+      setTimeout(() => { bossLevel++; nextBossQuestion(); }, 1200);
     }
-
     function finishBossRush() {
       stopBossTimer();
       sndOk();
@@ -728,10 +850,7 @@
       `;
     }
 
-    // Auto-init on load
-    window.onload = () => {
-      loadJebakanAqlan(1);
-    };
+    window.onload = () => { loadJebakanAqlan(1); };
   </script>
 </body>
 </html>

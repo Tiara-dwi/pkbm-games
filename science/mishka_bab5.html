@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mishka Studio: Lab IPAS & Bedah Soal SAS (Kelas 5)</title>
+  <title>Mishka Studio: Lab IPAS & 10 Bedah Soal SAS (Kelas 5)</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -112,6 +112,19 @@
       display: flex; flex-direction: column; align-items: center; position: relative;
     }
 
+    /* Top Hint Banner */
+    .hint-banner {
+      background: linear-gradient(135deg, #FEF08A 0%, #FDE047 100%);
+      border: 2px solid #CA8A04;
+      border-radius: 14px;
+      padding: 12px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px rgba(202, 138, 4, 0.15);
+      color: #713F12;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
     /* Options / Buttons */
     .opt-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin-bottom: 16px; }
     .opt-btn {
@@ -173,11 +186,11 @@
     .q-pills { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
     .q-pill {
       background: #E2E8F0; border: 1.5px solid #CBD5E1; border-radius: 20px;
-      padding: 6px 14px; font-size: 0.82rem; font-weight: 800; cursor: pointer;
+      padding: 6px 12px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
       color: #475569; transition: all 0.2s;
     }
     .q-pill.active { background: #4F46E5; color: #FFF; border-color: #312E81; }
-    .q-pill.done { border-color: #10B981; color: #047857; }
+    .q-pill.done { border-color: #10B981; color: #047857; background: #DCFCE7; }
   </style>
 </head>
 <body>
@@ -192,7 +205,7 @@
     <!-- Hero Card -->
     <div class="hero-card">
       <div class="hero-title">🏛️ STUDIO ARSITEK SISTEM IPAS — MISHKA</div>
-      <div class="hero-subtitle">Review Menyeluruh Pra-SAS: Bab 5 Tubuh Manusia + Bedah Soal Jebakan Bab 1–4</div>
+      <div class="hero-subtitle">Review Menyeluruh Pra-SAS: Bab 5 Tubuh Manusia + Bedah 10 Soal Jebakan SAS (Bab 1–5)</div>
     </div>
 
     <!-- Tab Bar -->
@@ -202,8 +215,8 @@
         <span class="subtag">Bab 5: Napas, Cerna, Pubertas</span>
       </button>
       <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">
-        <span>2. Bedah 4 Soal Jebakan</span>
-        <span class="subtag">Bab 1–4: Visual Simulasi SAS</span>
+        <span>2. Bedah 10 Soal SAS</span>
+        <span class="subtag">Lengkap dengan Hint di Atas</span>
       </button>
       <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">
         <span>3. Papan Sketsa Cepat</span>
@@ -229,23 +242,16 @@
       <!-- Breath Simulator SVG -->
       <div class="visual-stage">
         <svg id="breath-svg" width="100%" height="240" viewBox="0 0 600 240" style="max-width:540px;">
-          <!-- Body Outline -->
           <path d="M 200,30 Q 300,10 400,30 L 410,210 Q 300,230 190,210 Z" fill="#F8FAFC" stroke="#94A3B8" stroke-width="3" stroke-dasharray="6,4"/>
-          <!-- Trachea -->
           <rect x="288" y="20" width="24" height="60" rx="6" fill="#FDE68A" stroke="#B45309" stroke-width="2"/>
           <line x1="288" y1="35" x2="312" y2="35" stroke="#B45309" stroke-width="2"/>
           <line x1="288" y1="50" x2="312" y2="50" stroke="#B45309" stroke-width="2"/>
           <line x1="288" y1="65" x2="312" y2="65" stroke="#B45309" stroke-width="2"/>
-          <!-- Bronchi branches -->
           <path d="M 292,80 Q 260,95 240,110" fill="none" stroke="#B45309" stroke-width="4"/>
           <path d="M 308,80 Q 340,95 360,110" fill="none" stroke="#B45309" stroke-width="4"/>
-          <!-- Left Lung -->
           <path id="left-lung" d="M 230,100 C 190,110 180,165 210,185 C 235,195 260,180 260,140 Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="3" style="transition: all 0.4s ease;"/>
-          <!-- Right Lung -->
           <path id="right-lung" d="M 370,100 C 410,110 420,165 390,185 C 365,195 340,180 340,140 Z" fill="#FDA4AF" stroke="#E11D48" stroke-width="3" style="transition: all 0.4s ease;"/>
-          <!-- Diaphragm Muscle -->
           <path id="diaphragm-curve" d="M 180,195 Q 300,160 420,195" fill="none" stroke="#4F46E5" stroke-width="7" stroke-linecap="round" style="transition: all 0.4s ease;"/>
-          <!-- Text labels -->
           <text id="txt-action" x="300" y="230" text-anchor="middle" font-family="'League Spartan', sans-serif" font-weight="800" font-size="16" fill="#1E1B4B">Kondisi Normal: Silakan klik Tarik Napas atau Buang Napas</text>
         </svg>
 
@@ -268,22 +274,28 @@
     </div>
 
     <!-- ======================================================== -->
-    <!-- TAB 2: BEDAH 4 SOAL JEBAKAN SAS -->
+    <!-- TAB 2: BEDAH 10 SOAL JEBAKAN SAS -->
     <!-- ======================================================== -->
     <div class="parchment-card" id="pane-2" style="display:none;">
       <div class="section-header">
         <div>
-          <div class="section-title">🔍 Bedah 4 Tipe Soal "Jebakan Klasik" SAS (Bab 1–4)</div>
-          <div class="section-desc">Pilih nomor soal untuk menguji simulasi visual dan menemukan jebakannya!</div>
+          <div class="section-title">🔍 Bedah 10 Soal Jebakan SAS (Semester 1 Lengkap)</div>
+          <div class="section-desc">Setiap soal dilengkapi 💡 HINT KUNCI di bagian atas agar konsep langsung dipahami sebelum memilih!</div>
         </div>
       </div>
 
-      <!-- Question Selector Pills -->
+      <!-- 10 Question Selector Pills -->
       <div class="q-pills">
-        <button class="q-pill active" id="qp-1" onclick="loadJebakan(1)">Soal 1: Pensil Patah (Cahaya)</button>
-        <button class="q-pill" id="qp-2" onclick="loadJebakan(2)">Soal 2: Rantai Sawah (Ekosistem)</button>
-        <button class="q-pill" id="qp-3" onclick="loadJebakan(3)">Soal 3: Sirkuit 3 Lampu (Listrik)</button>
-        <button class="q-pill" id="qp-4" onclick="loadJebakan(4)">Soal 4: Awan Hujan (Siklus Air)</button>
+        <button class="q-pill active" id="qp-1" onclick="loadJebakan(1)">1. Pensil Patah</button>
+        <button class="q-pill" id="qp-2" onclick="loadJebakan(2)">2. Bayangan Gelap</button>
+        <button class="q-pill" id="qp-3" onclick="loadJebakan(3)">3. Ruang Hampa Bunyi</button>
+        <button class="q-pill" id="qp-4" onclick="loadJebakan(4)">4. Rantai Sawah</button>
+        <button class="q-pill" id="qp-5" onclick="loadJebakan(5)">5. Peran Pengurai</button>
+        <button class="q-pill" id="qp-6" onclick="loadJebakan(6)">6. Sirkuit 3 Lampu</button>
+        <button class="q-pill" id="qp-7" onclick="loadJebakan(7)">7. Kutub Magnet</button>
+        <button class="q-pill" id="qp-8" onclick="loadJebakan(8)">8. Awan Kondensasi</button>
+        <button class="q-pill" id="qp-9" onclick="loadJebakan(9)">9. Lapisan Bumi</button>
+        <button class="q-pill" id="qp-10" onclick="loadJebakan(10)">10. Diafragma Napas</button>
       </div>
 
       <!-- Question Dynamic Container -->
@@ -308,12 +320,8 @@
         <button class="q-pill" id="cp-3" onclick="loadCase(3)">Kasus C: 3 Lapisan Bumi</button>
       </div>
 
-      <!-- Case Instruction Box -->
-      <div id="case-instruction" style="background:#EEF2FF; border-left:4px solid #4F46E5; padding:12px 16px; border-radius:0 10px 10px 0; margin-bottom:14px; font-size:0.92rem; color:#1E1B4B;">
-        <!-- Dynamic instruction -->
-      </div>
+      <div id="case-instruction" style="background:#EEF2FF; border-left:4px solid #4F46E5; padding:12px 16px; border-radius:0 10px 10px 0; margin-bottom:14px; font-size:0.92rem; color:#1E1B4B;"></div>
 
-      <!-- Interactive Whiteboard Canvas -->
       <div class="wb-container">
         <div class="wb-toolbar">
           <span style="font-size:0.8rem; font-weight:800; color:#475569;">PENA:</span>
@@ -330,10 +338,7 @@
         <canvas id="mishka-canvas" class="wb-board" width="800" height="260"></canvas>
       </div>
 
-      <!-- Revealed Answer Diagram Box -->
-      <div id="case-answer-diagram" style="display:none; background:#FFFFFF; border:2px solid #10B981; border-radius:16px; padding:16px; margin-top:16px;">
-        <!-- Dynamic SVG Diagram -->
-      </div>
+      <div id="case-answer-diagram" style="display:none; background:#FFFFFF; border:2px solid #10B981; border-radius:16px; padding:16px; margin-top:16px;"></div>
     </div>
 
   </div>
@@ -370,9 +375,7 @@
       }
     }
 
-    // ==========================================
-    // TAB 1: BREATH SIMULATOR
-    // ==========================================
+    // Tab 1 Breath Simulator
     function setBreath(mode) {
       const leftLung = document.getElementById('left-lung');
       const rightLung = document.getElementById('right-lung');
@@ -384,15 +387,15 @@
         sndOk();
         leftLung.setAttribute('d', 'M 220,90 C 170,105 160,175 200,200 C 240,210 270,195 270,135 Z');
         rightLung.setAttribute('d', 'M 380,90 C 430,105 440,175 400,200 C 360,210 330,195 330,135 Z');
-        curve.setAttribute('d', 'M 180,215 Q 300,215 420,215'); // Flattens down
+        curve.setAttribute('d', 'M 180,215 Q 300,215 420,215');
         txt.textContent = 'TARIK NAPAS: Diafragma MENDATAR ke bawah, rongga dada MEMBESAR, udara MASUK!';
         txt.setAttribute('fill', '#047857');
-        desc.innerHTML = '<strong>Mekanisme Tarik Napas:</strong> Diafragma berkontraksi mendatar ➔ Volume rongga dada membesar ➔ Tekanan udara di dalam paru-paru mengecil ➔ Udara kaya O₂ terhisap masuk!';
+        desc.innerHTML = '<strong>Mekanisme Tarik Napas:</strong> Diafragma berkontraksi mendatar ➔ Volume rongga dada membesar ➔ Tekanan udara di paru-paru mengecil ➔ Udara kaya O₂ terhisap masuk!';
       } else {
         playTone(392, 'sine', 0.2);
         leftLung.setAttribute('d', 'M 230,105 C 200,115 190,160 215,175 C 235,185 255,175 255,145 Z');
         rightLung.setAttribute('d', 'M 370,105 C 400,115 410,160 385,175 C 365,185 345,175 345,145 Z');
-        curve.setAttribute('d', 'M 180,180 Q 300,140 420,180'); // Curves up
+        curve.setAttribute('d', 'M 180,180 Q 300,140 420,180');
         txt.textContent = 'BUANG NAPAS: Diafragma MELENGKUNG ke atas, rongga dada MENGECIL, udara KELUAR!';
         txt.setAttribute('fill', '#B91C1C');
         desc.innerHTML = '<strong>Mekanisme Buang Napas:</strong> Diafragma relaksasi melengkung ke atas ➔ Volume rongga dada mengecil ➔ Tekanan udara di paru-paru membesar ➔ Udara kaya CO₂ terdorong keluar!';
@@ -400,12 +403,17 @@
     }
 
     // ==========================================
-    // TAB 2: BEDAH 4 SOAL JEBAKAN SAS
+    // TAB 2: BEDAH 10 SOAL JEBAKAN SAS
     // ==========================================
     let currentJebakan = 1;
+    let snakeEradicated = false;
+    let l2State = false;
+
     const jebakanData = {
       1: {
-        title: 'Soal 1 (Bab 1: Cahaya) — Misteri Pensil Patah di Gelas',
+        bab: 'Bab 1: Sifat Cahaya',
+        title: 'Soal 1: Misteri Pensil Patah di Gelas',
+        hint: '💡 <strong>HINT KUNCI:</strong> Cahaya menembus dua zat berbeda kerapatan (dari udara masuk ke air). Kecepatan cahaya berubah sehingga arah rambatnya dibelokkan!',
         desc: 'Rani meletakkan pensil ke dalam gelas berisi air bening. Dari samping, pensil terlihat seolah patah dan tampak lebih besar.',
         question: 'Peristiwa pensil tampak patah membuktikan bahwa cahaya memiliki sifat...',
         options: [
@@ -414,31 +422,77 @@
           { t: 'C. Dibiaskan karena merambat melalui dua medium yang kerapatannya berbeda', ok: true },
           { t: 'D. Mengalami penguraian menjadi spektrum warna pelangi', ok: false }
         ],
-        trap: '⚠️ JEBAKAN KLASIK: Banyak siswa menjawab Pemantulan (karena cermin). Ingat, pensil ada di dalam air dan cahaya MENEMBUS dari udara ke air (dua zat berbeda kerapatan)!',
-        teacher: '💬 Naskah Bu Tiara: "Mishka, cahaya menembus udara lalu masuk ke air. Saat menembus dua medium yang kerapatannya beda, kecepatannya berubah sehingga jalurnya dibelokkan. Inilah yang disebut PEMBIASAN (Refraksi)!"',
+        trap: '⚠️ JEBAKAN KLASIK: Banyak siswa menjawab Pemantulan (karena terbiasa dengan cermin). Ingat, pensil ada di dalam air dan cahaya MENEMBUS medium = PEMBIASAN (Refraksi)!',
+        teacher: '💬 Naskah Bu Tiara: "Mishka, cahaya menembus udara lalu masuk ke air. Saat menembus dua zat berbeda kerapatan, jalurnya dibelokkan. Inilah PEMBIASAN!"',
         renderSvg: () => `
-          <svg width="100%" height="220" viewBox="0 0 500 220" style="max-width:460px;">
-            <!-- Glass -->
-            <rect x="180" y="30" width="140" height="170" rx="8" fill="#F0FDF4" stroke="#64748B" stroke-width="3" opacity="0.9"/>
-            <!-- Water inside -->
-            <rect x="183" y="90" width="134" height="106" fill="#BAE6FD" opacity="0.6"/>
-            <!-- Water Line -->
-            <line x1="183" y1="90" x2="317" y2="90" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="4,2"/>
-            <text x="325" y="95" font-size="11" font-weight="700" fill="#0284C7">Batas Udara / Air</text>
-            <!-- Pencil top (in air) -->
-            <line x1="220" y1="20" x2="250" y2="90" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
-            <line x1="220" y1="20" x2="250" y2="90" stroke="#B45309" stroke-width="2"/>
-            <!-- Pencil bottom (in water, shifted & magnified!) -->
-            <line x1="262" y1="92" x2="295" y2="185" stroke="#F59E0B" stroke-width="12" stroke-linecap="round"/>
-            <line x1="262" y1="92" x2="295" y2="185" stroke="#B45309" stroke-width="3"/>
-            <!-- Refraction Angle indicator -->
-            <circle cx="250" cy="90" r="14" fill="none" stroke="#EF4444" stroke-width="2" stroke-dasharray="3,2"/>
-            <text x="250" y="212" text-anchor="middle" font-weight="800" font-size="13" fill="#0369A1">Pensil bergeser & membesar akibat PEMBIASAN CAHAYA</text>
+          <svg width="100%" height="200" viewBox="0 0 500 200" style="max-width:460px;">
+            <rect x="180" y="20" width="140" height="160" rx="8" fill="#F0FDF4" stroke="#64748B" stroke-width="3" opacity="0.9"/>
+            <rect x="183" y="80" width="134" height="96" fill="#BAE6FD" opacity="0.6"/>
+            <line x1="183" y1="80" x2="317" y2="80" stroke="#0284C7" stroke-width="2.5" stroke-dasharray="4,2"/>
+            <text x="325" y="85" font-size="11" font-weight="700" fill="#0284C7">Batas Udara / Air</text>
+            <line x1="220" y1="15" x2="250" y2="80" stroke="#F59E0B" stroke-width="8" stroke-linecap="round"/>
+            <line x1="262" y1="82" x2="295" y2="175" stroke="#F59E0B" stroke-width="12" stroke-linecap="round"/>
+            <text x="250" y="195" text-anchor="middle" font-weight="800" font-size="12" fill="#0369A1">Pensil bergeser & membesar akibat PEMBIASAN CAHAYA</text>
           </svg>
         `
       },
       2: {
-        title: 'Soal 2 (Bab 2: Ekosistem) — Jaring Makanan & Efek Domino Sawah',
+        bab: 'Bab 1: Sifat Cahaya',
+        title: 'Soal 2: Pembentukan Bayangan Tubuh',
+        hint: '💡 <strong>HINT KUNCI:</strong> Cahaya merambat lurus dan TIDAK DAPAT menembus benda gelap/padat (opak). Daerah gelap yang terhalang di belakang benda disebut bayangan!',
+        desc: 'Saat berjalan di bawah lampu taman pada malam hari, di belakang tubuh kita selalu terbentuk bayangan hitam yang mengikuti gerak kita.',
+        question: 'Terbentuknya bayangan di belakang tubuh membuktikan sifat cahaya yaitu...',
+        options: [
+          { t: 'A. Cahaya merambat lurus dan terhalang oleh benda gelap (tidak tembus cahaya)', ok: true },
+          { t: 'B. Cahaya dapat menembus seluruh jenis benda termasuk tubuh manusia', ok: false },
+          { t: 'C. Cahaya mengalami pemantulan baur di seluruh arah', ok: false },
+          { t: 'D. Cahaya mengalami pembiasan saat mengenai kulit manusia', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KLASIK: Mengira bayangan terjadi karena pemantulan cahaya ke tanah. Bayangan terjadi murni karena berkas cahaya lurus TERHALANG oleh benda gelap!',
+        teacher: '💬 Naskah Bu Tiara: "Mishka, bayangkan lampu senter mengenai buku tebal. Di belakang buku gelap karena cahaya tidak bisa belok mengitari buku!"',
+        renderSvg: () => `
+          <svg width="100%" height="180" viewBox="0 0 500 180" style="max-width:460px;">
+            <circle cx="80" cy="50" r="22" fill="#FDE047" stroke="#EAB308" stroke-width="3"/>
+            <text x="80" y="56" text-anchor="middle" font-size="18">🔦</text>
+            <line x1="105" y1="50" x2="230" y2="80" stroke="#FACC15" stroke-width="3" stroke-dasharray="4,2"/>
+            <line x1="105" y1="50" x2="230" y2="120" stroke="#FACC15" stroke-width="3" stroke-dasharray="4,2"/>
+            <rect x="230" y="60" width="25" height="80" rx="4" fill="#334155"/>
+            <text x="242" y="105" text-anchor="middle" fill="#FFF" font-size="10" font-weight="800">Tubuh</text>
+            <polygon points="255,60 440,90 440,150 255,140" fill="#94A3B8" opacity="0.4"/>
+            <text x="350" y="125" text-anchor="middle" font-weight="900" font-size="12" fill="#1E293B">BAYANGAN GELAP</text>
+          </svg>
+        `
+      },
+      3: {
+        bab: 'Bab 1: Sifat Bunyi',
+        title: 'Soal 3: Komunikasi Astronaut di Luar Angkasa',
+        hint: '💡 <strong>HINT KUNCI:</strong> Bunyi membutuhkan zat perantara (medium padat, cair, atau gas) untuk merambat. Di luar angkasa adalah RUANG HAMPA UDARA (tidak ada partikel pengantar getaran)!',
+        desc: 'Dua orang astronaut yang sedang berjalan di luar stasiun luar angkasa tidak dapat mendengar suara teriakan satu sama lain secara langsung tanpa bantuan alat radio.',
+        question: 'Penyebab utama suara teriakan tidak terdengar di luar angkasa adalah...',
+        options: [
+          { t: 'A. Suara astronaut terserap seluruhnya oleh pakaian luar angkasa', ok: false },
+          { t: 'B. Bunyi membutuhkan medium untuk merambat, sedangkan luar angkasa adalah ruang hampa', ok: true },
+          { t: 'C. Gravitasi luar angkasa yang nol menghentikan getaran pita suara', ok: false },
+          { t: 'D. Suhu di luar angkasa terlalu dingin untuk gelombang suara', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KLASIK: Banyak siswa menjawab karena gravitasi nol atau helm kedap suara. Alasan ilmiah utamanya: BUNYI TIDAK BISA MERAMBAT DI RUANG HAMPA!',
+        teacher: '💬 Naskah Bu Tiara: "Mishka, bunyi itu butuh partikel yang bergetar. Karena di luar angkasa tidak ada udara (hampa), tidak ada yang bisa mengantarkan getaran suara!"',
+        renderSvg: () => `
+          <svg width="100%" height="170" viewBox="0 0 500 170" style="max-width:460px;">
+            <rect x="20" y="20" width="460" height="130" rx="14" fill="#0F172A"/>
+            <text x="100" y="75" text-anchor="middle" font-size="34">👨‍🚀</text>
+            <text x="100" y="115" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="700">Astronaut A</text>
+            <text x="250" y="70" text-anchor="middle" fill="#EF4444" font-weight="900" font-size="14">❌ SUARA TIDAK MERAMBAT ❌</text>
+            <text x="250" y="95" text-anchor="middle" fill="#94A3B8" font-size="11">RUANG HAMPA UDARA (VACUUM)</text>
+            <text x="400" y="75" text-anchor="middle" font-size="34">👩‍🚀</text>
+            <text x="400" y="115" text-anchor="middle" fill="#E2E8F0" font-size="11" font-weight="700">Astronaut B</text>
+          </svg>
+        `
+      },
+      4: {
+        bab: 'Bab 2: Ekosistem',
+        title: 'Soal 4: Rantai Makanan Sawah & Efek Domino',
+        hint: '💡 <strong>HINT KUNCI:</strong> Ular sawah adalah predator alami tikus. Jika pemangsa alami dihilangkan, populasi hewan mangsa (tikus) akan melonjak drastis tanpa kendali!',
         desc: 'Rantai makanan sawah: Padi ➔ Belalang & Tikus ➔ Katak & Ular ➔ Elang. Coba klik tombol "Basmi Ular" untuk melihat akibatnya!',
         question: 'Jika seluruh ular sawah dibasmi oleh petani, akibat PALING CEPAT yang terjadi adalah...',
         options: [
@@ -447,50 +501,76 @@
           { t: 'C. Populasi katak langsung habis tak bersisa seketika', ok: false },
           { t: 'D. Elang akan beralih memakan padi karena kehabisan ular', ok: false }
         ],
-        trap: '⚠️ JEBAKAN KLASIK: Banyak siswa mengira "ular dibasmi = petani untung". Padahal tanpa predator ular, tikus berkembang biak tanpa kendali dan memakan habis tanaman padi!',
-        teacher: '💬 Naskah Bu Tiara: "Mishka, lihat rantai makanannya: Ular adalah rem alami populasi tikus. Kalau remnya dicopot, populasi tikus meledak dan memusnahkan padi. Ini namanya Hukum Keseimbangan Ekosistem!"',
-        interactiveAction: true,
+        trap: '⚠️ JEBAKAN KLASIK: Mengira "ular dibasmi = petani senang". Padahal tanpa ular, tikus merajalela memakan habis padi!',
+        teacher: '💬 Naskah Bu Tiara: "Mishka, ular adalah rem alami populasi tikus. Rem dicopot ➔ tikus meledak ➔ panen hancur!"',
+        interactiveAction: 'snake',
         renderSvg: (state) => `
           <div style="margin-bottom:10px;">
             <button class="btn-act" style="background:${state ? '#10B981':'#EF4444'}; font-size:0.85rem;" onclick="toggleSnakeEradication()">
               ${state ? '🔄 Pulihkan Ekosistem Normal' : '❌ Simulasikan: Basmi Seluruh Ular Sawah'}
             </button>
           </div>
-          <svg width="100%" height="220" viewBox="0 0 540 220" style="max-width:500px;">
-            <!-- Padi -->
-            <rect x="20" y="80" width="85" height="70" rx="10" fill="${state ? '#FEF2F2':'#ECFDF5'}" stroke="${state ? '#EF4444':'#10B981'}" stroke-width="2.5"/>
-            <text x="62" y="112" text-anchor="middle" font-size="24">🌾</text>
-            <text x="62" y="132" text-anchor="middle" font-size="11" font-weight="700">Padi</text>
-            <text x="62" y="146" text-anchor="middle" font-size="10" fill="${state ? '#DC2626':'#047857'}" font-weight="800">${state ? 'PANEN GAGAL!' : 'Subur 100%'}</text>
+          <svg width="100%" height="180" viewBox="0 0 540 180" style="max-width:500px;">
+            <rect x="20" y="60" width="85" height="70" rx="10" fill="${state ? '#FEF2F2':'#ECFDF5'}" stroke="${state ? '#EF4444':'#10B981'}" stroke-width="2.5"/>
+            <text x="62" y="92" text-anchor="middle" font-size="24">🌾</text>
+            <text x="62" y="112" text-anchor="middle" font-size="11" font-weight="700">Padi</text>
+            <text x="62" y="126" text-anchor="middle" font-size="10" fill="${state ? '#DC2626':'#047857'}" font-weight="800">${state ? 'PANEN GAGAL!' : 'Subur 100%'}</text>
 
-            <path d="M 110,115 L 145,115" stroke="#94A3B8" stroke-width="3" marker-end="url(#arr)"/>
+            <path d="M 110,95 L 145,95" stroke="#94A3B8" stroke-width="3"/>
 
-            <!-- Tikus -->
-            <rect x="155" y="80" width="85" height="70" rx="10" fill="${state ? '#FEE2E2':'#F1F5F9'}" stroke="${state ? '#DC2626':'#94A3B8'}" stroke-width="${state ? 4:2}"/>
-            <text x="197" y="112" text-anchor="middle" font-size="24">🐀</text>
-            <text x="197" y="132" text-anchor="middle" font-size="11" font-weight="700">Tikus</text>
-            <text x="197" y="146" text-anchor="middle" font-size="10" fill="${state ? '#B91C1C':'#475569'}" font-weight="800">${state ? 'MELEDAK +300%' : 'Terkendali'}</text>
+            <rect x="155" y="60" width="85" height="70" rx="10" fill="${state ? '#FEE2E2':'#F1F5F9'}" stroke="${state ? '#DC2626':'#94A3B8'}" stroke-width="${state ? 4:2}"/>
+            <text x="197" y="92" text-anchor="middle" font-size="24">🐀</text>
+            <text x="197" y="112" text-anchor="middle" font-size="11" font-weight="700">Tikus</text>
+            <text x="197" y="126" text-anchor="middle" font-size="10" fill="${state ? '#B91C1C':'#475569'}" font-weight="800">${state ? 'MELEDAK +300%' : 'Terkendali'}</text>
 
-            <path d="M 245,115 L 280,115" stroke="#94A3B8" stroke-width="3"/>
+            <path d="M 245,95 L 280,95" stroke="#94A3B8" stroke-width="3"/>
 
-            <!-- Ular -->
-            <rect x="290" y="80" width="85" height="70" rx="10" fill="${state ? '#94A3B8':'#FEF3C7'}" stroke="${state ? '#475569':'#D97706'}" stroke-width="2.5" opacity="${state ? 0.35:1}"/>
-            <text x="332" y="112" text-anchor="middle" font-size="24">${state ? '💀':'🐍'}</text>
-            <text x="332" y="132" text-anchor="middle" font-size="11" font-weight="700">${state ? 'Ular Punah':'Ular Sawah'}</text>
-            <text x="332" y="146" text-anchor="middle" font-size="10" fill="${state ? '#EF4444':'#B45309'}" font-weight="800">${state ? 'NOL EKOR':'Predator Alami'}</text>
-
-            <path d="M 380,115 L 415,115" stroke="#94A3B8" stroke-width="3"/>
-
-            <!-- Elang -->
-            <rect x="425" y="80" width="85" height="70" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="2"/>
-            <text x="467" y="112" text-anchor="middle" font-size="24">🦅</text>
-            <text x="467" y="132" text-anchor="middle" font-size="11" font-weight="700">Elang</text>
-            <text x="467" y="146" text-anchor="middle" font-size="10" fill="#64748B" font-weight="700">Konsumen Puncak</text>
+            <rect x="290" y="60" width="85" height="70" rx="10" fill="${state ? '#94A3B8':'#FEF3C7'}" stroke="${state ? '#475569':'#D97706'}" stroke-width="2.5" opacity="${state ? 0.35:1}"/>
+            <text x="332" y="92" text-anchor="middle" font-size="24">${state ? '💀':'🐍'}</text>
+            <text x="332" y="112" text-anchor="middle" font-size="11" font-weight="700">${state ? 'Ular Punah':'Ular Sawah'}</text>
+            <text x="332" y="126" text-anchor="middle" font-size="10" fill="${state ? '#EF4444':'#B45309'}" font-weight="800">${state ? 'NOL EKOR':'Predator Alami'}</text>
           </svg>
         `
       },
-      3: {
-        title: 'Soal 3 (Bab 3: Listrik) — Sirkuit 3 Lampu: Cabut L2!',
+      5: {
+        bab: 'Bab 2: Ekosistem',
+        title: 'Soal 5: Peran Penting Pengurai (Dekomposer)',
+        hint: '💡 <strong>HINT KUNCI:</strong> Jamur dan bakteri adalah pendaur ulang alam! Mereka membusukkan bangkai & kotoran menjadi zat hara penyubur tanah yang diserap kembali oleh tumbuhan (produsen).',
+        desc: 'Di lantai hutan yang lebat banyak daun kering yang gugur dan batang pohon lapuk. Namun lantai hutan tidak pernah tertimbun sampah daun.',
+        question: 'Makhluk hidup yang bertugas menguraikan sisa makhluk hidup menjadi zat hara penyubur tanah adalah...',
+        options: [
+          { t: 'A. Konsumen puncak seperti elang dan harimau', ok: false },
+          { t: 'B. Produsen utama seperti pohon beringin dan rumput', ok: false },
+          { t: 'C. Pengurai (dekomposer) seperti jamur dan bakteri pembusuk', ok: true },
+          { t: 'D. Herbivora pemakan rumput seperti kelinci dan rusa', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KLASIK: Tertukar antara konsumen tingkat 1 dengan pengurai. Pengurai bekerja di TAHAP AKHIR mengembalikan zat hara ke tanah!',
+        teacher: '💬 Naskah Bu Tiara: "Mishka, jamur dan bakteri adalah pahlawan kebersihan alam. Tanpa mereka, bumi akan penuh bangkai dan tanah kehilangan kesuburan!"',
+        renderSvg: () => `
+          <svg width="100%" height="160" viewBox="0 0 500 160" style="max-width:460px;">
+            <rect x="50" y="30" width="100" height="90" rx="10" fill="#FEF3C7" stroke="#D97706" stroke-width="2"/>
+            <text x="100" y="65" text-anchor="middle" font-size="28">🍂🪵</text>
+            <text x="100" y="95" text-anchor="middle" font-weight="800" font-size="11" fill="#92400E">Sisa Daun & Batang</text>
+
+            <path d="M 160,75 L 205,75" stroke="#4F46E5" stroke-width="3"/>
+
+            <rect x="215" y="25" width="120" height="100" rx="12" fill="#ECFDF5" stroke="#10B981" stroke-width="3"/>
+            <text x="275" y="60" text-anchor="middle" font-size="28">🍄🔬</text>
+            <text x="275" y="85" text-anchor="middle" font-weight="900" font-size="11" fill="#065F46">PENGURAI</text>
+            <text x="275" y="105" text-anchor="middle" font-size="10" fill="#047857">Jamur & Bakteri</text>
+
+            <path d="M 345,75 L 390,75" stroke="#4F46E5" stroke-width="3"/>
+
+            <rect x="400" y="30" width="85" height="90" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+            <text x="442" y="65" text-anchor="middle" font-size="28">🌱</text>
+            <text x="442" y="95" text-anchor="middle" font-weight="800" font-size="11" fill="#0369A1">Zat Hara Tanah</text>
+          </svg>
+        `
+      },
+      6: {
+        bab: 'Bab 3: Listrik',
+        title: 'Soal 6: Sirkuit 3 Lampu: Cabut L2!',
+        hint: '💡 <strong>HINT KUNCI:</strong> Jika salah satu lampu dicabut/padam tetapi lampu lainnya TETAP MENYALA terang, itu adalah bukti rangkaian PARALEL (jalur arus bercabang mandiri)!',
         desc: 'Sebuah rangkaian listrik memiliki tiga lampu (L1, L2, L3). Coba klik tombol "Cabut Lampu L2" dan lihat apakah L1 dan L3 ikut mati atau tetap menyala!',
         question: 'Ketika lampu L2 dilepas namun lampu L1 dan L3 TETAP MENYALA sama terang, rangkaian tersebut adalah...',
         options: [
@@ -499,124 +579,204 @@
           { t: 'C. Rangkaian terbuka, karena arusnya terputus di salah satu titik', ok: false },
           { t: 'D. Rangkaian campuran tanpa sumber tegangan baterai', ok: false }
         ],
-        trap: '⚠️ JEBAKAN KLASIK: Banyak siswa mengira "semua lampu menyala = seri". Padahal ciri mutlak PARALEL adalah: satu lampu dicabut/mati, lampu lain TETAP MENYALA karena jalurnya bercabang mandiri!',
-        teacher: '💬 Naskah Bu Tiara: "Mishka, ingat instalasi listrik di rumah kita! Kalau lampu kamar dimatikan, apakah lampu dapur ikut mati? Tidak, kan? Karena rumah menggunakan rangkaian PARALEL!"',
-        interactiveAction: true,
+        trap: '⚠️ JEBAKAN KLASIK: Banyak siswa mengira "semua menyala = seri". Ciri mutlak PARALEL adalah: satu dicabut, yang lain TETAP MENYALA!',
+        teacher: '💬 Naskah Bu Tiara: "Mishka, ingat instalasi listrik di rumah! Kalau lampu kamar dimatikan, apakah lampu dapur ikut mati? Tidak, karena rumah kita pakai rangkaian PARALEL!"',
+        interactiveAction: 'l2',
         renderSvg: (l2Off) => `
           <div style="margin-bottom:10px;">
             <button class="btn-act" style="background:${l2Off ? '#10B981':'#D97706'}; font-size:0.85rem;" onclick="toggleL2()">
               ${l2Off ? '💡 Pasang Kembali Lampu L2' : '🔌 Cabut Lampu L2 dari Dudukan'}
             </button>
           </div>
-          <svg width="100%" height="220" viewBox="0 0 520 220" style="max-width:480px;">
-            <!-- Battery Left -->
-            <rect x="40" y="85" width="30" height="50" rx="4" fill="#1E293B" stroke="#000" stroke-width="2"/>
-            <rect x="50" y="78" width="10" height="7" fill="#F59E0B"/>
-            <text x="55" y="115" text-anchor="middle" fill="#FFF" font-weight="900" font-size="12">12V</text>
+          <svg width="100%" height="190" viewBox="0 0 520 190" style="max-width:480px;">
+            <rect x="40" y="70" width="30" height="50" rx="4" fill="#1E293B"/>
+            <text x="55" y="100" text-anchor="middle" fill="#FFF" font-weight="900" font-size="12">12V</text>
 
-            <!-- Main Wires -->
-            <line x1="55" y1="78" x2="55" y2="35" stroke="#2563EB" stroke-width="4"/>
-            <line x1="55" y1="35" x2="450" y2="35" stroke="#2563EB" stroke-width="4"/>
+            <line x1="55" y1="70" x2="55" y2="25" stroke="#2563EB" stroke-width="4"/>
+            <line x1="55" y1="25" x2="450" y2="25" stroke="#2563EB" stroke-width="4"/>
 
-            <line x1="55" y1="135" x2="55" y2="190" stroke="#2563EB" stroke-width="4"/>
-            <line x1="55" y1="190" x2="450" y2="190" stroke="#2563EB" stroke-width="4"/>
+            <line x1="55" y1="120" x2="55" y2="165" stroke="#2563EB" stroke-width="4"/>
+            <line x1="55" y1="165" x2="450" y2="165" stroke="#2563EB" stroke-width="4"/>
 
-            <!-- Branch L1 -->
-            <line x1="160" y1="35" x2="160" y2="85" stroke="#2563EB" stroke-width="3"/>
-            <circle cx="160" cy="110" r="22" fill="#FEF08A" stroke="#EAB308" stroke-width="3"/>
-            <text x="160" y="116" text-anchor="middle" font-size="20">💡</text>
-            <text x="160" y="145" text-anchor="middle" font-weight="800" font-size="11" fill="#854D0E">L1: MENYALA</text>
-            <line x1="160" y1="132" x2="160" y2="190" stroke="#2563EB" stroke-width="3"/>
+            <!-- L1 -->
+            <line x1="160" y1="25" x2="160" y2="70" stroke="#2563EB" stroke-width="3"/>
+            <circle cx="160" cy="95" r="20" fill="#FEF08A" stroke="#EAB308" stroke-width="3"/>
+            <text x="160" y="101" text-anchor="middle" font-size="18">💡</text>
+            <text x="160" y="128" text-anchor="middle" font-weight="800" font-size="10" fill="#854D0E">L1: NYALA</text>
+            <line x1="160" y1="115" x2="160" y2="165" stroke="#2563EB" stroke-width="3"/>
 
-            <!-- Branch L2 -->
-            <line x1="290" y1="35" x2="290" y2="85" stroke="${l2Off ? '#94A3B8':'#2563EB'}" stroke-width="3" stroke-dasharray="${l2Off ? '4,4':'none'}"/>
-            <circle cx="290" cy="110" r="22" fill="${l2Off ? '#E2E8F0':'#FEF08A'}" stroke="${l2Off ? '#64748B':'#EAB308'}" stroke-width="3"/>
-            <text x="290" y="116" text-anchor="middle" font-size="20">${l2Off ? '❌':'💡'}</text>
-            <text x="290" y="145" text-anchor="middle" font-weight="800" font-size="11" fill="${l2Off ? '#DC2626':'#854D0E'}">${l2Off ? 'L2: DICABUT':'L2: MENYALA'}</text>
-            <line x1="290" y1="132" x2="290" y2="190" stroke="${l2Off ? '#94A3B8':'#2563EB'}" stroke-width="3" stroke-dasharray="${l2Off ? '4,4':'none'}"/>
+            <!-- L2 -->
+            <line x1="290" y1="25" x2="290" y2="70" stroke="${l2Off ? '#94A3B8':'#2563EB'}" stroke-width="3" stroke-dasharray="${l2Off ? '4,4':'none'}"/>
+            <circle cx="290" cy="95" r="20" fill="${l2Off ? '#E2E8F0':'#FEF08A'}" stroke="${l2Off ? '#64748B':'#EAB308'}" stroke-width="3"/>
+            <text x="290" y="101" text-anchor="middle" font-size="18">${l2Off ? '❌':'💡'}</text>
+            <text x="290" y="128" text-anchor="middle" font-weight="800" font-size="10" fill="${l2Off ? '#DC2626':'#854D0E'}">${l2Off ? 'L2: DICABUT':'L2: NYALA'}</text>
+            <line x1="290" y1="115" x2="290" y2="165" stroke="${l2Off ? '#94A3B8':'#2563EB'}" stroke-width="3" stroke-dasharray="${l2Off ? '4,4':'none'}"/>
 
-            <!-- Branch L3 -->
-            <line x1="420" y1="35" x2="420" y2="85" stroke="#2563EB" stroke-width="3"/>
-            <circle cx="420" cy="110" r="22" fill="#FEF08A" stroke="#EAB308" stroke-width="3"/>
-            <text x="420" y="116" text-anchor="middle" font-size="20">💡</text>
-            <text x="420" y="145" text-anchor="middle" font-weight="800" font-size="11" fill="#854D0E">L3: MENYALA</text>
-            <line x1="420" y1="132" x2="420" y2="190" stroke="#2563EB" stroke-width="3"/>
+            <!-- L3 -->
+            <line x1="420" y1="25" x2="420" y2="70" stroke="#2563EB" stroke-width="3"/>
+            <circle cx="420" cy="95" r="20" fill="#FEF08A" stroke="#EAB308" stroke-width="3"/>
+            <text x="420" y="101" text-anchor="middle" font-size="18">💡</text>
+            <text x="420" y="128" text-anchor="middle" font-weight="800" font-size="10" fill="#854D0E">L3: NYALA</text>
+            <line x1="420" y1="115" x2="420" y2="165" stroke="#2563EB" stroke-width="3"/>
           </svg>
         `
       },
-      4: {
-        title: 'Soal 4 (Bab 4: Siklus Air) — Tahapan Pengembunan Menjadi Awan',
-        desc: 'Uap air yang naik ke atmosfer mengalami pendinginan sehingga berubah wujud menjadi butiran-butiran air kecil yang berkumpul membentuk awan.',
-        question: 'Proses perubahan uap air menjadi titik-titik air pembentuk awan ini disebut...',
+      7: {
+        bab: 'Bab 3: Gaya Magnet',
+        title: 'Soal 7: Sifat Interaksi Kutub Magnet',
+        hint: '💡 <strong>HINT KUNCI:</strong> Aturan baku magnet: Kutub SENAMA (Utara-Utara atau Selatan-Selatan) saling TOLAK-MENOLAK. Kutub BERBEDA nama saling TARIK-MENARIK!',
+        desc: 'Dua batang magnet didekatkan: Magnet 1 memiliki ujung kutub Utara (U) dan Selatan (S). Ujung S magnet 1 didekatkan ke salah satu ujung magnet 2 dan terjadi gaya TOLAK-MENOLAK.',
+        question: 'Ujung magnet 2 yang didekatkan tersebut dipastikan adalah kutub...',
         options: [
-          { t: 'A. Evaporasi (penguapan air laut dan danau)', ok: false },
-          { t: 'B. Transpirasi (penguapan dari daun tumbuhan)', ok: false },
-          { t: 'C. Presipitasi (jatuhnya air dari awan ke bumi sebagai hujan)', ok: false },
+          { t: 'A. Kutub Utara (U)', ok: false },
+          { t: 'B. Kutub Selatan (S)', ok: true },
+          { t: 'C. Kutub netral tanpa magnet', ok: false },
+          { t: 'D. Kutub elektromagnetik sementara', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KLASIK: Tertukar antara tolak-menolak dan tarik-menarik. Ingat: S bertemu S = TOLAK-MENOLAK!',
+        teacher: '💬 Naskah Bu Tiara: "Mishka, kalau sama-sama Selatan didekatkan, mereka tidak mau bersatu, pasti saling dorong menjauh!"',
+        renderSvg: () => `
+          <svg width="100%" height="150" viewBox="0 0 500 150" style="max-width:460px;">
+            <rect x="50" y="50" width="70" height="40" fill="#EF4444" rx="4"/>
+            <text x="85" y="75" text-anchor="middle" fill="#FFF" font-weight="900">U</text>
+            <rect x="120" y="50" width="70" height="40" fill="#3B82F6" rx="4"/>
+            <text x="155" y="75" text-anchor="middle" fill="#FFF" font-weight="900">S</text>
+
+            <text x="250" y="65" text-anchor="middle" font-size="16">⚡ TOLAK ⚡</text>
+            <path d="M 215,75 L 195,75" stroke="#DC2626" stroke-width="3"/>
+            <path d="M 285,75 L 305,75" stroke="#DC2626" stroke-width="3"/>
+
+            <rect x="310" y="50" width="70" height="40" fill="#3B82F6" rx="4"/>
+            <text x="345" y="75" text-anchor="middle" fill="#FFF" font-weight="900">S (?)</text>
+            <rect x="380" y="50" width="70" height="40" fill="#EF4444" rx="4"/>
+            <text x="415" y="75" text-anchor="middle" fill="#FFF" font-weight="900">U</text>
+          </svg>
+        `
+      },
+      8: {
+        bab: 'Bab 4: Siklus Air',
+        title: 'Soal 8: Pengembunan Uap Air Jadi Awan',
+        hint: '💡 <strong>HINT KUNCI:</strong> Uap air yang naik ke atas mengalami pendinginan (suhu dingin atmosfer) lalu MENGEMBUN menjadi butiran air awan = KONDENSASI!',
+        desc: 'Uap air yang naik ke atmosfer mengalami pendinginan sehingga berubah menjadi butiran-butiran air kecil yang berkumpul membentuk awan.',
+        question: 'Proses pengembunan uap air menjadi titik-titik air pembentuk awan ini disebut...',
+        options: [
+          { t: 'A. Evaporasi (penguapan air laut dan sungai)', ok: false },
+          { t: 'B. Transpirasi (penguapan dari pori daun tumbuhan)', ok: false },
+          { t: 'C. Presipitasi (turunnya titik air hujan ke tanah)', ok: false },
           { t: 'D. Kondensasi (pengembunan uap air menjadi awan)', ok: true }
         ],
         trap: '⚠️ JEBAKAN KLASIK: Sering tertukar antara KONDENSASI (uap jadi awan) dengan PRESIPITASI (awan turun jadi hujan)!',
         teacher: '💬 Naskah Bu Tiara: "Jembatan Ingatan Mishka: Evaporasi = Menguap. Kondensasi = Kabut/Awan mengental. Presipitasi = Pasrah turun hujan!"',
         renderSvg: () => `
-          <svg width="100%" height="220" viewBox="0 0 520 220" style="max-width:480px;">
-            <!-- Sun -->
-            <circle cx="60" cy="40" r="22" fill="#FBBF24" stroke="#D97706" stroke-width="2"/>
-            <text x="60" y="46" text-anchor="middle" font-size="18">☀️</text>
+          <svg width="100%" height="170" viewBox="0 0 500 170" style="max-width:460px;">
+            <circle cx="50" cy="35" r="18" fill="#FBBF24"/>
+            <rect x="0" y="130" width="500" height="40" fill="#38BDF8"/>
+            <path d="M 100,120 L 100,80" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="3,2"/>
+            <text x="105" y="100" font-weight="700" fill="#D97706" font-size="10">Evaporasi</text>
 
-            <!-- Ocean -->
-            <rect x="0" y="170" width="520" height="50" fill="#38BDF8"/>
-            <path d="M 0,170 Q 60,165 120,170 T 240,170 T 360,170 T 480,170 T 520,170" fill="none" stroke="#0284C7" stroke-width="3"/>
-            <text x="80" y="200" font-weight="800" fill="#0C4A6E" font-size="12">Laut (Air)</text>
+            <rect x="180" y="20" width="140" height="70" rx="12" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2"/>
+            <text x="250" y="48" text-anchor="middle" font-weight="900" fill="#1E3A8A" font-size="12">KONDENSASI</text>
+            <text x="250" y="68" text-anchor="middle" font-weight="800" fill="#B45309" font-size="10">Uap Air ➔ Awan</text>
 
-            <!-- Evaporation arrows -->
-            <path d="M 120,160 L 120,110" stroke="#F59E0B" stroke-width="3" stroke-dasharray="4,3"/>
-            <polygon points="115,110 120,98 125,110" fill="#F59E0B"/>
-            <text x="130" y="135" font-weight="700" fill="#D97706" font-size="11">1. Evaporasi</text>
+            <path d="M 370,55 L 370,110" stroke="#2563EB" stroke-width="2.5" stroke-dasharray="3,2"/>
+            <text x="380" y="85" font-weight="700" fill="#1D4ED8" font-size="10">Presipitasi (Hujan)</text>
+          </svg>
+        `
+      },
+      9: {
+        bab: 'Bab 4: Struktur Bumi',
+        title: 'Soal 9: Lapisan Bumi Paling Luar vs Paling Dalam',
+        hint: '💡 <strong>HINT KUNCI:</strong> Kerak Bumi adalah lapisan paling luar dan paling tipis (tempat kita berpijak). Inti Bumi adalah lapisan paling dalam dengan suhu paling panas mencapai 6.000°C!',
+        desc: 'Bumi tersusun atas tiga lapisan konsentris utama: Kerak Bumi, Mantel Bumi, dan Inti Bumi.',
+        question: 'Lapisan bumi tempat seluruh aktivitas makhluk hidup berlangsung dan memiliki ketebalan paling tipis adalah...',
+        options: [
+          { t: 'A. Kerak bumi (lapisan litosfer terluar)', ok: true },
+          { t: 'B. Mantel bumi tempat magma cair bersuhu tinggi', ok: false },
+          { t: 'C. Inti luar bumi yang berupa lelehan besi dan nikel', ok: false },
+          { t: 'D. Inti dalam bumi yang berwujud logam padat', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KLASIK: Mengira mantel bumi tempat kita berpijak karena mantel itu tebal. Tempat kita hidup adalah KERAK BUMI yang tipis seperti kulit apel!',
+        teacher: '💬 Naskah Bu Tiara: "Mishka, bumi itu seperti buah apel: Kerak bumi adalah kulit apelnya yang tipis. Di situlah kita semua hidup!"',
+        renderSvg: () => `
+          <svg width="100%" height="160" viewBox="0 0 500 160" style="max-width:460px;">
+            <circle cx="160" cy="80" r="60" fill="#86EFAC" stroke="#16A34A" stroke-width="2"/>
+            <circle cx="160" cy="80" r="42" fill="#FDBA74" stroke="#EA580C" stroke-width="2"/>
+            <circle cx="160" cy="80" r="18" fill="#F87171" stroke="#DC2626" stroke-width="2"/>
 
-            <!-- Cloud (Condensation) Highlighted! -->
-            <g transform="translate(200, 30)">
-              <rect x="-10" y="-10" width="160" height="90" rx="14" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" stroke-dasharray="4,2"/>
-              <path d="M 20,40 Q 30,15 60,20 Q 80,5 110,25 Q 130,30 125,55 Q 115,65 20,60 Z" fill="#93C5FD" stroke="#2563EB" stroke-width="2.5"/>
-              <text x="70" y="45" text-anchor="middle" font-weight="900" fill="#1E3A8A" font-size="13">KONDENSASI</text>
-              <text x="70" y="72" text-anchor="middle" font-weight="800" fill="#B45309" font-size="10">Uap Air ➔ Awan</text>
-            </g>
+            <line x1="220" y1="80" x2="270" y2="45" stroke="#16A34A" stroke-width="2"/>
+            <text x="275" y="48" font-weight="900" font-size="11" fill="#15803D">1. Kerak Bumi (Paling TIPIS: 5–70 km)</text>
 
-            <!-- Precipitation arrow -->
-            <path d="M 390,75 L 390,135" stroke="#2563EB" stroke-width="3" stroke-dasharray="4,3"/>
-            <polygon points="385,135 390,147 395,135" fill="#2563EB"/>
-            <text x="400" y="115" font-weight="700" fill="#1D4ED8" font-size="11">3. Presipitasi (Hujan)</text>
+            <line x1="202" y1="80" x2="270" y2="80" stroke="#EA580C" stroke-width="2"/>
+            <text x="275" y="84" font-weight="800" font-size="11" fill="#C2410C">2. Mantel Bumi (Tebal, Magma)</text>
+
+            <line x1="178" y1="80" x2="270" y2="115" stroke="#DC2626" stroke-width="2"/>
+            <text x="275" y="119" font-weight="800" font-size="11" fill="#B91C1C">3. Inti Bumi (Paling PANAS)</text>
+          </svg>
+        `
+      },
+      10: {
+        bab: 'Bab 5: Tubuh Manusia',
+        title: 'Soal 10: Mekanisme Tarik Napas & Diafragma',
+        hint: '💡 <strong>HINT KUNCI:</strong> Saat menarik napas: Otot diafragma berkontraksi MENDATAR ke bawah, rongga dada MEMBESAR, sehingga tekanan udara dalam paru-paru turun dan udara luar masuk!',
+        desc: 'Saat seseorang menarik napas dalam-dalam sebelum berenang atau bernyanyi, terjadi serangkaian gerakan mekanik pada rongga dada dan diafragma.',
+        question: 'Kondisi otot diafragma dan rongga dada saat MENARIK NAPAS adalah...',
+        options: [
+          { t: 'A. Diafragma melengkung ke atas, rongga dada mengecil', ok: false },
+          { t: 'B. Diafragma mendatar ke bawah, rongga dada membesar', ok: true },
+          { t: 'C. Otot diafragma mengendur, udara terdorong keluar', ok: false },
+          { t: 'D. Rongga dada mengecil dan alveolus tertutup rapat', ok: false }
+        ],
+        trap: '⚠️ JEBAKAN KLASIK: Banyak siswa menjawab diafragma melengkung ke atas saat menarik napas. Melengkung ke atas itu terjadi saat BUANG NAPAS!',
+        teacher: '💬 Naskah Bu Tiara: "Tarik napas = mendatar ke bawah untuk memberi ruang dada membesar. Buang napas = melengkung naik mendorong udara keluar!"',
+        renderSvg: () => `
+          <svg width="100%" height="150" viewBox="0 0 500 150" style="max-width:460px;">
+            <rect x="150" y="20" width="200" height="110" rx="14" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.5"/>
+            <text x="250" y="55" text-anchor="middle" font-weight="900" font-size="13" fill="#312E81">TARIK NAPAS (INSPIRASI)</text>
+            <text x="250" y="80" text-anchor="middle" font-size="11" fill="#047857" font-weight="800">✅ Diafragma MENDATAR ke Bawah</text>
+            <text x="250" y="102" text-anchor="middle" font-size="11" fill="#1D4ED8" font-weight="800">✅ Rongga Dada MEMBESAR (Udara Masuk)</text>
           </svg>
         `
       }
     };
 
-    let snakeEradicated = false;
     function toggleSnakeEradication() {
       snakeEradicated = !snakeEradicated;
       playTone(snakeEradicated ? 200 : 500, 'sine', 0.15);
-      document.getElementById('jebakan-vis').innerHTML = jebakanData[2].renderSvg(snakeEradicated);
+      document.getElementById('jebakan-vis').innerHTML = jebakanData[4].renderSvg(snakeEradicated);
     }
 
-    let l2State = false;
     function toggleL2() {
       l2State = !l2State;
       playTone(l2State ? 220 : 660, 'sine', 0.15);
-      document.getElementById('jebakan-vis').innerHTML = jebakanData[3].renderSvg(l2State);
+      document.getElementById('jebakan-vis').innerHTML = jebakanData[6].renderSvg(l2State);
     }
 
     function loadJebakan(num) {
       currentJebakan = num;
-      [1, 2, 3, 4].forEach(i => document.getElementById(`qp-${i}`).classList.toggle('active', i === num));
+      for (let i = 1; i <= 10; i++) {
+        const p = document.getElementById(`qp-${i}`);
+        if (p) p.classList.toggle('active', i === num);
+      }
 
       const d = jebakanData[num];
       const container = document.getElementById('jebakan-content');
 
+      let svgHtml = '';
+      if (d.interactiveAction === 'snake') svgHtml = d.renderSvg(snakeEradicated);
+      else if (d.interactiveAction === 'l2') svgHtml = d.renderSvg(l2State);
+      else svgHtml = d.renderSvg();
+
       let html = `
-        <div style="font-weight:900; color:#312E81; font-size:1.15rem; margin-bottom:4px;">${d.title}</div>
+        <!-- Top Hint Banner -->
+        <div class="hint-banner">${d.hint}</div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <span style="font-weight:900; color:#312E81; font-size:1.15rem;">${d.title}</span>
+          <span style="background:#E0E7FF; color:#3730A3; font-weight:800; padding:4px 10px; border-radius:12px; font-size:0.75rem;">${d.bab}</span>
+        </div>
         <p style="font-size:0.88rem; color:#475569; margin-bottom:14px;">${d.desc}</p>
 
-        <div class="visual-stage" id="jebakan-vis">
-          ${d.interactiveAction ? (num === 2 ? d.renderSvg(snakeEradicated) : d.renderSvg(l2State)) : d.renderSvg()}
-        </div>
+        <div class="visual-stage" id="jebakan-vis">${svgHtml}</div>
 
         <div style="font-weight:800; font-size:0.95rem; margin-bottom:10px; color:#1E1B4B;">${d.question}</div>
 
@@ -653,12 +813,13 @@
         btn.classList.add('correct');
         fb.classList.add('show', 'correct');
         txt.innerHTML = '<strong>✅ TEPAT SEKALI!</strong> Analisis logika Mishka sudah sangat tajam dan tidak terkecoh jebakan!';
-        document.getElementById(`qp-${currentJebakan}`).classList.add('done');
+        const pill = document.getElementById(`qp-${currentJebakan}`);
+        if (pill) pill.classList.add('done');
       } else {
         sndErr();
         btn.classList.add('wrong');
         fb.classList.add('show', 'wrong');
-        txt.innerHTML = '<strong>❌ MASIH KURANG TEPAT!</strong> Coba perhatikan petunjuk visual di atas dan baca kembali jebakannya.';
+        txt.innerHTML = '<strong>❌ MASIH KURANG TEPAT!</strong> Coba perhatikan petunjuk visual di atas dan baca kembali HINT kuning di atas.';
       }
     }
 
@@ -700,18 +861,15 @@
         renderDiagram: () => `
           <div style="font-weight:800; color:#047857; margin-bottom:8px;">✅ Kunci Diagram Referensi: Sifat Kutub Magnet</div>
           <svg width="100%" height="120" viewBox="0 0 540 120">
-            <!-- Magnet 1 -->
             <rect x="30" y="35" width="80" height="45" fill="#EF4444" rx="4"/>
             <text x="70" y="63" text-anchor="middle" fill="#FFF" font-weight="900" font-size="16">U</text>
             <rect x="110" y="35" width="80" height="45" fill="#3B82F6" rx="4"/>
             <text x="150" y="63" text-anchor="middle" fill="#FFF" font-weight="900" font-size="16">S</text>
 
-            <!-- Force Repel Arrows -->
             <text x="270" y="50" text-anchor="middle" font-size="18">⚡ TOLAK ⚡</text>
             <path d="M 230,65 L 205,65" stroke="#DC2626" stroke-width="3"/>
             <path d="M 310,65 L 335,65" stroke="#DC2626" stroke-width="3"/>
 
-            <!-- Magnet 2 -->
             <rect x="350" y="35" width="80" height="45" fill="#3B82F6" rx="4"/>
             <text x="390" y="63" text-anchor="middle" fill="#FFF" font-weight="900" font-size="16">S (?)</text>
             <rect x="430" y="35" width="80" height="45" fill="#EF4444" rx="4"/>
@@ -728,14 +886,10 @@
         renderDiagram: () => `
           <div style="font-weight:800; color:#047857; margin-bottom:8px;">✅ Kunci Diagram Referensi: Struktur Lapisan Bumi</div>
           <svg width="100%" height="150" viewBox="0 0 540 150">
-            <!-- Outermost Layer -->
             <circle cx="180" cy="75" r="65" fill="#86EFAC" stroke="#16A34A" stroke-width="2"/>
-            <!-- Middle Layer -->
             <circle cx="180" cy="75" r="48" fill="#FDBA74" stroke="#EA580C" stroke-width="2"/>
-            <!-- Core Layer -->
             <circle cx="180" cy="75" r="22" fill="#F87171" stroke="#DC2626" stroke-width="2"/>
 
-            <!-- Labels -->
             <line x1="245" y1="75" x2="290" y2="40" stroke="#16A34A" stroke-width="2"/>
             <text x="295" y="42" font-weight="800" font-size="12" fill="#15803D">1. Kerak Bumi (Paling TIPIS: 5–70 km)</text>
 
@@ -768,7 +922,7 @@
       }
     }
 
-    // Canvas Whiteboard implementation
+    // Canvas Whiteboard
     let canvas, ctx;
     let isDrawing = false;
     let currentColor = '#7C3AED';
@@ -782,7 +936,6 @@
       ctx.lineJoin = 'round';
       ctx.lineWidth = 3;
 
-      // Event listeners for mouse & touch
       canvas.addEventListener('mousedown', startDraw);
       canvas.addEventListener('mousemove', draw);
       canvas.addEventListener('mouseup', endDraw);
@@ -840,7 +993,6 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
 
-    // Auto-init on load
     window.onload = () => {
       loadJebakan(1);
     };
