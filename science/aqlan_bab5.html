@@ -73,7 +73,7 @@
 
     /* Tab Navigation */
     .tab-bar {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 18px;
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 18px;
     }
     .tab-btn {
       background: rgba(255, 255, 255, 0.9); border: 3px solid #334155;
@@ -166,23 +166,6 @@
     }
     .q-pill.active { background: #EA580C; color: #FFF; border-color: #9A3412; }
     .q-pill.done { border-color: #16A34A; color: #15803D; background: #DCFCE7; }
-
-    /* Boss Rush Timer HUD */
-    .boss-hud {
-      display: flex; justify-content: space-between; align-items: center;
-      background: #0F172A; color: white; padding: 12px 18px; border-radius: 16px;
-      margin-bottom: 18px; border: 2px solid #334155;
-    }
-    .timer-val {
-      font-family: 'League Spartan', sans-serif; font-size: 2rem; font-weight: 900;
-      color: #FACC15;
-    }
-    .timer-val.urgent { color: #EF4444; animation: blink 0.6s infinite alternate; }
-    @keyframes blink { from { opacity: 1; } to { opacity: 0.3; } }
-    .skater-score {
-      font-family: 'League Spartan', sans-serif; font-size: 1.6rem; font-weight: 900;
-      color: #4ADE80;
-    }
   </style>
 </head>
 <body>
@@ -207,10 +190,6 @@
       <button class="tab-btn" id="tab-btn-2" onclick="switchTab(2)">
         <span>2. Bedah 10 Soal SAS</span>
         <span class="subtag">Lengkap dengan Hint di Atas</span>
-      </button>
-      <button class="tab-btn" id="tab-btn-3" onclick="switchTab(3)">
-        <span>3. ⚡ SAS Boss Rush</span>
-        <span class="subtag">5 Soal Kilat 15 Detik</span>
       </button>
     </div>
 
@@ -298,33 +277,6 @@
       <div id="jebakan-content-aqlan"></div>
     </div>
 
-    <!-- TAB 3: SAS BOSS RUSH -->
-    <div class="content-card" id="pane-3" style="display:none;">
-      <div class="section-header">
-        <div>
-          <div class="section-title">⚡ SAS Boss Rush: 5 Rintangan Kilat (15 Detik)</div>
-          <div class="section-desc">Pilih jawaban tercepat sebelum waktu habis! Amankan gelar Juara Skater SAS!</div>
-        </div>
-      </div>
-
-      <div class="boss-hud">
-        <div>
-          <span style="font-size:0.8rem; text-transform:uppercase; color:#94A3B8;">RINTANGAN KE:</span>
-          <div style="font-family:'League Spartan',sans-serif; font-size:1.4rem; font-weight:900;" id="boss-level-text">1 dari 5</div>
-        </div>
-        <div style="text-align:center;">
-          <span style="font-size:0.8rem; text-transform:uppercase; color:#94A3B8;">SISA WAKTU:</span>
-          <div class="timer-val" id="boss-timer">15</div>
-        </div>
-        <div style="text-align:right;">
-          <span style="font-size:0.8rem; text-transform:uppercase; color:#94A3B8;">SKOR SKATER:</span>
-          <div class="skater-score" id="boss-score">0</div>
-        </div>
-      </div>
-
-      <div id="boss-stage"></div>
-    </div>
-
   </div>
 
   <script>
@@ -346,13 +298,11 @@
     function sndErr() { playTone(220, 'sawtooth', 0.22, 0); }
 
     function switchTab(num) {
-      [1, 2, 3].forEach(i => {
+      [1, 2].forEach(i => {
         document.getElementById(`tab-btn-${i}`).classList.toggle('active', i === num);
         document.getElementById(`pane-${i}`).style.display = i === num ? 'block' : 'none';
       });
       if (num === 2 && !currentJebakanAqlan) loadJebakanAqlan(1);
-      if (num === 3) startBossRush();
-      else stopBossTimer();
     }
 
     function selectZone(zone) {
@@ -713,141 +663,6 @@
         fb.classList.add('show', 'wrong');
         txt.innerHTML = '<strong>❌ TERGELINCIR!</strong> Coba perhatikan petunjuk visual dan baca HINT kuning di atas!';
       }
-    }
-
-    // Boss Rush
-    let bossLevel = 0, bossScore = 0, bossTimerInterval = null, bossTimeLeft = 15;
-    const bossData = [
-      {
-        title: 'Rintangan 1 (Bab 2: Gaya Magnet)',
-        q: 'Benda di skatepark yang TIDAK BISA ditarik oleh magnet adalah...',
-        icon: '🧲',
-        opts: [
-          { t: 'A. Baut dan mur besi pada ramp', ok: false },
-          { t: 'B. Roda polyurethane skateboard & karet sol', ok: true },
-          { t: 'C. Pipa besi pegangan tangan', ok: false }
-        ]
-      },
-      {
-        title: 'Rintangan 2 (Bab 4: Iklim & Angin Muson)',
-        q: 'Indonesia mengalami musim hujan ketika angin bertiup membawa banyak uap air dari...',
-        icon: '🌧️',
-        opts: [
-          { t: 'A. Samudra Pasifik dan Benua Asia yang lembap', ok: true },
-          { t: 'B. Benua Australia yang kering dan gersang', ok: false },
-          { t: 'C. Kutub Utara yang membeku', ok: false }
-        ]
-      },
-      {
-        title: 'Rintangan 3 (Bab 2: Gaya Gravitasi)',
-        q: 'Saat Aqlan melompat tinggi bersama skateboard (trik ollie), ia pasti kembali mendarat ke tanah karena gaya...',
-        icon: '🚀',
-        opts: [
-          { t: 'A. Gaya gesek udara', ok: false },
-          { t: 'B. Gaya pegas tanah', ok: false },
-          { t: 'C. Gaya gravitasi bumi yang menarik ke bawah', ok: true }
-        ]
-      },
-      {
-        title: 'Rintangan 4 (Bab 4: Efek Rumah Kaca)',
-        q: 'Gas di atmosfer yang jika jumlahnya BERLEBIHAN menyebabkan suhu bumi semakin panas adalah...',
-        icon: '🌡️',
-        opts: [
-          { t: 'A. Gas Karbon Dioksida (CO₂)', ok: true },
-          { t: 'B. Gas Oksigen murni (O₂)', ok: false },
-          { t: 'C. Gas Nitrogen (N₂)', ok: false }
-        ]
-      },
-      {
-        title: 'Rintangan 5 (Bab 3: Simbol Warna Peta)',
-        q: 'Warna HIJAU pada peta bentang alam biasanya menggambarkan wilayah...',
-        icon: '🗺️',
-        opts: [
-          { t: 'A. Laut dalam', ok: false },
-          { t: 'B. Dataran rendah yang subur', ok: true },
-          { t: 'C. Puncak gunung salju', ok: false }
-        ]
-      }
-    ];
-
-    function startBossRush() {
-      bossLevel = 0; bossScore = 0;
-      document.getElementById('boss-score').textContent = '0';
-      nextBossQuestion();
-    }
-    function nextBossQuestion() {
-      if (bossLevel >= bossData.length) { finishBossRush(); return; }
-      const d = bossData[bossLevel];
-      document.getElementById('boss-level-text').textContent = `${bossLevel + 1} dari ${bossData.length}`;
-
-      const stage = document.getElementById('boss-stage');
-      stage.innerHTML = `
-        <div style="text-align:center; margin-bottom:12px;">
-          <div style="font-size:3rem; margin-bottom:6px;">${d.icon}</div>
-          <div style="font-family:'League Spartan',sans-serif; font-size:1.25rem; font-weight:900; color:#0F172A;">${d.title}</div>
-          <div style="font-size:1rem; font-weight:700; color:#334155; margin-top:8px;">${d.q}</div>
-        </div>
-        <div class="opt-grid">
-          ${d.opts.map((o) => `
-            <button class="opt-btn" onclick="answerBoss(${o.ok}, this)">
-              <span>${o.t}</span>
-            </button>
-          `).join('')}
-        </div>
-      `;
-      resetBossTimer();
-    }
-    function resetBossTimer() {
-      stopBossTimer();
-      bossTimeLeft = 15;
-      const timerEl = document.getElementById('boss-timer');
-      timerEl.textContent = bossTimeLeft;
-      timerEl.classList.remove('urgent');
-
-      bossTimerInterval = setInterval(() => {
-        bossTimeLeft--;
-        timerEl.textContent = bossTimeLeft;
-        if (bossTimeLeft <= 4) timerEl.classList.add('urgent');
-        if (bossTimeLeft <= 0) {
-          stopBossTimer();
-          sndErr();
-          alert('⏰ WAKTU HABIS! Ayo lanjut ke rintangan berikutnya!');
-          bossLevel++;
-          nextBossQuestion();
-        }
-      }, 1000);
-    }
-    function stopBossTimer() {
-      if (bossTimerInterval) { clearInterval(bossTimerInterval); bossTimerInterval = null; }
-    }
-    function answerBoss(isOk, btn) {
-      stopBossTimer();
-      if (isOk) {
-        sndOk(); bossScore += 100;
-        document.getElementById('boss-score').textContent = bossScore;
-        btn.classList.add('correct');
-        confetti({ particleCount: 30, spread: 50, origin: { y: 0.6 } });
-      } else {
-        sndErr(); btn.classList.add('wrong');
-      }
-      setTimeout(() => { bossLevel++; nextBossQuestion(); }, 1200);
-    }
-    function finishBossRush() {
-      stopBossTimer();
-      sndOk();
-      confetti({ particleCount: 100, spread: 90, origin: { y: 0.5 } });
-      const stage = document.getElementById('boss-stage');
-      stage.innerHTML = `
-        <div style="text-align:center; padding:20px;">
-          <div style="font-size:4rem;">🏆</div>
-          <div style="font-family:'League Spartan',sans-serif; font-size:2rem; font-weight:900; color:#15803D;">BOSS RUSH SELESAI!</div>
-          <div style="font-size:1.1rem; color:#475569; margin-top:8px;">Skor Akhir Aqlan: <strong>${bossScore} / 500</strong></div>
-          <div style="background:#DCFCE7; border:2px solid #16A34A; border-radius:14px; padding:14px; margin-top:16px; font-weight:800; color:#14532D;">
-            🛹 GELAR RESMI: MASTER SKATER SAINS SAS 2026! Aqlan siap taklukkan ujian minggu depan!
-          </div>
-          <button class="btn-act" style="margin-top:18px;" onclick="startBossRush()">🔄 Mainkan Boss Rush Lagi</button>
-        </div>
-      `;
     }
 
     window.onload = () => { loadJebakanAqlan(1); };
